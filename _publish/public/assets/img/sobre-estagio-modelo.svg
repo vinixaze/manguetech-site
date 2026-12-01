@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Modelo de negócio B2B e B2C</title>
+  <desc id="descricao">Ilustração de dois campos conectados por um núcleo central. À esquerda, redes e escolas no modelo B2B; à direita, famílias e estudantes no modelo B2C. Setas luminosas mostram o fluxo entre os dois lados e um potencial de expansão.</desc>
+
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="84%">
+      <stop offset="0" stop-color="#122640"/>
+      <stop offset="0.54" stop-color="#0a1326"/>
+      <stop offset="1" stop-color="#050a15"/>
+    </radialGradient>
+    <radialGradient id="hubLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#a6e22e" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#a6e22e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panelA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102844"/>
+      <stop offset="1" stop-color="#08101f"/>
+    </linearGradient>
+    <linearGradient id="panelB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b1b10"/>
+      <stop offset="1" stop-color="#0d0a08"/>
+    </linearGradient>
+    <linearGradient id="flowA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a6e22e"/>
+    </linearGradient>
+    <linearGradient id="flowB" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#f58220"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.52" stop-color="#a6e22e"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </linearGradient>
+    <filter id="glow" x="-90%" y="-90%" width="280%" height="280%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="24" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#94a3b8" opacity="0.24"/>
+    </pattern>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
+      <stop offset="0.45" stop-color="#050a15" stop-opacity="0"/>
+      <stop offset="1" stop-color="#050a15" stop-opacity="0.94"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)" opacity="0.28"/>
+  <ellipse cx="600" cy="338" rx="360" ry="240" fill="url(#hubLight)"/>
+
+  <!-- painel B2B -->
+  <g>
+    <rect x="70" y="130" width="390" height="410" rx="28" fill="url(#panelA)" stroke="#1e4f74" stroke-width="1.6"/>
+    <rect x="70" y="130" width="390" height="410" rx="28" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.4"/>
+    <text x="104" y="176" fill="#38bdf8" font-family="'JetBrains Mono', monospace" font-size="19" letter-spacing="4" font-weight="600">B2B</text>
+    <text x="104" y="202" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="2" opacity="0.75">REDES E ESCOLAS</text>
+
+    <!-- prédio escolar -->
+    <g transform="translate(168 292)">
+      <path d="M0 92 L0 20 L62 -22 L124 20 L124 92 Z" fill="#0b1428" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M-10 20 L62 -30 L134 20" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 92 L22 58 L50 58 L50 92 M74 92 L74 58 L102 58 L102 92" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M49 36 L75 36 L75 48 L49 48 Z" fill="#a6e22e" opacity="0.35"/>
+      <circle cx="62" cy="42" r="4" fill="#a6e22e"/>
+      <path d="M-34 92 L158 92" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+    </g>
+
+    <!-- nós da rede escolar -->
+    <g fill="#0b1428" stroke="#38bdf8" stroke-width="1.8">
+      <circle cx="124" cy="424" r="12"/>
+      <circle cx="238" cy="440" r="10"/>
+      <circle cx="330" cy="412" r="12"/>
+    </g>
+    <g stroke="#38bdf8" stroke-width="1.2" opacity="0.5">
+      <path d="M124 424 L238 440 L330 412"/>
+      <path d="M168 384 L124 424 M230 382 L238 440 M300 384 L330 412"/>
+    </g>
+    <g fill="#a6e22e">
+      <circle cx="124" cy="424" r="3.4"/>
+      <circle cx="238" cy="440" r="3"/>
+      <circle cx="330" cy="412" r="3.4"/>
+    </g>
+  </g>
+
+  <!-- painel B2C -->
+  <g>
+    <rect x="740" y="130" width="390" height="410" rx="28" fill="url(#panelB)" stroke="#7a3b14" stroke-width="1.6"/>
+    <rect x="740" y="130" width="390" height="410" rx="28" fill="none" stroke="#f58220" stroke-width="1.2" opacity="0.4"/>
+    <text x="774" y="176" fill="#f58220" font-family="'JetBrains Mono', monospace" font-size="19" letter-spacing="4" font-weight="600">B2C</text>
+    <text x="774" y="202" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="2" opacity="0.75">FAMÍLIAS E ESTUDANTES</text>
+
+    <!-- estudante -->
+    <g transform="translate(850 278)">
+      <circle cx="0" cy="0" r="34" fill="#0b1428" stroke="#f58220" stroke-width="2.4"/>
+      <path d="M-52 122 C-52 56 -28 24 0 24 C28 24 52 56 52 122 Z" fill="#0b1428" stroke="#f58220" stroke-width="2.4"/>
+      <path d="M-24 36 C-8 22 8 22 24 36" fill="none" stroke="#facc15" stroke-width="2" opacity="0.7"/>
+      <circle cx="0" cy="0" r="9" fill="#f58220" opacity="0.3"/>
+    </g>
+
+    <!-- celular com trilha de aprendizagem -->
+    <g transform="translate(1010 252)">
+      <rect x="0" y="0" width="66" height="122" rx="12" fill="#0b1428" stroke="#facc15" stroke-width="2"/>
+      <rect x="7" y="12" width="52" height="92" rx="6" fill="#131f3d" opacity="0.9"/>
+      <path d="M16 88 C26 82 30 68 38 68 C46 68 50 54 58 50" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="58" cy="50" r="4" fill="#facc15"/>
+      <circle cx="33" cy="113" r="4" fill="#f58220" opacity="0.6"/>
+    </g>
+
+    <!-- seta de potencial B2C -->
+    <g>
+      <path d="M976 434 C1002 412 1030 390 1064 370" fill="none" stroke="#facc15" stroke-width="2.4" stroke-dasharray="5 9" stroke-linecap="round">
+        <animate attributeName="stroke-dashoffset" from="0" to="-120" dur="7s" repeatCount="indefinite"/>
+      </path>
+      <path d="M1048 366 L1074 364 L1064 388" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- núcleo central -->
+  <g>
+    <rect x="536" y="272" width="128" height="128" rx="30" transform="rotate(45 600 336)" fill="#0b1428" stroke="url(#orbit)" stroke-width="2.4"/>
+    <circle cx="600" cy="336" r="40" fill="none" stroke="#a6e22e" stroke-width="1.4" stroke-dasharray="4 9" opacity="0.7">
+      <animate attributeName="stroke-dashoffset" from="0" to="-130" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <g fill="#0b1428" stroke="#a6e22e" stroke-width="1.8">
+      <circle cx="600" cy="306" r="9"/>
+      <circle cx="630" cy="336" r="9"/>
+      <circle cx="600" cy="366" r="9"/>
+      <circle cx="570" cy="336" r="9"/>
+    </g>
+    <g fill="#a6e22e">
+      <circle cx="600" cy="306" r="2.8"/>
+      <circle cx="630" cy="336" r="2.8"/>
+      <circle cx="600" cy="366" r="2.8"/>
+      <circle cx="570" cy="336" r="2.8"/>
+    </g>
+    <g stroke="#a6e22e" stroke-width="1.2" opacity="0.55">
+      <path d="M600 306 L630 336 L600 366 L570 336 Z"/>
+      <path d="M600 306 L600 366 M570 336 L630 336"/>
+    </g>
+    <circle cx="600" cy="336" r="7" fill="#facc15" filter="url(#glow)"/>
+  </g>
+
+  <!-- fluxos bidirecionais -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M456 300 C494 292 518 306 540 320" stroke="#38bdf8" stroke-width="18" opacity="0.08" filter="url(#softGlow)"/>
+    <path d="M456 300 C494 292 518 306 540 320" stroke="url(#flowA)" stroke-width="3" stroke-dasharray="7 12">
+      <animate attributeName="stroke-dashoffset" from="0" to="-180" dur="6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M540 372 C518 386 494 400 456 392" stroke="#a6e22e" stroke-width="18" opacity="0.06" filter="url(#softGlow)"/>
+    <path d="M540 372 C518 386 494 400 456 392" stroke="url(#flowA)" stroke-width="3" stroke-dasharray="7 12">
+      <animate attributeName="stroke-dashoffset" from="0" to="-180" dur="7s" repeatCount="indefinite"/>
+    </path>
+    <path d="M744 300 C706 292 682 306 660 320" stroke="#f58220" stroke-width="18" opacity="0.08" filter="url(#softGlow)"/>
+    <path d="M744 300 C706 292 682 306 660 320" stroke="url(#flowB)" stroke-width="3" stroke-dasharray="7 12">
+      <animate attributeName="stroke-dashoffset" from="0" to="-180" dur="6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M660 372 C682 386 706 400 744 392" stroke="#facc15" stroke-width="18" opacity="0.06" filter="url(#softGlow)"/>
+    <path d="M660 372 C682 386 706 400 744 392" stroke="url(#flowB)" stroke-width="3" stroke-dasharray="7 12">
+      <animate attributeName="stroke-dashoffset" from="0" to="-180" dur="7s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- órbita em oito -->
+  <g fill="none">
+    <ellipse cx="520" cy="336" rx="210" ry="132" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="5 12" opacity="0.35" transform="rotate(-12 520 336)">
+      <animate attributeName="stroke-dashoffset" from="0" to="-340" dur="14s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="680" cy="336" rx="210" ry="132" stroke="#f58220" stroke-width="1.2" stroke-dasharray="5 12" opacity="0.35" transform="rotate(12 680 336)">
+      <animate attributeName="stroke-dashoffset" from="0" to="-340" dur="14s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
+  <!-- partículas -->
+  <g filter="url(#glow)">
+    <circle r="3.4" fill="#38bdf8">
+      <animateMotion dur="6s" repeatCount="indefinite" path="M456 300 C494 292 518 306 540 320"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#a6e22e">
+      <animateMotion dur="7s" begin="0.8s" repeatCount="indefinite" path="M540 372 C518 386 494 400 456 392"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="7s" begin="0.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.4" fill="#f58220">
+      <animateMotion dur="6s" begin="1.6s" repeatCount="indefinite" path="M744 300 C706 292 682 306 660 320"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="6s" begin="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#facc15">
+      <animateMotion dur="7s" begin="2.4s" repeatCount="indefinite" path="M660 372 C682 386 706 400 744 392"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="7s" begin="2.4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- pontos de potencial -->
+  <g fill="#94a3b8">
+    <circle cx="392" cy="236" r="1.6" opacity="0.45"><animate attributeName="opacity" values="0.15;0.65;0.15" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="812" cy="236" r="1.5" opacity="0.4"><animate attributeName="opacity" values="0.55;0.1;0.55" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="600" cy="164" r="1.4" opacity="0.5"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="3.8s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <rect width="1200" height="675" fill="url(#vignette)"/>
+</svg>

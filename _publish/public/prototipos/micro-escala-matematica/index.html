@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amostra da proposta • Avaliação em Micro Escala | MangueTech</title>
+    <meta name="description" content="Amostra da proposta MangueTech: Avaliação em Micro Escala de Matemática com 5 turmas, 142 estudantes anonimizados, 10 itens, mapa de calor, taxonomia de erros e raio-X individual." />
+    <meta name="theme-color" content="#080e1d" />
+    <link rel="icon" type="image/png" href="../../assets/img/favicon.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+    <!-- Design system compartilhado do site -->
+    <link rel="stylesheet" href="../../assets/css/mangue.css" />
+    <!-- Ajustes do protótipo para a linguagem visual da home -->
+    <link rel="stylesheet" href="../../assets/css/prototipo.css" />
+    <style>
+        /* Compensação do subnav contextual nos saltos de âncora */
+        html { scroll-padding-top: calc(var(--header-h) + 76px); }
+        /* Preserva a hierarquia do rodapé compartilhado sob o preflight do Tailwind */
+        .mt-footer h4 { font-size: 0.72rem; }
+    </style>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        mangue: {
+                            navy: '#0D162C',
+                            deep: '#080E1D',
+                            card: '#131F3D',
+                            border: '#1E2F59',
+                            orange: '#F58220',
+                            lime: '#A6E22E',
+                            cyan: '#38BDF8',
+                            indigo: '#6366F1',
+                            purple: '#A855F7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .mangue-ring-gradient {
+            background: linear-gradient(135deg, #F58220 0%, #FACC15 22%, #A6E22E 45%, #38BDF8 70%, #6366F1 88%, #A855F7 100%);
+        }
+        .mangue-text-gradient {
+            background: linear-gradient(90deg, #F58220 0%, #A6E22E 35%, #38BDF8 70%, #A855F7 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+        .glass-dark {
+            background: rgba(19, 31, 61, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .grid-bg-dark {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .heatmap-cell {
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .heatmap-cell:hover {
+            transform: translateY(-2px) scale(1.035);
+            z-index: 20;
+            box-shadow: 0 12px 24px -6px rgba(8, 14, 29, 0.7);
+        }
+        .row-highlight {
+            background-color: rgba(56, 189, 248, 0.07) !important;
+        }
+        .col-highlight {
+            box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.45);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080E1D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E2F59;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+        /* Os títulos desta página herdavam a cor de título das páginas claras */
+        body[data-page="proposta"] .mt-title { color: #fff; font-weight: 800; }
+        #decisoes-dados .mt-lead { color: #cbd5e1; }
+        #decisoes-dados .movimento-direita { color: #F58220; font-weight: 700; }
+        #decisoes-dados .pista-drag { position: relative; padding-left: 30px; }
+        #decisoes-dados .pista-drag::before { content: ''; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(180deg, #F58220 50%, #64748b 50%); border-radius: 2px; }
+        #decisoes-dados .pista-drag::after { content: '→'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: #38BDF8; font-size: 18px; font-weight: 700; }
+        #decisoes-dados .pista-cluster { position: relative; padding-left: 14px; border-left: 2px solid #F58220; margin: 4px 0 6px 0; }
+        #decisoes-dados .pista-cluster:first-child { margin-top: -2px; }
+        #decisoes-dados .pista-cluster::after { content: ''; position: absolute; right: -16px; top: 50%; transform: translateY(-50%); width: 9px; height: 9px; background: #38BDF8; border-radius: 50%; box-shadow: 0 0 0 3px rgba(56,189,248,0.18); animation: mt-pista-pulse 2.4s ease-in-out infinite; }
+        @keyframes mt-pista-pulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(56,189,248,0.20); } 50% { box-shadow: 0 0 0 6px rgba(56,189,248,0.06); } }
+        #decisoes-dados .pista-cluster::before { content: '→'; position: absolute; right: -33px; top: 50%; transform: translateY(-50%); color: #F58220; font-size: 13px; font-weight: 700; opacity: 0.9; letter-spacing: -0.02em; animation: mt-pista-arrow 2.4s ease-in-out infinite; }
+        @keyframes mt-pista-arrow { 0%, 100% { opacity: 0.7; transform: translateY(-50%) translateX(0px); } 50% { opacity: 1; transform: translateY(-50%) translateX(5px); } }
+        #decisoes-dados .pista-drag { position: relative; padding-left: 30px; }
+        #decisoes-dados .pista-drag::before { content: ''; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(180deg, #F58220 50%, #64748b 50%); border-radius: 2px; }
+        #decisoes-dados .pista-drag::after { content: '→'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: #38BDF8; font-size: 18px; font-weight: 700; }
+        @media (max-width: 560px) { #decisoes-dados .pista-cluster::after { left: auto; right: -14px; } #decisoes-dados .pista-cluster::before { right: -30px; } #decisoes-dados .pista-drag::after { right: -14px; font-size: 16px; } }
+        /* Decisões baseadas em dados: clusters arrastáveis */
+        .mt-cluster {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 14px;
+            border-radius: 18px;
+            border: 1px solid #1E2F59;
+            background: rgba(8, 14, 29, 0.62);
+            transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+        }
+        .mt-cluster.is-over {
+            border-color: #38BDF8;
+            box-shadow: 0 0 0 1px #38BDF8, 0 20px 44px -26px rgba(56, 189, 248, 0.95);
+            transform: translateY(-3px);
+        }
+        .mt-cluster.is-blocked {
+            border-color: #F43F5E;
+            box-shadow: 0 0 0 1px #F43F5E;
+        }
+        .mt-cluster.is-blocked::after {
+            content: 'nível destino precisa ser mais alto';
+            display: block;
+            font-size: 10px;
+            line-height: 1.3;
+            color: #FDA4AF;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .mt-cluster__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+        .mt-cluster__code { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--cluster, #38BDF8); }
+        .mt-cluster__count { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: #fff; }
+        .mt-cluster__track {
+            height: 92px;
+            display: flex;
+            align-items: flex-end;
+            border-radius: 10px;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(30, 47, 89, 0.08), rgba(30, 47, 89, 0.32));
+        }
+        .mt-cluster__bar {
+            display: block;
+            width: 100%;
+            border-radius: 8px 8px 0 0;
+            transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: mt-bar-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes mt-bar-rise { from { height: 0; } }
+        .mt-cluster__meta { display: flex; flex-direction: column; gap: 1px; font-size: 10px; line-height: 1.35; }
+        .mt-cluster__meta b { font-size: 11px; }
+        .mt-cluster__meta span { color: #94a3b8; font-family: 'JetBrains Mono', monospace; }
+        .mt-cluster__chips { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; padding-right: 2px; }
+        .mt-cluster__empty { font-size: 10px; color: #64748b; }
+        .mt-cluster__more { font-size: 10px; color: #94a3b8; font-family: 'JetBrains Mono', monospace; }
+        .mt-cluster__goal:empty { display: none; }
+        .mt-chip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 6px 8px;
+            border-radius: 9px;
+            border: 1px solid #1E2F59;
+            background: #131F3D;
+            cursor: grab;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.3s ease, border-color 0.18s ease;
+        }
+        .mt-chip:hover { border-color: #38BDF8; transform: translateY(-1px); }
+        .mt-chip:focus-visible { outline: 2px solid #A6E22E; outline-offset: 2px; }
+        .mt-chip.is-selected { border-color: #A6E22E; box-shadow: 0 0 0 1px #A6E22E; }
+        .mt-chip.is-dragging { opacity: 0.3; transform: scale(0.97); }
+        .mt-chip__label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mt-chip__pct { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #38BDF8; }
+        .mt-chip.is-ghost {
+            border-style: dashed;
+            border-color: #38BDF8;
+            background: rgba(56, 189, 248, 0.08);
+            cursor: default;
+            animation: mt-chip-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes mt-chip-in { from { transform: translateY(-10px) scale(0.94); opacity: 0; } to { transform: none; opacity: 1; } }
+        .mt-trail { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; padding: 4px 7px; border-radius: 8px; border: 1px solid #1E2F59; background: #0D162C; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #94a3b8; }
+        .mt-trail.is-from { border-color: #F58220; color: #F58220; }
+        .mt-trail.is-to { border-color: #38BDF8; color: #38BDF8; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5); }
+        @media (prefers-reduced-motion: reduce) {
+            .mt-cluster, .mt-chip, .mt-cluster__bar { transition: none; animation: none; }
+        }
+    </style>
+    <script defer src="../../assets/js/icons.js"></script>
+    <script defer src="../../assets/js/data.js"></script>
+    <script defer src="../../assets/js/site.js"></script>
+</head>
+<body data-page="prototipos" data-root="../../" class="bg-mangue-deep text-slate-100 font-sans antialiased selection:bg-mangue-cyan selection:text-mangue-deep">
+
+    <!-- Cabeçalho compartilhado do site (injetado por assets/js/site.js) -->
+    <div data-site-header></div>
+
+    <!-- SUBNAV CONTEXTUAL DO PROTÓTIPO -->
+    <div id="proto-subnav" class="sticky z-30 bg-mangue-deep/95 backdrop-blur-md border-b border-mangue-border/80" style="top:var(--header-h)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-mangue-card border border-mangue-border text-[10px] font-mono font-semibold uppercase tracking-wider text-mangue-cyan shrink-0">Amostra da proposta</span>
+                                    <nav id="math-nav" class="hidden lg:flex items-center gap-1 bg-mangue-navy/90 p-1 rounded-xl border border-mangue-border" aria-label="Navegação do teste piloto de Matemática">
+                    <a href="#resumo" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-mangue-card rounded-lg transition">Resumo</a>
+                    <a href="#caderno-digital" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-mangue-card rounded-lg transition">Caderno 10 Questões</a>
+                    <a href="#mapa-calor" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-mangue-card rounded-lg transition">Mapa de Calor</a>
+                    <a href="#panorama-turmas" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-mangue-card rounded-lg transition">Taxonomia &amp; Turmas</a>
+                    <a href="#decisoes-dados" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-mangue-card rounded-lg transition">Decisões por Nível</a>
+                    <a href="#lista-estudantes" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-mangue-card rounded-lg transition">142 Estudantes</a>
+                </nav>
+                <a href="../../proposta/index.html#amostra" class="text-xs font-semibold text-slate-300 hover:text-white transition">← A proposta</a>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="btn-back-disciplines" onclick="switchToDisciplines()" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl bg-mangue-card hover:bg-mangue-border text-xs font-semibold text-slate-200 border border-mangue-border transition cursor-pointer">
+                                                        <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-mangue-orange" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">Componentes Curriculares</span>
+                </button>
+                <span class="px-3 py-1.5 rounded-xl bg-mangue-navy border border-mangue-border text-[11px] font-mono text-mangue-lime">
+                    TESTE PILOTO
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TELA 1: VITRINE INICIAL DOS 7 COMPONENTES CURRICULARES                -->
+    <!-- ===================================================================== -->
+    <main id="view-disciplines" class="min-h-[calc(100vh-4rem)] grid-bg-dark relative overflow-hidden">
+        <!-- Glow decorativo -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[340px] rounded-full bg-gradient-to-r from-mangue-orange/15 via-mangue-cyan/15 to-mangue-purple/15 blur-3xl"></div>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 relative z-10">
+            <!-- Cabeçalho da Vitrine -->
+            <div class="max-w-3xl mx-auto text-center mb-12">
+                <span class="mt-pill">
+                    <span class="mt-dot mt-dot--pulse"></span>
+                    Matriz diagnóstica de Ensino Fundamental • 6º ao 9º ano
+                </span>
+                <h1 class="proto-hero-title">
+                    Avaliação em <span class="mt-grad">Micro Escala</span>
+                </h1>
+                <p class="mt-lead">
+                    Selecione o componente curricular abaixo para explorar os indicadores psicométricos, o mapeamento cognitivo por item, a taxonomia detalhada de erros e o diagnóstico individualizado dos estudantes.
+                </p>
+            </div>
+
+            <!-- Grid dos 7 Componentes Curriculares -->
+            <div id="disciplines-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Renderizado via JS -->
+            </div>
+
+            <!-- Rodapé informativo da vitrine -->
+            <div class="mt-14 glass-dark rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-mangue-navy border border-mangue-border flex items-center justify-center text-mangue-lime shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm text-white">Protocolo LGPD &amp; Privacidade Escolar</h3>
+                        <p class="text-xs text-slate-400">Todos os registros estudantis são 100% anonimizados por chaves codificadas de turma e ordem, garantindo sigilo e foco pedagógico.</p>
+                    </div>
+                </div>
+                <button onclick="openMathDashboard()" class="mt-btn mt-btn--primary w-full sm:w-auto shrink-0">
+                    <span>Acessar Matemática</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- TELA 2: PAINEL ANALÍTICO COMPLETO DE MATEMÁTICA (TESTE PILOTO)          -->
+    <!-- ===================================================================== -->
+    <div id="view-math" class="hidden">
+
+        <!-- HERO DE MATEMÁTICA + MOLDURA RESERVADA PARA GUIA AUDIOVISUAL -->
+        <section id="resumo" class="bg-mangue-deep grid-bg-dark border-b border-mangue-border pt-10 pb-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Breadcrumb & Resumo -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-3">
+                            <button onclick="switchToDisciplines()" class="hover:text-mangue-cyan transition flex items-center gap-1 cursor-pointer">
+                                <i data-lucide="arrow-left" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                <span>Componentes Curriculares</span>
+                            </button>
+                            <span>/</span>
+                            <span class="text-mangue-lime font-semibold">Matemática • teste piloto</span>
+                        </div>
+                        <h1 class="proto-hero-title">
+                            Diagnóstico Cognitivo em <span class="mt-grad">Matemática</span>
+                        </h1>
+                        <p class="mt-lead">
+                            Análise granular dos Campos Conceituais Aditivo e Multiplicativo aplicada a 142 estudantes distribuídos em 5 turmas (6º Ano A ao 9º Ano B).
+                        </p>
+                    </div>
+
+                    <!-- KPIs Rápidos -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+                        <div class="bg-mangue-card/90 border border-mangue-border rounded-xl px-4 py-3">
+                            <span class="text-[11px] font-mono text-slate-400 block">TURMAS</span>
+                            <span class="font-display font-extrabold text-xl text-white">5</span>
+                        </div>
+                        <div class="bg-mangue-card/90 border border-mangue-border rounded-xl px-4 py-3">
+                            <span class="text-[11px] font-mono text-slate-400 block">ESTUDANTES</span>
+                            <span class="font-display font-extrabold text-xl text-mangue-cyan">142</span>
+                        </div>
+                        <div class="bg-mangue-card/90 border border-mangue-border rounded-xl px-4 py-3">
+                            <span class="text-[11px] font-mono text-slate-400 block">ITENS</span>
+                            <span class="font-display font-extrabold text-xl text-mangue-lime">10</span>
+                        </div>
+                        <div class="bg-mangue-card/90 border border-mangue-border rounded-xl px-4 py-3">
+                            <span class="text-[11px] font-mono text-slate-400 block">MÉDIA ACERTO</span>
+                            <span class="font-display font-extrabold text-xl text-mangue-orange">53,2%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD DE ESCOPO DA AMOSTRA -->
+                <div class="mangue-ring-gradient p-[1.5px] rounded-2xl shadow-2xl shadow-mangue-cyan/10">
+                    <div class="bg-mangue-navy rounded-[15px] p-5 sm:p-7">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                            <!-- Coluna de Contexto -->
+                            <div class="lg:col-span-5 space-y-4">
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mangue-card border border-mangue-border text-[11px] font-mono font-semibold text-mangue-orange">
+                                    <i data-lucide="presentation" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                                    <span>ESCOPO DA AMOSTRA</span>
+                                </div>
+                                <h2 class="font-display font-bold text-xl sm:text-2xl text-white leading-snug">
+                                    Como ler esta amostra
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                    Esta é uma amostra do teste piloto: 5 turmas, 10 itens e 142 estudantes anonimizados. Não é o produto completo — é um recorte do método, aberto para navegação.
+                                </p>
+                                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                                    <div class="bg-mangue-card/80 border border-mangue-border rounded-xl p-3">
+                                        <p class="text-[11px] font-semibold text-mangue-lime">1. Leitura por Item</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Campos Aditivo e Multiplicativo</p>
+                                    </div>
+                                    <div class="bg-mangue-card/80 border border-mangue-border rounded-xl p-3">
+                                        <p class="text-[11px] font-semibold text-mangue-cyan">2. Taxonomia de Erros</p>
+                                        <p class="text-[11px] text-slate-400 mt-0.5">Interpretação, Relacional e Cálculo</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Visual nativo: mapa de calor item × turma -->
+                            <div class="lg:col-span-7">
+                                <div class="relative w-full rounded-2xl border border-mangue-cyan/30 bg-mangue-deep/90 p-5 sm:p-6 overflow-hidden">
+                                    <div class="absolute inset-0 grid-bg-dark opacity-40"></div>
+                                    <div class="relative z-10">
+                                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                            <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Mapa de calor • item × turma</span>
+                                            <span class="text-[11px] font-mono text-mangue-lime">10 itens • 5 turmas</span>
+                                        </div>
+
+                                        <div class="mt-mini-heat" aria-hidden="true">
+                                            <i class="h2"></i><i class="h1"></i><i class="h2"></i><i class="h1"></i><i class="h3"></i><i class="h1"></i><i class="h2"></i><i class="h1"></i><i class="h2"></i><i class="h1"></i>
+                                            <i class="h3"></i><i class="h2"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h2"></i><i class="h1"></i><i class="h2"></i><i class="h1"></i><i class="h2"></i>
+                                            <i class="h4"></i><i class="h3"></i><i class="h4"></i><i class="h3"></i><i class="h4"></i><i class="h3"></i><i class="h4"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i>
+                                            <i class="h3"></i><i class="h3"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h3"></i><i class="h2"></i><i class="h3"></i><i class="h3"></i><i class="h2"></i>
+                                            <i class="h2"></i><i class="h1"></i><i class="h2"></i><i class="h2"></i><i class="h3"></i><i class="h1"></i><i class="h2"></i><i class="h2"></i><i class="h1"></i><i class="h2"></i>
+                                        </div>
+
+                                        <div class="mt-legend" style="color:#94a3b8">
+                                            <span><i style="background:rgba(244,63,94,.6)"></i> até 40%</span>
+                                            <span><i style="background:rgba(245,158,11,.6)"></i> 41–52%</span>
+                                            <span><i style="background:rgba(56,189,248,.6)"></i> 53–65%</span>
+                                            <span><i style="background:rgba(166,226,46,.65)"></i> acima de 65%</span>
+                                        </div>
+
+                                        <p class="text-[11px] text-slate-400 mt-4 leading-relaxed">
+                                            Cada célula cruza um item com uma turma. A coluna mostra o item; a linha, a turma.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- JORNADA ANALÍTICA: FLUXO ANIMADO ENTRE AS CAMADAS                 -->
+        <!-- ================================================================= -->
+        <section class="py-12 bg-mangue-navy border-b border-mangue-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-2">
+                    <div>
+                        <span class="mt-eyebrow mt-eyebrow--cyan">Jornada analítica</span>
+                        <h2 class="mt-title">Do componente curricular ao raio-X individual</h2>
+                    </div>
+                    <p class="mt-lead" style="max-width:420px">A navegação segue o mesmo zoom analítico da plataforma: cada camada explica a próxima e pode ser percorrida nos dois sentidos.</p>
+                </div>
+
+                <div class="mt-flow">
+                    <div class="mt-flow__rail" aria-hidden="true"><span class="mt-flow__dot"></span></div>
+                    <div class="mt-flow__grid mt-flow__grid--5">
+                        <article class="mt-step mt-step--dark">
+                            <span class="mt-step__num">01</span>
+                            <h3>Componente</h3>
+                            <p>Escolha a disciplina e veja o panorama de cobertura diagnóstica.</p>
+                            <span class="mt-step__meta">Vitrine</span>
+                        </article>
+                        <article class="mt-step mt-step--dark">
+                            <span class="mt-step__num">02</span>
+                            <h3>Caderno</h3>
+                            <p>Leia os 10 itens, seus significados e o desempenho por turma.</p>
+                            <span class="mt-step__meta">Instrumento</span>
+                        </article>
+                        <article class="mt-step mt-step--dark">
+                            <span class="mt-step__num">03</span>
+                            <h3>Mapa de calor</h3>
+                            <p>Compare item × turma e localize os gargalos da aprendizagem.</p>
+                            <span class="mt-step__meta">Padrões</span>
+                        </article>
+                        <article class="mt-step mt-step--dark">
+                            <span class="mt-step__num">04</span>
+                            <h3>Taxonomia</h3>
+                            <p>Classifique a natureza de cada erro e a hipótese de causa raiz.</p>
+                            <span class="mt-step__meta">Diagnóstico</span>
+                        </article>
+                        <article class="mt-step mt-step--dark">
+                            <span class="mt-step__num">05</span>
+                            <h3>Raio-X</h3>
+                            <p>Abra o perfil individual anonimizado e a trilha de recomposição.</p>
+                            <span class="mt-step__meta">Indivíduo</span>
+                        </article>
+                    </div>
+                    <div class="mt-flow__note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        Zoom do macro ao micro • leitura conectada
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SEÇÃO 3: CADERNO DIGITAL DO TESTE PILOTO (10 QUESTÕES + 5 TURMAS)    -->
+        <!-- ================================================================= -->
+        <section id="caderno-digital" class="py-14 bg-mangue-navy border-b border-mangue-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Cabeçalho e Controles -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span class="mt-eyebrow">Instrumento Diagnóstico Completo</span>
+                        <h2 class="mt-title">
+                            Caderno Digital do <span class="mangue-text-gradient">teste piloto</span> &amp; Desempenho por Turma
+                        </h2>
+                        <p class="mt-lead">
+                            Consulte os 10 itens aplicados, seus campos conceituais e a distribuição percentual de <span class="text-emerald-400 font-medium">Acertando</span>, <span class="text-amber-300 font-medium">Acertando Parcialmente</span> e <span class="text-rose-400 font-medium">Errando</span> nas 5 turmas avaliadas.
+                        </p>
+                    </div>
+
+                    <!-- Filtros e Modo de Visualização -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <!-- Filtro Operação -->
+                        <div class="flex flex-wrap items-center gap-1 bg-mangue-deep p-1 rounded-xl border border-mangue-border" id="op-filters">
+                            <button data-op="ALL" class="op-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-mangue-cyan text-mangue-deep transition cursor-pointer">Todas (10)</button>
+                            <button data-op="Adição" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">Adição</button>
+                            <button data-op="Subtração" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">Subtração</button>
+                            <button data-op="Multiplicação" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">Multiplicação</button>
+                            <button data-op="Divisão" class="op-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">Divisão</button>
+                        </div>
+
+                        <!-- Alternador Cards / Tabela -->
+                        <div class="flex items-center bg-mangue-deep p-1 rounded-xl border border-mangue-border">
+                            <button id="btn-view-cards" onclick="setQuestionsView('cards')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-mangue-card text-mangue-lime border border-mangue-border flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="layout-list" class="w-3.5 h-3.5"></i>
+                                <span>Cards</span>
+                            </button>
+                            <button id="btn-view-table" onclick="setQuestionsView('table')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="table-2" class="w-3.5 h-3.5"></i>
+                                <span>Tabela</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Container Cards das Questões -->
+                <div id="questions-cards-container" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Renderizado via JS -->
+                </div>
+
+                <!-- Container Tabela Consolidada das Questões -->
+                <div id="questions-table-container" class="hidden bg-mangue-deep border border-mangue-border rounded-2xl overflow-hidden shadow-xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-mangue-card border-b border-mangue-border text-[11px] font-mono uppercase text-slate-300">
+                                    <th class="py-3.5 px-4">Item</th>
+                                    <th class="py-3.5 px-4">Operação &amp; Significado</th>
+                                    <th class="py-3.5 px-3 text-center">6º Ano A<br><span class="text-[10px] text-slate-400">(A / P / E)</span></th>
+                                    <th class="py-3.5 px-3 text-center">7º Ano A<br><span class="text-[10px] text-slate-400">(A / P / E)</span></th>
+                                    <th class="py-3.5 px-3 text-center">8º Ano A<br><span class="text-[10px] text-slate-400">(A / P / E)</span></th>
+                                    <th class="py-3.5 px-3 text-center">9º Ano A<br><span class="text-[10px] text-slate-400">(A / P / E)</span></th>
+                                    <th class="py-3.5 px-3 text-center">9º Ano B<br><span class="text-[10px] text-slate-400">(A / P / E)</span></th>
+                                    <th class="py-3.5 px-4 text-center bg-mangue-navy/80 text-mangue-cyan" aria-label="Média Geral">Média Geral</th>
+                                </tr>
+                            </thead>
+                            <tbody id="questions-table-body" class="divide-y divide-mangue-border/60 text-xs">
+                                <!-- Renderizado via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SEÇÃO 4: MAPA DE CALOR DE PROFICIÊNCIA POR ITEM (APRIMORADO)      -->
+        <!-- ================================================================= -->
+        <section id="mapa-calor" class="py-16 bg-mangue-deep grid-bg-dark border-b border-mangue-border relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span class="mt-pill">
+                            <i data-lucide="flame" class="w-3.5 h-3.5 text-mangue-orange" aria-hidden="true"></i>
+                            Matriz psicométrica interativa
+                        </span>
+                        <h2 class="mt-title">
+                            Mapa de Calor de <span class="mangue-text-gradient">Proficiência por Item</span>
+                        </h2>
+                        <p class="mt-lead">
+                            Cruzamento visual da taxa de acerto pleno (<span class="font-mono text-mangue-cyan">% Acertando</span>) e composição de respostas entre as 5 turmas e os 10 itens. <strong class="text-white">Clique em qualquer célula</strong> para inspecionar o raio-x completo da questão.
+                        </p>
+                    </div>
+
+                    <!-- Legenda Cromática Graduada -->
+                    <div class="bg-mangue-card/90 border border-mangue-border rounded-2xl p-3.5 flex flex-wrap items-center gap-3 text-xs">
+                        <span class="font-mono text-[11px] uppercase text-slate-400 mr-1">Escala de Domínio:</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-emerald-500 shadow-sm shadow-emerald-500/40"></span>
+                            <span class="text-slate-200 font-medium">&ge; 75% Consolidado</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-sky-500 shadow-sm shadow-sky-500/40"></span>
+                            <span class="text-slate-200 font-medium">60%–74% Adequado</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-amber-500 shadow-sm shadow-amber-500/40"></span>
+                            <span class="text-slate-200 font-medium">45%–59% Atenção</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-rose-500 shadow-sm shadow-rose-500/40"></span>
+                            <span class="text-slate-200 font-medium">&lt; 45% Crítico</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card da Matriz Heatmap -->
+                <div class="mangue-ring-gradient p-[1.5px] rounded-2xl shadow-2xl">
+                    <div class="bg-mangue-navy rounded-[15px] p-4 sm:p-6">
+                        <div class="overflow-x-auto pb-2">
+                            <table id="heatmap-matrix" class="w-full min-w-[980px] border-separate border-spacing-1.5">
+                                <thead>
+                                    <tr>
+                                        <th class="text-left py-3 px-4 rounded-xl bg-mangue-deep border border-mangue-border text-xs font-display font-bold text-slate-200 w-44">
+                                            Turma / Estrato
+                                        </th>
+                                        <!-- Colunas Q1T1A a Q10T1A geradas via JS -->
+                                    </tr>
+                                </thead>
+                                <tbody id="heatmap-body">
+                                    <!-- Linhas das 5 turmas + Média Geral geradas via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Insights Automáticos do Mapa de Calor -->
+                        <div class="mt-5 pt-5 border-t border-mangue-border/80 grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-mangue-deep/90 border border-emerald-500/30 rounded-xl p-3.5 flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="trending-up" class="w-4 h-4" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono uppercase text-emerald-400 font-semibold">Maior Proficiência Global</span>
+                                    <p class="text-xs text-slate-200 mt-0.5"><strong>Q1T1A (Adição • Composição)</strong> atinge <strong>65,5%</strong> de acerto médio geral, destacando-se no 8º Ano A (89,7%).</p>
+                                </div>
+                            </div>
+                            <div class="bg-mangue-deep/90 border border-rose-500/30 rounded-xl p-3.5 flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="alert-triangle" class="w-4 h-4" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono uppercase text-rose-400 font-semibold">Ponto Crítico de Intervenção</span>
+                                    <p class="text-xs text-slate-200 mt-0.5"><strong>Q9T1A (Divisão • Medida/Quotas)</strong> registra apenas <strong>35,5%</strong> de acerto médio, exigindo recomposição imediata.</p>
+                                </div>
+                            </div>
+                            <div class="bg-mangue-deep/90 border border-amber-500/30 rounded-xl p-3.5 flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono uppercase text-amber-300 font-semibold">Zona de Transição (Parciais)</span>
+                                    <p class="text-xs text-slate-200 mt-0.5"><strong>Q3T1A (Proporcionalidade)</strong> e <strong>Q6T1A (Subtração)</strong> concentram altos índices de acerto parcial (21,8% e 22,5%).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SEÇÃO 5: PANORAMA POR TURMA & TAXONOMIA COGNITIVA DE ERROS        -->
+        <!-- ================================================================= -->
+        <section id="panorama-turmas" class="py-16 bg-mangue-navy border-b border-mangue-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Cabeçalho e Seletor de Estrato -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-8">
+                    <div>
+                        <span class="mt-eyebrow mt-eyebrow--cyan">Análise Multinível</span>
+                        <h2 class="mt-title">
+                            Panorama de Proficiência &amp; <span class="mangue-text-gradient">Taxonomia de Erros</span>
+                        </h2>
+                    </div>
+
+                    <!-- Seletor Interativo Consolidado vs Turmas -->
+                    <div class="flex flex-wrap items-center gap-1.5 bg-mangue-deep p-1.5 rounded-2xl border border-mangue-border" id="cohort-selector">
+                        <button data-cohort="ALL" class="cohort-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-mangue-orange text-mangue-deep transition cursor-pointer">
+                            Consolidado Geral (142)
+                        </button>
+                        <button data-cohort="6º Ano A" class="cohort-btn px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">
+                            6º Ano A (29)
+                        </button>
+                        <button data-cohort="7º Ano A" class="cohort-btn px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">
+                            7º Ano A (29)
+                        </button>
+                        <button data-cohort="8º Ano A" class="cohort-btn px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">
+                            8º Ano A (29)
+                        </button>
+                        <button data-cohort="9º Ano A" class="cohort-btn px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">
+                            9º Ano A (27)
+                        </button>
+                        <button data-cohort="9º Ano B" class="cohort-btn px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer">
+                            9º Ano B (28)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid Principal: Proficiência + Domínios de Erro + Subtipos -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Coluna 1: Distribuição de Proficiência (4 cols) -->
+                    <div class="lg:col-span-4 bg-mangue-deep border border-mangue-border rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-display font-bold text-base text-white">Distribuição de Proficiência</h3>
+                                <span id="cohort-badge" class="px-2.5 py-1 rounded-lg bg-mangue-card border border-mangue-border text-[11px] font-mono text-mangue-cyan">142 Estudantes</span>
+                            </div>
+                            <p id="cohort-summary-text" class="text-xs text-slate-400 mb-6 leading-relaxed">
+                                Síntese das ocorrências avaliativas consolidadas em toda a amostra escolar do teste piloto.
+                            </p>
+
+                            <!-- Barras de Proficiência -->
+                            <div id="proficiency-bars" class="space-y-5">
+                                <!-- Renderizado via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Destaque Pedagógico da Turma -->
+                        <div id="cohort-pedagogical-note" class="mt-6 pt-4 border-t border-mangue-border/80 bg-mangue-card/50 rounded-xl p-3.5 text-xs text-slate-300">
+                            <!-- Renderizado via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Coluna 2: 4 Domínios Taxonômicos de Erro (4 cols) -->
+                    <div class="lg:col-span-4 bg-mangue-deep border border-mangue-border rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-base text-white">Domínios Taxonômicos de Erro</h3>
+                            <i data-lucide="git-branch" class="w-4 h-4 text-mangue-orange" aria-hidden="true"></i>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-5">
+                            Classificação cognitiva das respostas não plenas segundo a natureza do obstáculo apresentado.
+                        </p>
+                        <div id="error-domains-list" class="space-y-4">
+                            <!-- Renderizado via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Coluna 3: Subtipos Específicos de Erro (4 cols) -->
+                    <div class="lg:col-span-4 bg-mangue-deep border border-mangue-border rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-display font-bold text-base text-white">Subtipos de Erro Mapeados</h3>
+                            <i data-lucide="microscope" class="w-4 h-4 text-mangue-purple" aria-hidden="true"></i>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-5">
+                            Detalhamento operacional dos desvios mais recorrentes para planejamento de oficinas.
+                        </p>
+                        <div id="error-subtypes-list" class="space-y-3">
+                            <!-- Renderizado via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SEÇÃO 6: 142 ESTUDANTES ANONIMIZADOS & RAIO-X INDIVIDUAL          -->
+        <!-- ================================================================= -->
+        <section id="lista-estudantes" class="py-16 bg-mangue-deep grid-bg-dark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Cabeçalho e Filtros -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span class="mt-pill">
+                            <i data-lucide="user-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                            Identificadores 100% anonimizados
+                        </span>
+                        <h2 class="mt-title">
+                            Explorador Individual dos <span class="mangue-text-gradient">142 Estudantes</span>
+                        </h2>
+                        <p class="mt-lead">
+                            Pesquise pelo código anonimizado (<span class="font-mono text-mangue-lime">estudante_1_6ano_A</span> a <span class="font-mono text-mangue-lime">estudante_28_9ano_B</span>), filtre por turma ou faixa de desempenho e clique para abrir o Raio-X Individual.
+                        </p>
+                    </div>
+
+                    <!-- Barra de Busca e Filtros -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="relative">
+                                                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true"></i>
+                            <input id="student-search" type="text" placeholder="Buscar código (ex: 8ano_A)..." class="pl-10 pr-4 py-2.5 rounded-xl bg-mangue-navy border border-mangue-border text-xs text-white placeholder-slate-400 focus:outline-none focus:border-mangue-cyan w-56 sm:w-64">
+                        </div>
+
+                        <select id="student-class-filter" class="px-3.5 py-2.5 rounded-xl bg-mangue-navy border border-mangue-border text-xs text-white focus:outline-none focus:border-mangue-cyan cursor-pointer">
+                            <option value="ALL">Todas as Turmas (142)</option>
+                            <option value="6º Ano A">6º Ano A (29)</option>
+                            <option value="7º Ano A">7º Ano A (29)</option>
+                            <option value="8º Ano A">8º Ano A (29)</option>
+                            <option value="9º Ano A">9º Ano A (27)</option>
+                            <option value="9º Ano B">9º Ano B (28)</option>
+                        </select>
+
+                        <select id="student-tier-filter" class="px-3.5 py-2.5 rounded-xl bg-mangue-navy border border-mangue-border text-xs text-white focus:outline-none focus:border-mangue-cyan cursor-pointer">
+                            <option value="ALL">Todos os Perfis</option>
+                            <option value="HIGH">Alta Performance (&ge; 80%)</option>
+                            <option value="MID">Intermediário (40%–70%)</option>
+                            <option value="CRITICAL">Prioridade de Intervenção (&le; 30%)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Contador de Resultados -->
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+                    <span id="students-count-label">Exibindo 142 de 142 estudantes anonimizados</span>
+                    <span class="hidden sm:inline font-mono text-[11px] text-slate-400">Clique em um registro para abrir o Raio-X Individual</span>
+                </div>
+
+                <!-- Tabela Responsiva de Estudantes -->
+                <div class="bg-mangue-navy border border-mangue-border rounded-2xl overflow-hidden shadow-2xl">
+                    <div class="overflow-x-auto max-h-[560px]">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="sticky top-0 z-10 bg-mangue-card border-b border-mangue-border text-[11px] font-mono uppercase text-slate-300">
+                                <tr>
+                                    <th class="py-3.5 px-4">Código do Estudante</th>
+                                    <th class="py-3.5 px-4">Turma</th>
+                                    <th class="py-3.5 px-3 text-center">Acertando</th>
+                                    <th class="py-3.5 px-3 text-center">Parcial</th>
+                                    <th class="py-3.5 px-3 text-center">Errando</th>
+                                    <th class="py-3.5 px-4">Mapa de Respostas (Q1 a Q10)</th>
+                                    <th class="py-3.5 px-4 text-right">Diagnóstico</th>
+                                </tr>
+                            </thead>
+                            <tbody id="students-table-body" class="divide-y divide-mangue-border/60 text-xs">
+                                <!-- Renderizado via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ============================================================= -->
+                <!-- DECISÕES BASEADAS EM DADOS: 4 CLUSTERS, ARRASTE E PLANO       -->
+                <!-- ============================================================= -->
+                <div id="decisoes-dados" class="mt-16 pt-12 border-t border-mangue-border/70">
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                        <div class="max-w-3xl">
+                            <span class="mt-pill">
+                                <i data-lucide="route" class="w-3.5 h-3.5"></i>
+                                Decisões baseadas em dados
+                            </span>
+                            <h2 class="mt-title">
+                                Quatro níveis. Em cada um, uma decisão diferente.
+                            </h2>
+                            <p class="mt-lead movimento-direita">
+                                Estudantes e turmas agrupados em quatro clusters de proficiência, do mais baixo ao mais elevado. Em cada nível, uma decisão diferente: uma ação pedagógica específica para o tipo de erro que se repete nesse grupo. Arraste um estudante — ou uma turma — para um nível acima e veja, a partir do tipo de erro que se repete, o que precisa avançar e os passos até esse objetivo. Leia de cima para baixo, da direita para a esquerda: cada cluster tem a sua.
+                            </p>
+                        </div>
+
+                        <div class="inline-flex rounded-xl border border-mangue-border bg-mangue-navy p-1" role="tablist" aria-label="Agrupar por">
+                            <button type="button" id="cluster-mode-students" onclick="setClusterMode('student')" class="cluster-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer">
+                                Estudantes
+                            </button>
+                            <button type="button" id="cluster-mode-classes" onclick="setClusterMode('class')" class="cluster-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer">
+                                Turmas
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl border border-mangue-border bg-mangue-navy/80 p-5 sm:p-7">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                            <span id="cluster-caption" class="text-[11px] font-mono uppercase tracking-wider text-slate-400">142 estudantes por cluster de proficiência</span>
+                            <span class="text-[11px] font-mono text-mangue-cyan" id="drag-direction-badge" tabindex="0" role="status" aria-label="Arraste para a direita">arraste para a direita
+                            <span aria-hidden="true" class="inline-block animate-pulse">→</span></span>
+                        </div>
+
+                        <div id="cluster-chart" class="grid grid-cols-2 md:grid-cols-4 gap-4" role="region" aria-label="Clusters de proficiência – arraste estudantes do nível inicial para os níveis mais altos"></div>
+
+                        <p id="cluster-hint" class="mt-5 text-[11px] text-slate-400 leading-relaxed" role="status">
+                            <span class="font-semibold text-mangue-orange">Arraste para a direita →</span> um cartão para um nível acima para abrir o plano de decisão. No toque: toque no estudante, depois no nível de destino.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Rodapé compartilhado do site (injetado por assets/js/site.js) -->
+    <div data-site-footer></div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: DETALHAMENTO DA QUESTÃO (CLIQUE NO MAPA DE CALOR / ITEM)     -->
+    <!-- ===================================================================== -->
+    <div id="question-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-mangue-deep/85 backdrop-blur-md">
+        <div class="bg-mangue-navy border border-mangue-border rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-mangue-card border-b border-mangue-border px-6 py-4 flex items-center justify-between z-10">
+                <div class="flex items-center gap-3">
+                    <span id="qm-code" class="px-3 py-1 rounded-lg bg-mangue-deep border border-mangue-cyan/40 font-mono font-bold text-sm text-mangue-cyan">Q1T1A</span>
+                    <div>
+                        <h3 id="qm-title" class="font-display font-bold text-base text-white">Adição • Composição</h3>
+                        <p id="qm-field" class="text-[11px] text-slate-400">Campo Aditivo</p>
+                    </div>
+                </div>
+                                    <button onclick="closeQuestionModal()" class="p-2 rounded-xl bg-mangue-deep hover:bg-mangue-border text-slate-300 hover:text-white transition cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+            </div>
+            <div id="qm-body" class="p-6 space-y-6">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: RAIO-X INDIVIDUAL DO ESTUDANTE ANONIMIZADO                   -->
+    <!-- ===================================================================== -->
+    <div id="student-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-mangue-deep/85 backdrop-blur-md">
+        <div class="bg-mangue-navy border border-mangue-border rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-mangue-card border-b border-mangue-border px-6 py-4 flex items-center justify-between z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl mangue-ring-gradient p-[1.5px]">
+                        <div class="w-full h-full rounded-[10px] bg-mangue-deep flex items-center justify-center text-mangue-lime font-mono font-bold text-xs">
+                            ID
+                        </div>
+                    </div>
+                    <div>
+                        <h3 id="sm-code" class="font-mono font-bold text-base sm:text-lg text-white">estudante_1_6ano_A</h3>
+                        <p id="sm-class" class="text-xs text-slate-400">6º Ano A • Diagnóstico Individual teste piloto</p>
+                    </div>
+                </div>
+                                    <button onclick="closeStudentModal()" class="p-2 rounded-xl bg-mangue-deep hover:bg-mangue-border text-slate-300 hover:text-white transition cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+            </div>
+            <div id="sm-body" class="p-6 space-y-6">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: PLANO DE DECISÃO (MINI DASHBOARD DO CLUSTER DE DESTINO)      -->
+    <!-- ===================================================================== -->
+    <div id="decision-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-mangue-deep/85 backdrop-blur-md">
+        <div class="bg-mangue-navy border border-mangue-border rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 bg-mangue-card border-b border-mangue-border px-6 py-4 flex items-center justify-between z-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl mangue-ring-gradient p-[1.5px]">
+                        <div class="w-full h-full rounded-[10px] bg-mangue-deep flex items-center justify-center text-mangue-lime">
+                            <i data-lucide="route" class="w-4 h-4" aria-hidden="true"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 id="dm-code" class="font-mono font-bold text-sm sm:text-base text-white">estudante</h3>
+                        <p id="dm-target" class="text-[11px] text-slate-400">N1 → N3</p>
+                    </div>
+                </div>
+                                    <button type="button" onclick="closeDecisionModal()" class="p-2 rounded-xl bg-mangue-deep hover:bg-mangue-border text-slate-300 hover:text-white transition cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+            </div>
+            <div id="dm-body" class="p-6 space-y-6">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA DE DADOS E INTERATIVIDADE                                      -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. VITRINE DOS 7 COMPONENTES CURRICULARES
+        const DISCIPLINES = [
+            {
+                id: 'portugues',
+                name: 'Língua Portuguesa',
+                icon: 'book-open',
+                active: false,
+                badge: 'Em breve',
+                desc: 'Leitura, inferência textual, coesão e análise linguística em micro escala.',
+                meta: 'Matriz SAEB / BNCC'
+            },
+            {
+                id: 'matematica',
+                name: 'Matemática',
+                icon: 'calculator',
+                active: true,
+                badge: 'Diagnóstico Ativo • teste piloto',
+                desc: 'Campos Conceituais Aditivo e Multiplicativo, resolução de problemas e taxonomia de erros.',
+                meta: '5 Turmas • 142 Estudantes • 10 Questões'
+            },
+            {
+                id: 'ciencias',
+                name: 'Ciências',
+                icon: 'flask-conical',
+                active: false,
+                badge: 'Em breve',
+                desc: 'Investigação científica, matéria, energia, vida, evolução e sustentabilidade.',
+                meta: 'Matriz BNCC'
+            },
+            {
+                id: 'historia',
+                name: 'História',
+                icon: 'landmark',
+                active: false,
+                badge: 'Em breve',
+                desc: 'Temporalidade, fontes históricas, processos sociais e cidadania crítica.',
+                meta: 'Matriz BNCC'
+            },
+            {
+                id: 'geografia',
+                name: 'Geografia',
+                icon: 'globe-2',
+                active: false,
+                badge: 'Em breve',
+                desc: 'Espaço geográfico, cartografia, dinâmicas territoriais e socioambientais.',
+                meta: 'Matriz BNCC'
+            },
+            {
+                id: 'artes',
+                name: 'Artes',
+                icon: 'palette',
+                active: false,
+                badge: 'Em breve',
+                desc: 'Linguagens visuais, expressão estética, patrimônio cultural e fruição.',
+                meta: 'Matriz BNCC'
+            },
+            {
+                id: 'ed-fisica',
+                name: 'Educação Física',
+                icon: 'activity',
+                active: false,
+                badge: 'Em breve',
+                desc: 'Cultura corporal de movimento, saúde, cooperação e práticas esportivas.',
+                meta: 'Matriz BNCC'
+            }
+        ];
+
+        // 2. DADOS DAS 10 QUESTÕES DO TESTE PILOTO (PERCENTUAIS REAIS DAS 5 TURMAS + MÉDIA GERAL)
+        const CLASSES_LIST = ['6º Ano A', '7º Ano A', '8º Ano A', '9º Ano A', '9º Ano B'];
+
+        const QUESTIONS_DATA = [
+            {
+                code: 'Q1T1A',
+                number: 1,
+                operation: 'Adição',
+                field: 'Campo Aditivo',
+                meaning: 'Composição (Parte + Parte = Todo)',
+                statement: 'Em uma campanha de arrecadação de livros na escola, a turma da manhã arrecadou 145 exemplares e a turma da tarde arrecadou 138 exemplares. Quantos livros foram arrecadados ao todo pelas duas turmas?',
+                stats: {
+                    '6º Ano A': { a: 55.2, p: 20.7, e: 24.1 },
+                    '7º Ano A': { a: 82.4, p: 10.7, e: 6.9 },
+                    '8º Ano A': { a: 89.7, p: 10.3, e: 0.0 },
+                    '9º Ano A': { a: 51.9, p: 25.9, e: 22.2 },
+                    '9º Ano B': { a: 48.1, p: 29.6, e: 22.2 },
+                    'Média Geral': { a: 65.5, p: 19.4, e: 15.1 }
+                }
+            },
+            {
+                code: 'Q2T1A',
+                number: 2,
+                operation: 'Subtração',
+                field: 'Campo Aditivo',
+                meaning: 'Comparação (Diferença entre quantidades)',
+                statement: 'Lucas coleciona figurinhas e já possui 320 unidades. Seu primo Pedro tem 245 figurinhas. Quantas figurinhas Lucas tem a mais que Pedro?',
+                stats: {
+                    '6º Ano A': { a: 41.4, p: 17.2, e: 41.4 },
+                    '7º Ano A': { a: 48.3, p: 17.2, e: 34.5 },
+                    '8º Ano A': { a: 69.0, p: 17.2, e: 13.8 },
+                    '9º Ano A': { a: 55.6, p: 33.3, e: 11.1 },
+                    '9º Ano B': { a: 55.6, p: 22.2, e: 22.2 },
+                    'Média Geral': { a: 54.0, p: 21.4, e: 24.6 }
+                }
+            },
+            {
+                code: 'Q3T1A',
+                number: 3,
+                operation: 'Multiplicação',
+                field: 'Campo Multiplicativo',
+                meaning: 'Proporcionalidade Simples (1-para-muitos)',
+                statement: 'Cada caixa utilizada na organização da biblioteca comporta exatamente 24 livros. Se a equipe organizou 15 caixas completas, quantos livros foram guardados?',
+                stats: {
+                    '6º Ano A': { a: 37.9, p: 24.1, e: 37.9 },
+                    '7º Ano A': { a: 41.4, p: 20.7, e: 37.9 },
+                    '8º Ano A': { a: 58.6, p: 31.0, e: 10.3 },
+                    '9º Ano A': { a: 59.3, p: 11.1, e: 29.6 },
+                    '9º Ano B': { a: 44.4, p: 22.2, e: 33.3 },
+                    'Média Geral': { a: 48.3, p: 21.8, e: 29.9 }
+                }
+            },
+            {
+                code: 'Q4T1A',
+                number: 4,
+                operation: 'Divisão',
+                field: 'Campo Multiplicativo',
+                meaning: 'Partição (Repartição equitativa)',
+                statement: 'A coordenação pedagógica recebeu 216 lápis de cor e deseja distribuí-los igualmente entre 8 salas de aula. Quantos lápis cada sala receberá?',
+                stats: {
+                    '6º Ano A': { a: 34.5, p: 13.8, e: 51.7 },
+                    '7º Ano A': { a: 37.9, p: 13.8, e: 48.3 },
+                    '8º Ano A': { a: 62.1, p: 6.9, e: 31.0 },
+                    '9º Ano A': { a: 48.1, p: 7.4, e: 44.4 },
+                    '9º Ano B': { a: 37.0, p: 14.8, e: 48.1 },
+                    'Média Geral': { a: 43.9, p: 11.3, e: 44.8 }
+                }
+            },
+            {
+                code: 'Q5T1A',
+                number: 5,
+                operation: 'Adição',
+                field: 'Campo Aditivo',
+                meaning: 'Transformação (Estado Inicial + Transf. Positiva)',
+                statement: 'A meta de vendas de uma loja em janeiro foi de 1.500 produtos. Em fevereiro, a meta passou a ser 250 produtos a mais que em janeiro. Qual foi a meta de vendas para fevereiro?',
+                stats: {
+                    '6º Ano A': { a: 48.3, p: 17.2, e: 34.5 },
+                    '7º Ano A': { a: 51.7, p: 13.8, e: 34.5 },
+                    '8º Ano A': { a: 86.2, p: 6.9, e: 6.9 },
+                    '9º Ano A': { a: 66.7, p: 14.8, e: 18.5 },
+                    '9º Ano B': { a: 51.9, p: 14.8, e: 33.3 },
+                    'Média Geral': { a: 61.0, p: 13.5, e: 25.5 }
+                }
+            },
+            {
+                code: 'Q6T1A',
+                number: 6,
+                operation: 'Subtração',
+                field: 'Campo Aditivo',
+                meaning: 'Retirada (Separação: Todo - Parte)',
+                statement: 'Um livro impresso custa R$ 50,00. O mesmo título em versão digital custa R$ 15,00 a menos. Qual é o preço da versão digital desse livro?',
+                stats: {
+                    '6º Ano A': { a: 44.8, p: 20.7, e: 34.5 },
+                    '7º Ano A': { a: 44.8, p: 24.1, e: 31.0 },
+                    '8º Ano A': { a: 72.4, p: 20.7, e: 6.9 },
+                    '9º Ano A': { a: 51.9, p: 25.9, e: 22.2 },
+                    '9º Ano B': { a: 44.4, p: 21.1, e: 34.5 },
+                    'Média Geral': { a: 51.7, p: 22.5, e: 25.8 }
+                }
+            },
+            {
+                code: 'Q7T1A',
+                number: 7,
+                operation: 'Adição',
+                field: 'Campo Aditivo',
+                meaning: 'Composição de Transformações (Variação de Estado)',
+                statement: 'Em um estacionamento, havia 50 carros. Pela manhã, saíram 15 carros e, à tarde, chegaram mais 20 carros. Quantos carros há no estacionamento agora?',
+                stats: {
+                    '6º Ano A': { a: 37.9, p: 20.7, e: 41.4 },
+                    '7º Ano A': { a: 41.4, p: 20.7, e: 37.9 },
+                    '8º Ano A': { a: 72.4, p: 17.2, e: 10.3 },
+                    '9º Ano A': { a: 59.3, p: 22.2, e: 18.5 },
+                    '9º Ano B': { a: 44.4, p: 18.5, e: 37.0 },
+                    'Média Geral': { a: 51.1, p: 19.9, e: 29.0 }
+                }
+            },
+            {
+                code: 'Q8T1A',
+                number: 8,
+                operation: 'Multiplicação',
+                field: 'Campo Multiplicativo',
+                meaning: 'Configuração Retangular (Linhas × Colunas)',
+                statement: 'O auditório da escola possui 18 fileiras com 14 poltronas em cada fileira. Qual é a capacidade total de pessoas sentadas nesse auditório?',
+                stats: {
+                    '6º Ano A': { a: 41.4, p: 13.8, e: 44.8 },
+                    '7º Ano A': { a: 44.8, p: 13.8, e: 41.4 },
+                    '8º Ano A': { a: 79.3, p: 3.4, e: 17.2 },
+                    '9º Ano A': { a: 70.4, p: 7.4, e: 22.2 },
+                    '9º Ano B': { a: 51.9, p: 11.1, e: 37.0 },
+                    'Média Geral': { a: 57.6, p: 9.9, e: 32.5 }
+                }
+            },
+            {
+                code: 'Q9T1A',
+                number: 9,
+                operation: 'Divisão',
+                field: 'Campo Multiplicativo',
+                meaning: 'Medida (Quotas: Quantas vezes cabe)',
+                statement: 'Uma fita de 180 centímetros será cortada em pedaços iguais de 12 centímetros cada um para confeccionar crachás. Quantos pedaços serão obtidos?',
+                stats: {
+                    '6º Ano A': { a: 24.1, p: 10.3, e: 65.5 },
+                    '7º Ano A': { a: 27.6, p: 10.3, e: 62.1 },
+                    '8º Ano A': { a: 51.7, p: 6.9, e: 41.4 },
+                    '9º Ano A': { a: 48.1, p: 0.0, e: 51.9 },
+                    '9º Ano B': { a: 25.9, p: 7.4, e: 66.7 },
+                    'Média Geral': { a: 35.5, p: 7.0, e: 57.5 }
+                }
+            },
+            {
+                code: 'Q10T1A',
+                number: 10,
+                operation: 'Adição',
+                field: 'Campo Aditivo',
+                meaning: 'Transformação Sucessiva (Acréscimo iterativo)',
+                statement: 'No início de um jogo educativo, Flávia tinha 42 pontos. Na primeira rodada ela ganhou 18 pontos e, na segunda rodada, ganhou mais 25 pontos. Com quantos pontos Flávia terminou o jogo?',
+                stats: {
+                    '6º Ano A': { a: 51.7, p: 17.2, e: 31.0 },
+                    '7º Ano A': { a: 55.2, p: 17.2, e: 27.6 },
+                    '8º Ano A': { a: 89.7, p: 6.9, e: 3.4 },
+                    '9º Ano A': { a: 66.7, p: 14.8, e: 18.5 },
+                    '9º Ano B': { a: 51.9, p: 18.5, e: 29.6 },
+                    'Média Geral': { a: 63.0, p: 14.9, e: 22.1 }
+                }
+            }
+        ];
+
+        // 3. DADOS DE PANORAMA E TAXONOMIA POR ESTRATO (CONSOLIDADO + 5 TURMAS)
+        const COHORT_ANALYTICS = {
+            'ALL': {
+                label: '142 Estudantes (5 Turmas)',
+                summary: 'Síntese das ocorrências avaliativas consolidadas em toda a amostra escolar do teste piloto (755 acertos plenos, 229 parciais e 436 erros na amostra de referência).',
+                proficiency: { a: 53.17, p: 16.13, e: 30.70, occA: 755, occP: 229, occE: 436 },
+                note: 'Diagnóstico Global: Quase metade das falhas (47,03%) decorre de Erro de Interpretação, indicando necessidade de leitura guiada dos enunciados antes da modelagem aritmética.',
+                domains: [
+                    { name: 'Erro de Interpretação', freq: 205, pct: 47.03, color: 'bg-rose-500' },
+                    { name: 'Erro Numérico', freq: 116, pct: 26.49, color: 'bg-amber-400' },
+                    { name: 'Erro Relacional', freq: 99, pct: 22.70, color: 'bg-orange-500' },
+                    { name: 'Erro de Cálculo', freq: 16, pct: 3.78, color: 'bg-sky-400' }
+                ],
+                subtypes: [
+                    { name: 'Compreensão Incompleta do Enunciado', pct: 39.46, domain: 'Interpretação' },
+                    { name: 'Escolha de Operação Inadequada', pct: 20.54, domain: 'Relacional' },
+                    { name: 'Erros na Tabuada/Fatos Básicos', pct: 15.68, domain: 'Numérico' },
+                    { name: 'Deslizes no Procedimento Padrão', pct: 5.95, domain: 'Numérico' },
+                    { name: 'Identificação Incorreta dos Dados', pct: 5.41, domain: 'Interpretação' },
+                    { name: 'Inversão de Operações', pct: 4.32, domain: 'Relacional' }
+                ]
+            },
+            '6º Ano A': {
+                label: '29 Estudantes • 6º Ano A',
+                summary: 'Turma em transição dos Anos Iniciais para os Finais, com o Top 5 da turma em 80% de acerto, mas alta incidência de dificuldades de leitura de problemas.',
+                proficiency: { a: 42.4, p: 17.6, e: 40.0, occA: 123, occP: 51, occE: 116 },
+                note: 'Destaque 6º Ano A: Excelente resposta em Adição/Composição (Q1T1A), porém 54% dos erros concentram-se na interpretação de problemas de duas etapas (Q7T1A) e Divisão (Q9T1A).',
+                domains: [
+                    { name: 'Erro de Interpretação', freq: 62, pct: 53.45, color: 'bg-rose-500' },
+                    { name: 'Erro Numérico', freq: 29, pct: 25.00, color: 'bg-amber-400' },
+                    { name: 'Erro Relacional', freq: 20, pct: 17.24, color: 'bg-orange-500' },
+                    { name: 'Erro de Cálculo', freq: 5, pct: 4.31, color: 'bg-sky-400' }
+                ],
+                subtypes: [
+                    { name: 'Compreensão Incompleta do Enunciado', pct: 44.83, domain: 'Interpretação' },
+                    { name: 'Erros na Tabuada/Fatos Básicos', pct: 18.97, domain: 'Numérico' },
+                    { name: 'Escolha de Operação Inadequada', pct: 15.52, domain: 'Relacional' },
+                    { name: 'Identificação Incorreta dos Dados', pct: 8.62, domain: 'Interpretação' },
+                    { name: 'Deslizes no Procedimento Padrão', pct: 6.03, domain: 'Numérico' }
+                ]
+            },
+            '7º Ano A': {
+                label: '29 Estudantes • 7º Ano A',
+                summary: 'Forte consolidação em problemas aditivos diretos (82,4% em Q1T1A), com gargalo concentrado na compreensão de enunciados com variações sucessivas.',
+                proficiency: { a: 47.6, p: 16.6, e: 35.8, occA: 138, occP: 48, occE: 104 },
+                note: 'Destaque 7º Ano A: 52% dos erros totais derivam de compreensão incompleta do enunciado, especialmente ao distinguir acréscimos e retiradas sucessivas.',
+                domains: [
+                    { name: 'Erro de Interpretação', freq: 54, pct: 51.92, color: 'bg-rose-500' },
+                    { name: 'Erro Numérico', freq: 26, pct: 25.00, color: 'bg-amber-400' },
+                    { name: 'Erro Relacional', freq: 20, pct: 19.23, color: 'bg-orange-500' },
+                    { name: 'Erro de Cálculo', freq: 4, pct: 3.85, color: 'bg-sky-400' }
+                ],
+                subtypes: [
+                    { name: 'Compreensão Incompleta do Enunciado', pct: 45.19, domain: 'Interpretação' },
+                    { name: 'Escolha de Operação Inadequada', pct: 17.31, domain: 'Relacional' },
+                    { name: 'Erros na Tabuada/Fatos Básicos', pct: 16.35, domain: 'Numérico' },
+                    { name: 'Deslizes no Procedimento Padrão', pct: 8.65, domain: 'Numérico' },
+                    { name: 'Identificação Incorreta dos Dados', pct: 6.73, domain: 'Interpretação' }
+                ]
+            },
+            '8º Ano A': {
+                label: '29 Estudantes • 8º Ano A',
+                summary: 'Melhor desempenho global da escola, com estudantes do topo atingindo 100% de aproveitamento e domínio expressivo no Campo Aditivo (acima de 86%).',
+                proficiency: { a: 73.1, p: 12.8, e: 14.1, occA: 212, occP: 37, occE: 41 },
+                note: 'Destaque 8º Ano A: Baixíssima taxa de erro (14,1%). Quando ocorrem falhas, predominam desvios numéricos na tabuada e escolha relacional na Divisão por Quotas (Q9T1A).',
+                domains: [
+                    { name: 'Erro Numérico', freq: 16, pct: 39.02, color: 'bg-amber-400' },
+                    { name: 'Erro Relacional', freq: 13, pct: 31.71, color: 'bg-orange-500' },
+                    { name: 'Erro de Interpretação', freq: 9, pct: 21.95, color: 'bg-rose-500' },
+                    { name: 'Erro de Cálculo', freq: 3, pct: 7.32, color: 'bg-sky-400' }
+                ],
+                subtypes: [
+                    { name: 'Erros na Tabuada/Fatos Básicos', pct: 29.27, domain: 'Numérico' },
+                    { name: 'Escolha de Operação Inadequada', pct: 26.83, domain: 'Relacional' },
+                    { name: 'Compreensão Incompleta do Enunciado', pct: 17.07, domain: 'Interpretação' },
+                    { name: 'Deslizes no Procedimento Padrão', pct: 9.76, domain: 'Numérico' },
+                    { name: 'Inversão de Operações', pct: 4.88, domain: 'Relacional' }
+                ]
+            },
+            '9º Ano A': {
+                label: '27 Estudantes • 9º Ano A',
+                summary: 'Estrato de alta performance consolidado no topo da turma, mas com grupo intermediário apresentando troca de operações em problemas multiplicativos.',
+                proficiency: { a: 57.8, p: 16.3, e: 25.9, occA: 156, occP: 44, occE: 70 },
+                note: 'Destaque 9º Ano A: 25% dos erros concentram-se na escolha de operação inadequada, sobretudo confundindo multiplicação e divisão em contextos de partição e medida.',
+                domains: [
+                    { name: 'Erro de Interpretação', freq: 27, pct: 38.57, color: 'bg-rose-500' },
+                    { name: 'Erro Relacional', freq: 21, pct: 30.00, color: 'bg-orange-500' },
+                    { name: 'Erro Numérico', freq: 18, pct: 25.71, color: 'bg-amber-400' },
+                    { name: 'Erro de Cálculo', freq: 4, pct: 5.71, color: 'bg-sky-400' }
+                ],
+                subtypes: [
+                    { name: 'Compreensão Incompleta do Enunciado', pct: 31.43, domain: 'Interpretação' },
+                    { name: 'Escolha de Operação Inadequada', pct: 25.71, domain: 'Relacional' },
+                    { name: 'Erros na Tabuada/Fatos Básicos', pct: 18.57, domain: 'Numérico' },
+                    { name: 'Deslizes no Procedimento Padrão', pct: 7.14, domain: 'Numérico' },
+                    { name: 'Identificação Incorreta dos Dados', pct: 7.14, domain: 'Interpretação' }
+                ]
+            },
+            '9º Ano B': {
+                label: '28 Estudantes • 9º Ano B',
+                summary: 'Distribuição bimodal: topo da turma com 100% de acerto e grupo de prioridade de intervenção com alta taxa de inversão de operações.',
+                proficiency: { a: 45.0, p: 17.5, e: 37.5, occA: 126, occP: 49, occE: 105 },
+                note: 'Destaque 9º Ano B: Alta incidência de Inversão de Operações (somar em vez de subtrair na comparação/retirada) no estrato crítico da turma.',
+                domains: [
+                    { name: 'Erro Relacional', freq: 41, pct: 39.05, color: 'bg-orange-500' },
+                    { name: 'Erro de Interpretação', freq: 38, pct: 36.19, color: 'bg-rose-500' },
+                    { name: 'Erro Numérico', freq: 21, pct: 20.00, color: 'bg-amber-400' },
+                    { name: 'Erro de Cálculo', freq: 5, pct: 4.76, color: 'bg-sky-400' }
+                ],
+                subtypes: [
+                    { name: 'Inversão de Operações', pct: 24.76, domain: 'Relacional' },
+                    { name: 'Compreensão Incompleta do Enunciado', pct: 28.57, domain: 'Interpretação' },
+                    { name: 'Escolha de Operação Inadequada', pct: 14.29, domain: 'Relacional' },
+                    { name: 'Erros na Tabuada/Fatos Básicos', pct: 14.29, domain: 'Numérico' },
+                    { name: 'Identificação Incorreta dos Dados', pct: 7.62, domain: 'Interpretação' }
+                ]
+            }
+        };
+
+        // 4. GERAÇÃO DETERMINÍSTICA DOS 142 ESTUDANTES 100% ANONIMIZADOS
+        // Padrão estrito: estudante_1_6ano_A ... estudante_28_9ano_B
+        const CLASS_CONFIGS = [
+            { name: '6º Ano A', suffix: '6ano_A', count: 29, avgAcc: 4.2 },
+            { name: '7º Ano A', suffix: '7ano_A', count: 29, avgAcc: 4.8 },
+            { name: '8º Ano A', suffix: '8ano_A', count: 29, avgAcc: 7.3 },
+            { name: '9º Ano A', suffix: '9ano_A', count: 27, avgAcc: 5.8 },
+            { name: '9º Ano B', suffix: '9ano_B', count: 28, avgAcc: 4.5 }
+        ];
+
+        const ERROR_CATALOG = {
+            'Adição': [
+                { domain: 'Erro de Interpretação', subtype: 'Compreensão Incompleta do Enunciado' },
+                { domain: 'Erro Numérico', subtype: 'Erros na Tabuada/Fatos Básicos' },
+                { domain: 'Erro de Interpretação', subtype: 'Identificação Incorreta dos Dados' },
+                { domain: 'Erro de Cálculo', subtype: 'Falta de Compreensão do Valor Posicional' }
+            ],
+            'Subtração': [
+                { domain: 'Erro Relacional', subtype: 'Escolha de Operação Inadequada' },
+                { domain: 'Erro Relacional', subtype: 'Inversão de Operações' },
+                { domain: 'Erro de Interpretação', subtype: 'Compreensão Incompleta do Enunciado' },
+                { domain: 'Erro Numérico', subtype: 'Deslizes no Procedimento Padrão' }
+            ],
+            'Multiplicação': [
+                { domain: 'Erro Relacional', subtype: 'Escolha de Operação Inadequada' },
+                { domain: 'Erro Numérico', subtype: 'Erros na Tabuada/Fatos Básicos' },
+                { domain: 'Erro de Cálculo', subtype: 'Dificuldade com Operações Complexas' },
+                { domain: 'Erro de Interpretação', subtype: 'Compreensão Incompleta do Enunciado' }
+            ],
+            'Divisão': [
+                { domain: 'Erro Relacional', subtype: 'Escolha de Operação Inadequada' },
+                { domain: 'Erro Numérico', subtype: 'Erros na Tabuada/Fatos Básicos' },
+                { domain: 'Erro de Interpretação', subtype: 'Compreensão Incompleta do Enunciado' },
+                { domain: 'Erro Numérico', subtype: 'Incapacidade de Realizar o Algoritmo' }
+            ]
+        };
+
+        // Pseudo-random determinístico para consistência estatística
+        function seededRandom(seed) {
+            let x = Math.sin(seed * 9301 + 49297) * 233280;
+            return x - Math.floor(x);
+        }
+
+        // Geração determinística por item.
+        // Para cada turma, os totais de Acertando, Parcial e Errando de cada questão
+        // reproduzem exatamente a matriz de proficiência (QUESTIONS_DATA). Assim, a
+        // lista de estudantes, o mapa de calor e os painéis por turma contam a mesma
+        // história — condição necessária para o diagnóstico individual ser confiável.
+        const ALL_STUDENTS = [];
+
+        CLASS_CONFIGS.forEach((cls, cIdx) => {
+            const students = Array.from({ length: cls.count }, (_, index) => ({
+                code: `estudante_${index + 1}_${cls.suffix}`,
+                indexInClass: index + 1,
+                className: cls.name,
+                // Posição do estudante no estrato da turma (1 = topo).
+                ability: (cls.count - index - 0.5) / cls.count,
+                items: []
+            }));
+
+            QUESTIONS_DATA.forEach((q, qIdx) => {
+                const stats = q.stats[cls.name];
+                const countA = Math.round((stats.a / 100) * cls.count);
+                const countP = Math.min(
+                    Math.round((stats.p / 100) * cls.count),
+                    cls.count - countA
+                );
+
+                const ranked = students
+                    .map((student) => ({
+                        student,
+                        priority:
+                            student.ability * 0.45 +
+                            seededRandom(cIdx * 1000 + student.indexInClass * 37 + qIdx * 101) * 0.55
+                    }))
+                    .sort((a, b) => b.priority - a.priority);
+
+                ranked.forEach(({ student }, rank) => {
+                    const status = rank < countA ? 'A' : rank < countA + countP ? 'P' : 'E';
+                    let errorDomain = null;
+                    let errorSubtype = null;
+
+                    if (status !== 'A') {
+                        const errList = ERROR_CATALOG[q.operation];
+                        const picked = errList[(student.indexInClass + qIdx + rank) % errList.length];
+                        errorDomain = picked.domain;
+                        errorSubtype = picked.subtype;
+                    }
+
+                    student.items[qIdx] = {
+                        questionCode: q.code,
+                        operation: q.operation,
+                        field: q.field,
+                        meaning: q.meaning,
+                        status,
+                        errorDomain,
+                        errorSubtype
+                    };
+                });
+            });
+
+            students.forEach((student) => {
+                const countA = student.items.filter(it => it.status === 'A').length;
+                const countP = student.items.filter(it => it.status === 'P').length;
+                const countE = student.items.filter(it => it.status === 'E').length;
+
+                ALL_STUDENTS.push({
+                    code: student.code,
+                    indexInClass: student.indexInClass,
+                    className: student.className,
+                    countA,
+                    countP,
+                    countE,
+                    pctA: countA * 10,
+                    pctP: countP * 10,
+                    pctE: countE * 10,
+                    items: student.items
+                });
+            });
+        });
+
+        // =====================================================================
+        // NAVEGAÇÃO ENTRE VITRINE (7 DISCIPLINAS) E PAINEL DE MATEMÁTICA
+        // =====================================================================
+        function openMathDashboard() {
+            document.getElementById('view-disciplines').classList.add('hidden');
+            document.getElementById('view-math').classList.remove('hidden');
+            document.getElementById('proto-subnav').classList.add('is-math');
+            document.getElementById('btn-back-disciplines').classList.remove('hidden');
+            document.getElementById('btn-back-disciplines').classList.add('inline-flex');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function switchToDisciplines() {
+            document.getElementById('view-math').classList.add('hidden');
+            document.getElementById('view-disciplines').classList.remove('hidden');
+            document.getElementById('proto-subnav').classList.remove('is-math');
+            document.getElementById('btn-back-disciplines').classList.add('hidden');
+            document.getElementById('btn-back-disciplines').classList.remove('inline-flex');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // =====================================================================
+        // RENDERIZAÇÃO DA VITRINE DAS 7 DISCIPLINAS
+        // =====================================================================
+        function renderDisciplines() {
+            const grid = document.getElementById('disciplines-grid');
+            grid.innerHTML = DISCIPLINES.map(d => {
+                if (d.active) {
+                    return `
+                        <div onclick="openMathDashboard()" class="mangue-ring-gradient p-[2px] rounded-2xl shadow-2xl shadow-mangue-cyan/15 hover:scale-[1.02] transition-all cursor-pointer group">
+                            <div class="bg-mangue-navy rounded-[14px] p-6 h-full flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-4">
+                                        <div class="w-12 h-12 rounded-xl bg-mangue-card border border-mangue-cyan/40 flex items-center justify-center text-mangue-cyan group-hover:bg-mangue-cyan group-hover:text-mangue-deep transition-colors">
+                                            <i data-lucide="${d.icon}" class="w-6 h-6"></i>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-full bg-mangue-lime/15 border border-mangue-lime/40 text-mangue-lime font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-mangue-lime animate-ping"></span>
+                                            Ativo
+                                        </span>
+                                    </div>
+                                    <span class="inline-block text-[11px] font-mono text-mangue-orange font-semibold mb-1">${d.badge}</span>
+                                    <h2 class="font-display font-extrabold text-xl text-white group-hover:text-mangue-cyan transition-colors">${d.name}</h2>
+                                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">${d.desc}</p>
+                                </div>
+                                <div class="mt-6 pt-4 border-t border-mangue-border flex items-center justify-between">
+                                    <span class="text-[11px] font-mono text-slate-400">${d.meta}</span>
+                                    <span class="w-8 h-8 rounded-lg bg-mangue-card group-hover:bg-mangue-orange group-hover:text-mangue-deep text-white flex items-center justify-center transition-colors">
+                                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="bg-mangue-navy/60 border border-mangue-border/70 rounded-2xl p-6 flex flex-col justify-between opacity-75 select-none">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-4">
+                                    <div class="w-12 h-12 rounded-xl bg-mangue-card/70 border border-mangue-border flex items-center justify-center text-slate-400">
+                                        <i data-lucide="${d.icon}" class="w-6 h-6"></i>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-mangue-card border border-mangue-border text-slate-400 font-mono text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1">
+                                        <i data-lucide="lock" class="w-3 h-3"></i>
+                                        ${d.badge}
+                                    </span>
+                                </div>
+                                <h2 class="font-display font-bold text-lg text-slate-200">${d.name}</h2>
+                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">${d.desc}</p>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-mangue-border/50 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                                <span>${d.meta}</span>
+                                <span>Em implantação</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        // =====================================================================
+        // RENDERIZAÇÃO DO CADERNO DIGITAL (10 QUESTÕES + 5 TURMAS)
+        // =====================================================================
+        let currentOpFilter = 'ALL';
+
+        function getOpBadgeStyle(op) {
+            switch (op) {
+                case 'Adição': return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+                case 'Subtração': return 'bg-orange-500/15 text-orange-300 border-orange-500/30';
+                case 'Multiplicação': return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+                case 'Divisão': return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+                default: return 'bg-slate-500/15 text-slate-300 border-slate-500/30';
+            }
+        }
+
+        function renderQuestions() {
+            const filtered = currentOpFilter === 'ALL'
+                ? QUESTIONS_DATA
+                : QUESTIONS_DATA.filter(q => q.operation === currentOpFilter);
+
+            // 1. Cards Detalhados
+            const cardsContainer = document.getElementById('questions-cards-container');
+            cardsContainer.innerHTML = filtered.map(q => {
+                const rows = [...CLASSES_LIST, 'Média Geral'].map(cls => {
+                    const st = q.stats[cls];
+                    const isAvg = cls === 'Média Geral';
+                    return `
+                        <div class="${isAvg ? 'bg-mangue-card/90 border border-mangue-cyan/30 rounded-xl p-2.5 mt-2' : 'py-1.5'}">
+                            <div class="flex items-center justify-between text-[11px] mb-1">
+                                <span class="${isAvg ? 'font-bold text-mangue-cyan' : 'font-medium text-slate-300'}">${cls}</span>
+                                <div class="flex items-center gap-2.5 font-mono text-[11px]">
+                                    <span class="text-emerald-400 font-semibold" title="Acertando">${st.a.toFixed(1)}%</span>
+                                    <span class="text-amber-300" title="Acertando Parcialmente">${st.p.toFixed(1)}%</span>
+                                    <span class="text-rose-400" title="Errando">${st.e.toFixed(1)}%</span>
+                                </div>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-mangue-deep overflow-hidden flex">
+                                <div style="width: ${st.a}%" class="bg-emerald-500 h-full" title="Acertando: ${st.a}%"></div>
+                                <div style="width: ${st.p}%" class="bg-amber-400 h-full" title="Parcial: ${st.p}%"></div>
+                                <div style="width: ${st.e}%" class="bg-rose-500 h-full" title="Errando: ${st.e}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <article class="bg-mangue-deep border border-mangue-border hover:border-mangue-cyan/40 rounded-2xl p-6 flex flex-col justify-between transition-all shadow-lg">
+                        <div>
+                            <!-- Topo da Questão -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg bg-mangue-card border border-mangue-border font-mono font-bold text-xs text-mangue-lime">${q.code}</span>
+                                    <span class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold ${getOpBadgeStyle(q.operation)}">${q.operation}</span>
+                                    <span class="text-[11px] font-mono text-slate-400">${q.field}</span>
+                                </div>
+                                <button onclick="openQuestionModal('${q.code}')" class="text-[11px] font-semibold text-mangue-cyan hover:underline flex items-center gap-1 cursor-pointer">
+                                    <span>Ampliar</span>
+                                    <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                                </button>
+                            </div>
+
+                            <p class="text-xs font-semibold text-mangue-orange mb-2">${q.meaning}</p>
+
+                            <!-- Enunciado -->
+                            <div class="bg-mangue-navy/90 border border-mangue-border/80 rounded-xl p-4 mb-5">
+                                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                    <strong class="text-white font-mono mr-1">${String(q.number).padStart(2, '0')}.</strong> ${q.statement}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Percentuais por Turma -->
+                        <div>
+                            <div class="flex items-center justify-between text-[10px] font-mono uppercase text-slate-400 mb-2">
+                                <span>Desempenho por Turma</span>
+                                <span>Acerto • Parcial • Erro</span>
+                            </div>
+                            <div class="space-y-1">
+                                ${rows}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // 2. Tabela Consolidada
+            const tbody = document.getElementById('questions-table-body');
+            tbody.innerHTML = filtered.map(q => {
+                const cols = CLASSES_LIST.map(cls => {
+                    const st = q.stats[cls];
+                    return `
+                        <td class="py-3.5 px-3 text-center font-mono whitespace-nowrap">
+                            <span class="text-emerald-400 font-bold">${st.a.toFixed(1)}%</span>
+                            <span class="text-slate-600 mx-0.5">/</span>
+                            <span class="text-amber-300">${st.p.toFixed(1)}%</span>
+                            <span class="text-slate-600 mx-0.5">/</span>
+                            <span class="text-rose-400">${st.e.toFixed(1)}%</span>
+                        </td>
+                    `;
+                }).join('');
+
+                const avg = q.stats['Média Geral'];
+                return `
+                    <tr onclick="openQuestionModal('${q.code}')" class="hover:bg-mangue-card/70 transition cursor-pointer">
+                        <td class="py-3.5 px-4 font-mono font-bold text-mangue-lime">${q.code}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-semibold text-white">${q.operation} • <span class="text-slate-300 font-normal">${q.meaning}</span></div>
+                            <div class="text-[11px] text-slate-400 line-clamp-1 mt-0.5">${q.statement}</div>
+                        </td>
+                        ${cols}
+                        <td class="py-3.5 px-4 text-center font-mono bg-mangue-navy/60 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">${avg.a.toFixed(1)}%</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function setQuestionsView(mode) {
+            const btnCards = document.getElementById('btn-view-cards');
+            const btnTable = document.getElementById('btn-view-table');
+            const cardsEl = document.getElementById('questions-cards-container');
+            const tableEl = document.getElementById('questions-table-container');
+
+            if (mode === 'cards') {
+                cardsEl.classList.remove('hidden');
+                tableEl.classList.add('hidden');
+                btnCards.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-mangue-card text-mangue-lime border border-mangue-border flex items-center gap-1.5 cursor-pointer';
+                btnTable.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 cursor-pointer';
+            } else {
+                cardsEl.classList.add('hidden');
+                tableEl.classList.remove('hidden');
+                btnTable.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-mangue-card text-mangue-lime border border-mangue-border flex items-center gap-1.5 cursor-pointer';
+                btnCards.className = 'px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 cursor-pointer';
+            }
+        }
+
+        // =====================================================================
+        // RENDERIZAÇÃO DO MAPA DE CALOR DE PROFICIÊNCIA POR ITEM (APRIMORADO)
+        // =====================================================================
+        function getHeatmapCellStyle(accPct) {
+            if (accPct >= 75) {
+                return {
+                    bg: 'bg-gradient-to-br from-emerald-500/35 to-lime-500/25 border-emerald-400/50',
+                    text: 'text-emerald-200',
+                    tag: 'Consolidado'
+                };
+            } else if (accPct >= 60) {
+                return {
+                    bg: 'bg-gradient-to-br from-sky-500/30 to-indigo-500/25 border-sky-400/45',
+                    text: 'text-sky-200',
+                    tag: 'Adequado'
+                };
+            } else if (accPct >= 45) {
+                return {
+                    bg: 'bg-gradient-to-br from-amber-500/30 to-orange-500/25 border-amber-400/45',
+                    text: 'text-amber-200',
+                    tag: 'Atenção'
+                };
+            } else {
+                return {
+                    bg: 'bg-gradient-to-br from-rose-600/35 to-pink-600/25 border-rose-400/50',
+                    text: 'text-rose-200',
+                    tag: 'Crítico'
+                };
+            }
+        }
+
+        function renderHeatmap() {
+            const theadRow = document.querySelector('#heatmap-matrix thead tr');
+            const tbody = document.getElementById('heatmap-body');
+
+            // Cabeçalhos das 10 questões
+            theadRow.innerHTML = `
+                <th class="text-left py-3 px-4 rounded-xl bg-mangue-deep border border-mangue-border text-xs font-display font-bold text-slate-200 w-44">
+                    Turma / Estrato
+                </th>
+                ${QUESTIONS_DATA.map((q, idx) => `
+                    <th data-col="${idx}" onclick="openQuestionModal('${q.code}')" class="heatmap-col-header py-2.5 px-2 rounded-xl bg-mangue-deep hover:bg-mangue-card border border-mangue-border text-center cursor-pointer transition group">
+                        <div class="font-mono font-bold text-xs text-mangue-cyan group-hover:text-mangue-lime">${q.code}</div>
+                        <div class="text-[10px] text-slate-400 font-normal mt-0.5">${q.operation.slice(0, 4)}.</div>
+                    </th>
+                `).join('')}
+            `;
+
+            const rowsList = [...CLASSES_LIST, 'Média Geral'];
+            tbody.innerHTML = rowsList.map((rowName, rIdx) => {
+                const isAvg = rowName === 'Média Geral';
+                const cells = QUESTIONS_DATA.map((q, cIdx) => {
+                    const st = q.stats[rowName];
+                    const style = getHeatmapCellStyle(st.a);
+                    return `
+                        <td data-row="${rIdx}" data-col="${cIdx}"
+                            onmouseenter="highlightHeatmapCross(${rIdx}, ${cIdx})"
+                            onmouseleave="clearHeatmapCross()"
+                            onclick="openQuestionModal('${q.code}')"
+                            class="heatmap-cell p-2.5 rounded-xl border ${style.bg} cursor-pointer relative select-none">
+                            <div class="flex flex-col items-center justify-center">
+                                <span class="font-mono font-extrabold text-sm sm:text-base ${style.text} tracking-tight">
+                                    ${st.a.toFixed(1)}%
+                                </span>
+                                <!-- Mini barra de composição A / P / E -->
+                                <div class="w-full h-1.5 rounded-full bg-mangue-deep/90 overflow-hidden flex mt-1.5">
+                                    <div style="width: ${st.a}%" class="bg-emerald-400 h-full"></div>
+                                    <div style="width: ${st.p}%" class="bg-amber-400 h-full"></div>
+                                    <div style="width: ${st.e}%" class="bg-rose-500 h-full"></div>
+                                </div>
+                                <div class="flex items-center justify-between w-full text-[9px] font-mono text-slate-300/90 mt-1">
+                                    <span title="Parcial">P:${st.p.toFixed(0)}%</span>
+                                    <span title="Erro">E:${st.e.toFixed(0)}%</span>
+                                </div>
+                            </div>
+                        </td>
+                    `;
+                }).join('');
+
+                return `
+                    <tr data-row-tr="${rIdx}" class="${isAvg ? 'border-t-2 border-mangue-cyan/40' : ''}">
+                        <td class="py-3 px-4 rounded-xl ${isAvg ? 'bg-mangue-card border border-mangue-cyan/50 text-mangue-cyan font-extrabold' : 'bg-mangue-deep/90 border border-mangue-border text-white font-semibold'} text-xs whitespace-nowrap">
+                            <div class="flex items-center justify-between gap-2">
+                                <span>${rowName}</span>
+                                ${isAvg ? '<span class="px-1.5 py-0.5 rounded bg-mangue-cyan/20 text-[9px] font-mono">GLOBAL</span>' : ''}
+                            </div>
+                        </td>
+                        ${cells}
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function highlightHeatmapCross(rIdx, cIdx) {
+            document.querySelectorAll(`#heatmap-body tr[data-row-tr="${rIdx}"] td`).forEach(td => td.classList.add('row-highlight'));
+            document.querySelectorAll(`#heatmap-matrix [data-col="${cIdx}"]`).forEach(el => el.classList.add('col-highlight'));
+        }
+
+        function clearHeatmapCross() {
+            document.querySelectorAll('.row-highlight').forEach(el => el.classList.remove('row-highlight'));
+            document.querySelectorAll('.col-highlight').forEach(el => el.classList.remove('col-highlight'));
+        }
+
+        // =====================================================================
+        // RENDERIZAÇÃO DO PANORAMA DE TURMAS & TAXONOMIA DE ERROS
+        // =====================================================================
+        function renderCohortAnalytics(cohortKey = 'ALL') {
+            const data = COHORT_ANALYTICS[cohortKey];
+            document.getElementById('cohort-badge').textContent = data.label;
+            document.getElementById('cohort-summary-text').textContent = data.summary;
+            document.getElementById('cohort-pedagogical-note').innerHTML = `
+                <div class="flex items-start gap-2.5">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-mangue-lime shrink-0 mt-0.5"></i>
+                    <span>${data.note}</span>
+                </div>
+            `;
+
+            // Barras de Proficiência
+            const profItems = [
+                { label: 'Acertando Completamente', pct: data.proficiency.a, occ: data.proficiency.occA, bar: 'bg-emerald-500', text: 'text-emerald-400' },
+                { label: 'Acertando Parcialmente', pct: data.proficiency.p, occ: data.proficiency.occP, bar: 'bg-amber-400', text: 'text-amber-300' },
+                { label: 'Errando', pct: data.proficiency.e, occ: data.proficiency.occE, bar: 'bg-rose-500', text: 'text-rose-400' }
+            ];
+
+            document.getElementById('proficiency-bars').innerHTML = profItems.map(item => `
+                <div>
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span class="font-medium text-slate-200">${item.label}</span>
+                        <div class="font-mono">
+                            <span class="font-bold ${item.text}">${item.pct.toFixed(2).replace('.', ',')}%</span>
+                            <span class="text-slate-500 text-[11px] ml-1">(${item.occ})</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-mangue-card overflow-hidden p-[2px] border border-mangue-border/70">
+                        <div style="width: ${item.pct}%" class="${item.bar} h-full rounded-full transition-all duration-500"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Domínios Taxonômicos
+            document.getElementById('error-domains-list').innerHTML = data.domains.map(dom => `
+                <div class="bg-mangue-card/60 border border-mangue-border/80 rounded-xl p-3.5">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span class="font-semibold text-white">${dom.name}</span>
+                        <span class="font-mono font-bold text-slate-200">${dom.pct.toFixed(2).replace('.', ',')}% <span class="text-slate-400 font-normal">(${dom.freq})</span></span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-mangue-deep overflow-hidden">
+                        <div style="width: ${dom.pct}%" class="${dom.color} h-full rounded-full transition-all duration-500"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Subtipos de Erro
+            document.getElementById('error-subtypes-list').innerHTML = data.subtypes.map(sub => `
+                <div class="flex items-center justify-between gap-3 bg-mangue-card/60 border border-mangue-border/70 rounded-xl px-3.5 py-2.5">
+                    <div>
+                        <p class="text-xs font-medium text-slate-200 leading-snug">${sub.name}</p>
+                        <span class="text-[10px] font-mono text-slate-400 uppercase">${sub.domain}</span>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-mangue-deep border border-mangue-border font-mono font-bold text-xs text-mangue-orange shrink-0">
+                        ${sub.pct.toFixed(2).replace('.', ',')}%
+                    </span>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // =====================================================================
+        // RENDERIZAÇÃO DA LISTA DOS 142 ESTUDANTES ANONIMIZADOS
+        // =====================================================================
+        function renderStudentsList() {
+            const search = document.getElementById('student-search').value.trim().toLowerCase();
+            const clsFilter = document.getElementById('student-class-filter').value;
+            const tierFilter = document.getElementById('student-tier-filter').value;
+
+            const filtered = ALL_STUDENTS.filter(st => {
+                const matchCode = st.code.toLowerCase().includes(search);
+                const matchClass = clsFilter === 'ALL' || st.className === clsFilter;
+                let matchTier = true;
+                if (tierFilter === 'HIGH') matchTier = st.pctA >= 80;
+                else if (tierFilter === 'MID') matchTier = st.pctA >= 40 && st.pctA <= 70;
+                else if (tierFilter === 'CRITICAL') matchTier = st.pctA <= 30;
+                return matchCode && matchClass && matchTier;
+            });
+
+            document.getElementById('students-count-label').textContent =
+                `Exibindo ${filtered.length} de ${ALL_STUDENTS.length} estudantes anonimizados`;
+
+            const tbody = document.getElementById('students-table-body');
+            tbody.innerHTML = filtered.map(st => {
+                const pills = st.items.map(it => {
+                    const cls = it.status === 'A'
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                        : it.status === 'P'
+                            ? 'bg-amber-400/20 text-amber-200 border-amber-400/40'
+                            : 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+                    return `<span title="${it.questionCode}: ${it.status === 'A' ? 'Acertando' : it.status === 'P' ? 'Parcial' : 'Errando'}" class="w-5 h-5 rounded text-[10px] font-mono font-bold border ${cls} inline-flex items-center justify-center">${it.status}</span>`;
+                }).join('');
+
+                return `
+                    <tr onclick="openStudentModal('${st.code}')" class="hover:bg-mangue-card/80 transition cursor-pointer group">
+                        <td class="py-3 px-4 font-mono font-bold text-mangue-cyan group-hover:text-mangue-lime whitespace-nowrap">
+                            ${st.code}
+                        </td>
+                        <td class="py-3 px-4 text-slate-300 whitespace-nowrap">${st.className}</td>
+                        <td class="py-3 px-3 text-center font-mono font-bold text-emerald-400">${st.pctA}%</td>
+                        <td class="py-3 px-3 text-center font-mono text-amber-300">${st.pctP}%</td>
+                        <td class="py-3 px-3 text-center font-mono text-rose-400">${st.pctE}%</td>
+                        <td class="py-3 px-4">
+                            <div class="flex items-center gap-1">${pills}</div>
+                        </td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-mangue-card group-hover:bg-mangue-orange group-hover:text-mangue-deep border border-mangue-border text-[11px] font-semibold text-slate-200 transition">
+                                <span>Raio-X</span>
+                                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // =====================================================================
+        // DECISÕES BASEADAS EM DADOS: CLUSTERS, ARRASTE E PLANO DE AÇÃO
+        // =====================================================================
+        const PROFICIENCY_CLUSTERS = [
+            { level: 1, key: 'N1', name: 'Base frágil', range: 'até 30%', min: 0, max: 30, color: '#F43F5E' },
+            { level: 2, key: 'N2', name: 'Em construção', range: '31% – 50%', min: 31, max: 50, color: '#F58220' },
+            { level: 3, key: 'N3', name: 'Consolidando', range: '51% – 70%', min: 51, max: 70, color: '#A6E22E' },
+            { level: 4, key: 'N4', name: 'Domínio', range: '71% – 100%', min: 71, max: 100, color: '#38BDF8' }
+        ];
+
+        let clusterMode = 'student';
+        let draggedChip = null;
+        let selectedChip = null;
+
+        function clusterFor(pct) {
+            return PROFICIENCY_CLUSTERS.find(c => pct >= c.min && pct <= c.max) || PROFICIENCY_CLUSTERS[3];
+        }
+
+        function shortStudentCode(st) {
+            const cls = st.className.replace('º Ano ', 'º').replace(/\s+/g, '');
+            return `#${st.indexInClass} · ${cls}`;
+        }
+
+        function studentProfile(code) {
+            const st = ALL_STUDENTS.find(s => s.code === code);
+            if (!st) return null;
+            return {
+                kind: 'student',
+                key: st.code,
+                label: st.code,
+                shortLabel: shortStudentCode(st),
+                meta: st.className,
+                pctA: st.pctA,
+                pctP: st.pctP,
+                pctE: st.pctE,
+                size: 1,
+                items: st.items.map(it => ({
+                    code: it.questionCode,
+                    operation: it.operation,
+                    meaning: it.meaning,
+                    field: it.field,
+                    severity: it.status === 'E' ? 1 : it.status === 'P' ? 0.5 : 0
+                }))
+            };
+        }
+
+        function classProfile(className) {
+            const members = ALL_STUDENTS.filter(st => st.className === className);
+            const n = Math.max(1, members.length);
+            const avg = (key) => members.reduce((sum, st) => sum + st[key], 0) / n;
+            return {
+                kind: 'class',
+                key: className,
+                label: className,
+                shortLabel: className,
+                meta: `${members.length} estudantes`,
+                pctA: Math.round(avg('pctA')),
+                pctP: Math.round(avg('pctP')),
+                pctE: Math.round(avg('pctE')),
+                size: members.length,
+                items: QUESTIONS_DATA.map((q, qIdx) => {
+                    const err = members.filter(st => st.items[qIdx].status === 'E').length;
+                    const part = members.filter(st => st.items[qIdx].status === 'P').length;
+                    return {
+                        code: q.code,
+                        operation: q.operation,
+                        meaning: q.meaning,
+                        field: q.field,
+                        severity: (err + part * 0.5) / n
+                    };
+                })
+            };
+        }
+
+        function setClusterMode(mode) {
+            clusterMode = mode;
+            selectedChip = null;
+            renderClusters();
+        }
+
+        function clusterEntries() {
+            if (clusterMode === 'class') {
+                return CLASSES_LIST.map(name => {
+                    const profile = classProfile(name);
+                    return {
+                        kind: 'class',
+                        key: name,
+                        label: name,
+                        pct: profile.pctA,
+                        range: profile.meta
+                    };
+                });
+            }
+            return ALL_STUDENTS.map(st => ({
+                kind: 'student',
+                key: st.code,
+                label: shortStudentCode(st),
+                pct: st.pctA,
+                range: st.className
+            }));
+        }
+
+        function renderClusters() {
+            const host = document.getElementById('cluster-chart');
+            if (!host) return;
+
+            const entries = clusterEntries();
+            const groups = PROFICIENCY_CLUSTERS.map(cluster => ({
+                cluster,
+                members: entries.filter(entry => clusterFor(entry.pct).level === cluster.level)
+            }));
+            const maxCount = Math.max(1, ...groups.map(group => group.members.length));
+
+            host.innerHTML = groups.map(({ cluster, members }) => {
+                const barPct = Math.round((members.length / maxCount) * 100);
+                const shown = members.length <= 4
+                    ? members
+                    : [members[0], members[1], members[members.length - 2], members[members.length - 1]];
+                const chips = shown.map(entry => `
+                    <div class="mt-chip" draggable="true" tabindex="0" role="button"
+                         data-kind="${entry.kind}" data-key="${entry.key}" data-label="${entry.label}"
+                         data-level="${cluster.level}"
+                         title="${entry.label} • ${entry.pct}% — arraste para um nível acima">
+                        <span class="mt-chip__label">${entry.label}</span>
+                        <span class="mt-chip__pct" style="color:${cluster.color}">${entry.pct}%</span>
+                    </div>
+                `).join('');
+                const rest = members.length - shown.length;
+
+                return `
+                    <div class="mt-cluster" data-level="${cluster.level}" style="--cluster:${cluster.color}">
+                        <div class="mt-cluster__head">
+                            <span class="mt-cluster__code">${cluster.key}</span>
+                            <span class="mt-cluster__count">${members.length}</span>
+                        </div>
+                        <div class="mt-cluster__track">
+                            <span class="mt-cluster__bar" style="height:${Math.max(barPct, 4)}%;background:linear-gradient(180deg, ${cluster.color}, ${cluster.color}55)"></span>
+                        </div>
+                        <div class="mt-cluster__meta">
+                            <b style="color:${cluster.color}">${cluster.name}</b>
+                            <span>${cluster.range}</span>
+                        </div>
+                        <div class="mt-cluster__chips pista-drag">
+                            ${chips || '<span class="mt-cluster__empty">nenhum registro</span>'}
+                        </div>
+                        ${rest > 0 ? `<span class="mt-cluster__more">+ ${rest} ${clusterMode === 'student' ? 'estudantes' : 'turmas'} neste nível</span>` : ''}
+                        <div class="mt-cluster__goal"></div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cluster-caption').textContent = clusterMode === 'student'
+                ? `${ALL_STUDENTS.length} estudantes distribuídos em quatro clusters de proficiência`
+                : `${CLASSES_LIST.length} turmas distribuídas em quatro clusters de proficiência`;
+
+            document.querySelectorAll('#cluster-chart .mt-chip').forEach(bindChipEvents);
+            document.querySelectorAll('#cluster-chart .mt-cluster').forEach(bindClusterEvents);
+
+            const studentsBtn = document.getElementById('cluster-mode-students');
+            const classesBtn = document.getElementById('cluster-mode-classes');
+            const activeClass = 'cluster-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer bg-mangue-cyan text-mangue-deep';
+            const idleClass = 'cluster-mode-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer text-slate-300 hover:text-white';
+            if (studentsBtn) studentsBtn.className = clusterMode === 'student' ? activeClass : idleClass;
+            if (classesBtn) classesBtn.className = clusterMode === 'class' ? activeClass : idleClass;
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function bindChipEvents(chip) {
+            chip.addEventListener('dragstart', (event) => {
+                draggedChip = {
+                    kind: chip.dataset.kind,
+                    key: chip.dataset.key,
+                    label: chip.dataset.label,
+                    level: Number(chip.dataset.level)
+                };
+                chip.classList.add('is-dragging');
+                if (event.dataTransfer) {
+                    event.dataTransfer.effectAllowed = 'move';
+                    event.dataTransfer.setData('text/plain', chip.dataset.key);
+                }
+            });
+            chip.addEventListener('dragend', () => chip.classList.remove('is-dragging'));
+            chip.addEventListener('click', () => selectChip(chip));
+            chip.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    selectChip(chip);
+                }
+            });
+        }
+
+        function selectChip(chip) {
+            const isSame = selectedChip && selectedChip.dataset.key === chip.dataset.key;
+            document.querySelectorAll('#cluster-chart .mt-chip.is-selected').forEach(el => el.classList.remove('is-selected'));
+            selectedChip = isSame ? null : chip;
+            if (selectedChip) selectedChip.classList.add('is-selected');
+            const hint = document.getElementById('cluster-hint');
+            if (!hint) return;
+            hint.innerHTML = selectedChip
+                ? `<span class="font-semibold text-mangue-orange">Arraste para a direita →</span> ${chip.dataset.label} selecionado — agora toque no nível de destino para abrir o plano.`
+                : '<span class="font-semibold text-mangue-orange">Arraste para a direita →</span> um cartão para um nível acima para abrir o plano de decisão. No toque: toque no estudante, depois no nível de destino.';
+        }
+
+        function bindClusterEvents(column) {
+            const level = Number(column.dataset.level);
+            column.addEventListener('dragover', (event) => {
+                if (!draggedChip) return;
+                event.preventDefault();
+                column.classList.toggle('is-over', draggedChip.level < level);
+                column.classList.toggle('is-blocked', draggedChip.level >= level);
+            });
+            column.addEventListener('dragleave', () => column.classList.remove('is-over', 'is-blocked'));
+            column.addEventListener('drop', (event) => {
+                event.preventDefault();
+                column.classList.remove('is-over', 'is-blocked');
+                if (!draggedChip) return;
+                const origin = draggedChip;
+                draggedChip = null;
+                requestMove(origin, level);
+            });
+            column.addEventListener('click', (event) => {
+                if (event.target.closest('.mt-chip') || !selectedChip) return;
+                const origin = {
+                    kind: selectedChip.dataset.kind,
+                    key: selectedChip.dataset.key,
+                    label: selectedChip.dataset.label,
+                    level: Number(selectedChip.dataset.level)
+                };
+                requestMove(origin, level);
+            });
+        }
+
+        function requestMove(origin, targetLevel) {
+            const column = document.querySelector(`#cluster-chart .mt-cluster[data-level="${targetLevel}"]`);
+            const hint = document.getElementById('cluster-hint');
+
+            if (origin.level >= targetLevel) {
+                if (hint) hint.innerHTML = '<span class="font-semibold text-mangue-orange">Arraste para a direita →</span> O objetivo precisa ser um nível mais alto que o atual.';
+                if (column) {
+                    column.classList.add('is-blocked');
+                    setTimeout(() => column.classList.remove('is-blocked'), 900);
+                }
+                return;
+            }
+
+            const profile = origin.kind === 'class' ? classProfile(origin.key) : studentProfile(origin.key);
+            if (!profile) return;
+
+            const chip = document.querySelector(`#cluster-chart .mt-chip[data-key="${origin.key}"]`);
+            if (chip) {
+                chip.classList.add('is-dragging');
+                setTimeout(() => chip.classList.remove('is-dragging'), 650);
+            }
+
+            const goal = column && column.querySelector('.mt-cluster__goal');
+            if (goal) {
+                goal.innerHTML = `
+                    <span class="mt-chip is-ghost">
+                        <span class="mt-chip__label">${origin.label}</span>
+                        <span class="mt-chip__pct">→ ${PROFICIENCY_CLUSTERS[targetLevel - 1].key}</span>
+                    </span>
+                `;
+            }
+
+            document.querySelectorAll('#cluster-chart .mt-chip.is-selected').forEach(el => el.classList.remove('is-selected'));
+            selectedChip = null;
+
+            setTimeout(() => openDecisionModal(profile, targetLevel), 230);
+        }
+
+        function shortDomain(domain) {
+            return (domain || 'Não classificado').replace(/^Erro (de )?/, '');
+        }
+
+        const ERROR_DOMAIN_COLORS = {
+            'Erro de Interpretação': '#38BDF8',
+            'Erro Numérico': '#F58220',
+            'Erro de Cálculo': '#FACC15',
+            'Erro Relacional': '#A855F7'
+        };
+
+        // O que cada subtipo de erro exige pedagógicamente: o sentido da lacuna,
+        // a habilidade a avançar, as ações da semana e como verificar o avanço.
+        const ERROR_GUIDANCE = {
+            'Compreensão Incompleta do Enunciado': {
+                domain: 'Erro de Interpretação',
+                meaning: 'A conta pode estar certa: o estudante responde a pergunta errada porque não reconstrói o que o enunciado pede.',
+                skill: 'Ler antes de calcular: reconhecer a pergunta final, os dados disponíveis e a relação entre eles.',
+                moves: [
+                    'Paráfrase em duplas: cada estudante reescreve o enunciado com as próprias palavras antes de resolver.',
+                    'Marcar no texto a pergunta final e riscar os dados que não serão usados.'
+                ],
+                check: 'Dois itens novos de leitura: o erro deve sair da interpretação e, no máximo, aparecer no cálculo.'
+            },
+            'Identificação Incorreta dos Dados': {
+                domain: 'Erro de Interpretação',
+                meaning: 'O estudante usa o número errado — ou um dado que o problema não pede — e a solução inteira parte de uma informação trocada.',
+                skill: 'Selecionar os dados pertinentes e associar cada número à grandeza que ele representa.',
+                moves: [
+                    'Tabela de duas colunas: “dados que uso” e “dados que sobram”, preenchida antes de resolver.',
+                    'Grifar cada número com a sua unidade e a quem ele se refere (total, parte, diferença).'
+                ],
+                check: 'Itens com dados distratores: verificar se o estudante ignora a informação que não serve à pergunta.'
+            },
+            'Erros na Tabuada/Fatos Básicos': {
+                domain: 'Erro Numérico',
+                meaning: 'A ruptura está na recuperação automática dos fatos básicos: a tabuada consome a memória de trabalho e sobra pouco para o raciocínio.',
+                skill: 'Automatizar os fatos básicos para liberar atenção ao procedimento e à interpretação.',
+                moves: [
+                    'Cinco minutos diários de fatos básicos com registro de acertos, sem cronômetro punitivo.',
+                    'Fatos derivados: 7 × 8 a partir de 7 × 4 dobrado; 6 × 9 a partir de 6 × 10 menos 6.'
+                ],
+                check: 'Ditar fatos isolados em um minuto, antes e depois de três semanas: o ganho deve aparecer também nos itens de duas etapas.'
+            },
+            'Falta de Compreensão do Valor Posicional': {
+                domain: 'Erro de Cálculo',
+                meaning: 'O algoritmo é executado sem o significado das ordens: o “vai um” vira regra decorada e o resultado perde a grandeza.',
+                skill: 'Compor e decompor números por ordem, com reagrupamento explícito.',
+                moves: [
+                    'Material dourado ou ábaco para o reagrupamento antes do registro no papel.',
+                    'Decomposição lado a lado: 47 + 38 = (40 + 30) + (7 + 8) = 70 + 15.'
+                ],
+                check: 'Itens com reserva e transporte: observar se o erro deixa de ser de ordem e passa a ser de cálculo simples.'
+            },
+            'Deslizes no Procedimento Padrão': {
+                domain: 'Erro Numérico',
+                meaning: 'O raciocínio está correto, mas a execução escapa: alinhamento, sinal ou um fato trocado comprometem um resultado que era possível.',
+                skill: 'Executar com conferência: alinhar ordens, revisar sinais e validar pelo inverso.',
+                moves: [
+                    'Roteiro de três conferências ao final de cada item: alinhamento, sinal e ordem de grandeza.',
+                    'Prova real: conferir a subtração pela adição e a divisão pela multiplicação.'
+                ],
+                check: 'Reaplicar os mesmos itens sem pressão de tempo: o deslize deve desaparecer quando a conferência é sistemática.'
+            },
+            'Escolha de Operação Inadequada': {
+                domain: 'Erro Relacional',
+                meaning: 'O cálculo é feito bem, mas sobre a operação errada: o estudante não reconhece a estrutura da situação (juntar, comparar, repartir).',
+                skill: 'Reconhecer a estrutura da situação-problema antes de escolher a operação.',
+                moves: [
+                    'Classificar problemas por estrutura sem resolvê-los: juntar, comparar, repartir, multiplicar.',
+                    'Comparar pares de problemas quase iguais que exigem operações diferentes e explicar a diferença.'
+                ],
+                check: 'Itens de mesma estrutura com números diferentes: a operação escolhida deve se manter correta.'
+            },
+            'Inversão de Operações': {
+                domain: 'Erro Relacional',
+                meaning: 'As operações inversas são tratadas como regras separadas: o estudante não usa a relação entre adição e subtração, ou entre multiplicação e divisão.',
+                skill: 'Compreender a relação inversa entre as operações e usá-la para resolver e conferir.',
+                moves: [
+                    'Famílias de fatos no mesmo cartão: 3 + 5 = 8, 8 − 5 = 3, 8 − 3 = 5.',
+                    'Resolver o mesmo problema pelo caminho direto e pelo inverso, comparando os resultados.'
+                ],
+                check: 'Itens que pedem o termo faltante: verificar se o estudante usa a operação inversa em vez de tentativa e erro.'
+            },
+            'Dificuldade com Operações Complexas': {
+                domain: 'Erro de Cálculo',
+                meaning: 'A operação de vários passos perde o fio: o estudante não decompõe nem registra as etapas intermediárias.',
+                skill: 'Decompor a operação em etapas e registrar o processo passo a passo.',
+                moves: [
+                    'Algoritmo por decomposição com registro lado a lado: 23 × 14 = 23 × 10 + 23 × 4.',
+                    'Estimar o resultado antes de calcular e usar a estimativa como controle.'
+                ],
+                check: 'Itens de dois dígitos: o erro deve se concentrar nas etapas registradas, não no resultado final.'
+            },
+            'Incapacidade de Realizar o Algoritmo': {
+                domain: 'Erro Numérico',
+                meaning: 'O algoritmo ainda não está construído: falta a passagem da partilha concreta para o registro formal.',
+                skill: 'Construir o algoritmo a partir da partilha concreta e da estimativa de quociente.',
+                moves: [
+                    'Retomar a divisão por subtrações sucessivas e por estimativa antes do algoritmo longo.',
+                    'Registrar cada etapa do algoritmo com o significado em palavras: “quantos grupos de 6 cabem em 43?”.'
+                ],
+                check: 'Itens de divisão com e sem resto: verificar se o estudante explica cada etapa do algoritmo.'
+            }
+        };
+
+        const FALLBACK_GUIDANCE = {
+            domain: 'Lacuna pedagógica',
+            meaning: 'Os itens errados apontam uma lacuna de procedimento que precisa ser nomeada antes de avançar.',
+            skill: 'Reconstruir o procedimento com registro explícito de cada etapa.',
+            moves: [
+                'Resolver um item em voz alta, nomeando cada decisão tomada.',
+                'Reaplicar dois itens do mesmo tipo com registro escrito do passo a passo.'
+            ],
+            check: 'Reaplicar os itens em três semanas e comparar o tipo de erro, não só o acerto.'
+        };
+
+        function scopeStudents(profile) {
+            return profile.kind === 'class'
+                ? ALL_STUDENTS.filter(st => st.className === profile.key)
+                : ALL_STUDENTS.filter(st => st.code === profile.key);
+        }
+
+        // Agrupa as respostas não plenas pelo subtipo de erro, com alcance e exemplos.
+        function errorProfile(profile) {
+            const students = scopeStudents(profile);
+            const total = Math.max(1, students.length);
+            const subtypes = {};
+            let totalErrors = 0;
+
+            students.forEach(st => {
+                const hits = new Set();
+                st.items.forEach(it => {
+                    if (it.status === 'A' || !it.errorSubtype) return;
+                    totalErrors += 1;
+                    const entry = subtypes[it.errorSubtype] || (subtypes[it.errorSubtype] = {
+                        subtype: it.errorSubtype,
+                        domain: it.errorDomain,
+                        items: 0,
+                        students: 0,
+                        questions: []
+                    });
+                    entry.items += 1;
+                    if (!entry.questions.some(q => q.code === it.questionCode)) {
+                        entry.questions.push({ code: it.questionCode, meaning: it.meaning, field: it.field });
+                    }
+                    if (!hits.has(it.errorSubtype)) {
+                        hits.add(it.errorSubtype);
+                        entry.students += 1;
+                    }
+                });
+            });
+
+            const list = Object.values(subtypes).sort((a, b) => b.students - a.students || b.items - a.items);
+            list.forEach(entry => {
+                entry.share = profile.kind === 'student'
+                    ? Math.round((entry.items / Math.max(1, totalErrors)) * 100)
+                    : Math.round((entry.students / total) * 100);
+                entry.countLabel = profile.kind === 'student'
+                    ? `${entry.items} ${entry.items === 1 ? 'item' : 'itens'} de ${totalErrors}`
+                    : `${entry.students} de ${total} estudantes`;
+                entry.guidance = ERROR_GUIDANCE[entry.subtype] || FALLBACK_GUIDANCE;
+            });
+
+            const domains = Object.values(list.reduce((acc, entry) => {
+                const key = entry.domain || 'Erro não classificado';
+                acc[key] = acc[key] || { domain: key, items: 0, students: 0 };
+                acc[key].items += entry.items;
+                acc[key].students += entry.students;
+                return acc;
+            }, {})).sort((a, b) => b.items - a.items);
+
+            return { list, domains, totalErrors, total, students };
+        }
+
+        function countSubtypePeers(subtype, profile) {
+            const baseLevel = clusterFor(profile.pctA).level;
+            const hasSubtype = (items, minimum) =>
+                items.filter(it => it.errorSubtype === subtype && it.status !== 'A').length >= minimum;
+
+            if (profile.kind === 'student') {
+                return ALL_STUDENTS
+                    .filter(st => st.code !== profile.key)
+                    .filter(st => clusterFor(st.pctA).level === baseLevel)
+                    .filter(st => hasSubtype(st.items, 2))
+                    .length;
+            }
+
+            return CLASSES_LIST
+                .filter(name => name !== profile.key)
+                .filter(name => clusterFor(classProfile(name).pctA).level === baseLevel)
+                .filter(name => {
+                    const members = ALL_STUDENTS.filter(st => st.className === name);
+                    const affected = members.filter(st => hasSubtype(st.items, 2)).length;
+                    return affected >= members.length * 0.4;
+                })
+                .length;
+        }
+
+        function openDecisionModal(profile, targetLevel) {
+            const from = clusterFor(profile.pctA);
+            const to = PROFICIENCY_CLUSTERS.find(cluster => cluster.level === targetLevel);
+            if (!to) return;
+
+            const gap = Math.max(0, to.min - profile.pctA);
+            const extraCorrect = Math.max(1, Math.ceil(gap / 10));
+            const isStudent = profile.kind === 'student';
+            const errs = errorProfile(profile);
+            const priority = errs.list[0] || null;
+            const peers = priority ? countSubtypePeers(priority.subtype, profile) : 0;
+
+            document.getElementById('dm-code').textContent = isStudent ? profile.shortLabel : profile.label;
+            document.getElementById('dm-target').textContent =
+                `${from.key} · ${from.name}  →  ${to.key} · ${to.name}`;
+
+            const trail = PROFICIENCY_CLUSTERS.map((cluster, index) => {
+                const state = cluster.level === from.level ? ' is-from' : cluster.level === to.level ? ' is-to' : '';
+                const arrow = index < PROFICIENCY_CLUSTERS.length - 1
+                    ? '<span class="text-slate-600 text-[10px]">→</span>'
+                    : '';
+                return `<span class="mt-trail${state}">${cluster.key}</span>${arrow}`;
+            }).join('');
+
+            const topSubtypes = errs.list.slice(0, 4);
+            const subtypeRows = topSubtypes.length ? topSubtypes.map(entry => {
+                const color = ERROR_DOMAIN_COLORS[entry.domain] || '#38BDF8';
+                return `
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3 mb-1">
+                            <span class="text-[11px] text-slate-200">${entry.subtype}</span>
+                            <span class="font-mono text-[10px] text-slate-400 shrink-0">${entry.countLabel}</span>
+                        </div>
+                        <div class="h-2 rounded-full bg-mangue-navy overflow-hidden">
+                            <span class="block h-full rounded-full" style="width:${Math.max(entry.share, 4)}%;background:${color}"></span>
+                        </div>
+                    </div>
+                `;
+            }).join('') : `<p class="text-[11px] text-slate-400">Sem respostas não plenas registradas neste recorte.</p>`;
+
+            const domainStrip = errs.domains.length ? errs.domains.map(entry => `
+                <span class="inline-flex items-center gap-1.5 text-[10px] font-mono text-slate-300">
+                    <span class="inline-block w-2 h-2 rounded-sm shrink-0" style="background:${ERROR_DOMAIN_COLORS[entry.domain] || '#38BDF8'}"></span>
+                    ${shortDomain(entry.domain)} ${entry.items}
+                </span>
+            `).join('') : '';
+
+            const focusRows = errs.list.length ? errs.list.slice(0, 3).map(entry => {
+                const color = ERROR_DOMAIN_COLORS[entry.domain] || '#38BDF8';
+                return `
+                    <li class="bg-mangue-deep border border-mangue-border rounded-xl p-3" style="border-left:3px solid ${color}">
+                        <div class="flex flex-wrap items-center gap-2 mb-1">
+                            <b class="text-xs text-white">${entry.subtype}</b>
+                            <span class="text-[10px] font-mono uppercase tracking-wide" style="color:${color}">${shortDomain(entry.domain)}</span>
+                            <span class="ml-auto text-[10px] font-mono text-slate-400">${entry.countLabel}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">${entry.guidance.meaning}</p>
+                        <p class="text-[11px] text-slate-200 leading-relaxed mt-1.5"><span class="text-slate-400">O que avançar:</span> ${entry.guidance.skill}</p>
+                    </li>
+                `;
+            }).join('') : `<li class="text-xs text-slate-400">Nenhuma lacuna crítica neste recorte — o foco passa a ser manter o nível e ampliar o repertório.</li>`;
+
+            const steps = priority ? [
+                {
+                    title: `Lacuna prioritária: ${priority.subtype}`,
+                    body: `${priority.countLabel} neste recorte, com exemplo em ${priority.questions.slice(0, 2).map(q => q.code).join(' e ')}. ${priority.guidance.meaning}`
+                },
+                {
+                    title: 'O que precisa avançar',
+                    body: `${priority.guidance.skill} ${priority.guidance.moves.join(' ')}`
+                },
+                {
+                    title: 'Agrupamento',
+                    body: peers === 0
+                        ? `Nenhum outro ${isStudent ? 'estudante' : 'turma'} no mesmo nível repete esse subtipo de erro: a intervenção é individual, com registro das produções.`
+                        : `Mais ${peers} ${isStudent ? (peers === 1 ? 'estudante' : 'estudantes') : (peers === 1 ? 'turma' : 'turmas')} no mesmo nível repetem esse subtipo — uma mesma intervenção atende todos.`
+                },
+                {
+                    title: 'Verificação em 3 semanas',
+                    body: `${priority.guidance.check} O critério é o subtipo desaparecer dos itens reaplicados: o ganho de ${extraCorrect} ${extraCorrect === 1 ? 'acerto' : 'acertos'} nos mesmos 10 itens vem como consequência, não como meta isolada.`
+                }
+            ] : [
+                { title: 'Manter e ampliar', body: `Sem lacunas críticas nos itens aplicados: o passo é ampliar o repertório com os campos ainda não cobertos pelo teste piloto.` }
+            ];
+
+            document.getElementById('dm-body').innerHTML = `
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-mangue-deep border border-mangue-border rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase text-slate-400 block mb-1">Proficiência hoje</span>
+                        <b class="font-display text-lg text-white">${profile.pctA}%</b>
+                        <span class="block text-[10px] text-slate-500">${isStudent ? `${profile.pctA / 10} de 10 itens` : `${profile.meta}`}</span>
+                    </div>
+                    <div class="bg-mangue-deep border border-mangue-border rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase text-slate-400 block mb-1">Meta ${to.key}</span>
+                        <b class="font-display text-lg" style="color:${to.color}">${to.min}%</b>
+                        <span class="block text-[10px] text-slate-500">${to.name}</span>
+                    </div>
+                    <div class="bg-mangue-deep border border-mangue-border rounded-xl p-3">
+                        <span class="text-[10px] font-mono uppercase text-slate-400 block mb-1">Lacuna prioritária</span>
+                        <b class="block text-xs text-white leading-snug">${priority ? priority.subtype : 'sem lacuna crítica'}</b>
+                        <span class="block text-[10px] text-slate-500 mt-1">${priority ? priority.countLabel : 'manter o nível'}</span>
+                    </div>
+                </div>
+
+                <div class="bg-mangue-deep border border-mangue-border rounded-xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="text-[11px] font-mono uppercase text-slate-400">Distribuição nos itens</span>
+                        <span class="text-[11px] font-mono text-slate-400">${profile.meta}</span>
+                    </div>
+                    <div class="h-2.5 w-full rounded-full overflow-hidden flex bg-mangue-navy">
+                        <div style="width:${profile.pctA}%" class="bg-emerald-500 h-full"></div>
+                        <div style="width:${profile.pctP}%" class="bg-amber-400 h-full"></div>
+                        <div style="width:${profile.pctE}%" class="bg-rose-500 h-full"></div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-mono text-slate-400">
+                        <span><span class="inline-block w-2 h-2 rounded-sm bg-emerald-500 mr-1.5"></span>acertando ${profile.pctA}%</span>
+                        <span><span class="inline-block w-2 h-2 rounded-sm bg-amber-400 mr-1.5"></span>parcial ${profile.pctP}%</span>
+                        <span><span class="inline-block w-2 h-2 rounded-sm bg-rose-500 mr-1.5"></span>errando ${profile.pctE}%</span>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1">${trail}</div>
+                </div>
+
+                <div class="bg-mangue-deep border border-mangue-border rounded-xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-[11px] font-mono uppercase text-slate-400">Mapa das lacunas por subtipo de erro</span>
+                        <span class="text-[10px] font-mono text-slate-500">${errs.totalErrors} respostas não plenas</span>
+                    </div>
+                    <div class="space-y-2.5">${subtypeRows}</div>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 border-t border-mangue-border/60">${domainStrip}</div>
+                </div>
+
+                <div>
+                    <span class="text-[11px] font-mono uppercase text-slate-400 block mb-3">Lacunas que orientam a decisão</span>
+                    <ul class="space-y-3">${focusRows}</ul>
+                </div>
+
+                <div>
+                    <span class="text-[11px] font-mono uppercase text-slate-400 block mb-3">Passos até o nível ${to.key}</span>
+                    <ol class="space-y-3">
+                        ${steps.map((step, index) => `
+                            <li class="flex items-start gap-3 bg-mangue-deep border border-mangue-border rounded-xl p-3">
+                                <span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 font-mono text-[11px] font-bold" style="background:${to.color}22;color:${to.color};border:1px solid ${to.color}55">${index + 1}</span>
+                                <div>
+                                    <b class="block text-xs text-white mb-0.5">${step.title}</b>
+                                    <p class="text-xs text-slate-300 leading-relaxed">${step.body}</p>
+                                </div>
+                            </li>
+                        `).join('')}
+                    </ol>
+                </div>
+
+                <p class="text-[10px] text-slate-500 leading-relaxed">
+                    Simulação sobre os dados já coletados no teste piloto: o arraste não altera o cluster real nem os registros do estudante — mostra o caminho que os dados sustentam.
+                </p>
+            `;
+
+            const modal = document.getElementById('decision-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeDecisionModal() {
+            const modal = document.getElementById('decision-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            renderClusters();
+        }
+
+        // =====================================================================
+        // MODAL DETALHADO DA QUESTÃO (CLIQUE NO MAPA DE CALOR)
+        // =====================================================================
+        function openQuestionModal(qCode) {
+            const q = QUESTIONS_DATA.find(item => item.code === qCode);
+            if (!q) return;
+
+            document.getElementById('qm-code').textContent = q.code;
+            document.getElementById('qm-title').textContent = `${q.operation} • ${q.meaning}`;
+            document.getElementById('qm-field').textContent = `${q.field} • Item ${String(q.number).padStart(2, '0')} do teste piloto`;
+
+            const rowsHtml = [...CLASSES_LIST, 'Média Geral'].map(cls => {
+                const st = q.stats[cls];
+                const isAvg = cls === 'Média Geral';
+                return `
+                    <tr class="${isAvg ? 'bg-mangue-card font-bold text-mangue-cyan' : 'text-slate-200'}">
+                        <td class="py-3 px-4">${cls}</td>
+                        <td class="py-3 px-4 text-center font-mono text-emerald-400">${st.a.toFixed(1)}%</td>
+                        <td class="py-3 px-4 text-center font-mono text-amber-300">${st.p.toFixed(1)}%</td>
+                        <td class="py-3 px-4 text-center font-mono text-rose-400">${st.e.toFixed(1)}%</td>
+                        <td class="py-3 px-4 w-44">
+                            <div class="w-full h-2.5 rounded-full bg-mangue-deep overflow-hidden flex">
+                                <div style="width: ${st.a}%" class="bg-emerald-500 h-full"></div>
+                                <div style="width: ${st.p}%" class="bg-amber-400 h-full"></div>
+                                <div style="width: ${st.e}%" class="bg-rose-500 h-full"></div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('qm-body').innerHTML = `
+                <div class="bg-mangue-deep border border-mangue-border rounded-xl p-4">
+                    <span class="text-[11px] font-mono uppercase text-mangue-orange block mb-1.5">Enunciado Aplicado</span>
+                    <p class="text-sm text-white leading-relaxed">${q.statement}</p>
+                </div>
+
+                <div class="bg-mangue-deep border border-mangue-border rounded-xl overflow-hidden">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead class="bg-mangue-card border-b border-mangue-border font-mono text-[11px] uppercase text-slate-300">
+                            <tr>
+                                <th class="py-3 px-4">Turma</th>
+                                <th class="py-3 px-4 text-center">Acertando</th>
+                                <th class="py-3 px-4 text-center">Parcial</th>
+                                <th class="py-3 px-4 text-center">Errando</th>
+                                <th class="py-3 px-4">Distribuição Visual</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-mangue-border/60">
+                            ${rowsHtml}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            const modal = document.getElementById('question-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeQuestionModal() {
+            const modal = document.getElementById('question-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =====================================================================
+        // MODAL DE RAIO-X INDIVIDUAL DO ESTUDANTE ANONIMIZADO
+        // =====================================================================
+        function openStudentModal(studentCode) {
+            const st = ALL_STUDENTS.find(s => s.code === studentCode);
+            if (!st) return;
+
+            document.getElementById('sm-code').textContent = st.code;
+            document.getElementById('sm-class').textContent = `${st.className} • Registro Anonimizado #${st.indexInClass} • teste piloto`;
+
+            // Agrupamento de Erros por Domínio, Subtipo e Operação
+            const nonFullItems = st.items.filter(it => it.status !== 'A');
+            const domainCounts = {};
+            const subtypeCounts = {};
+            const opTotals = { 'Adição': 0, 'Subtração': 0, 'Multiplicação': 0, 'Divisão': 0 };
+            const opErrors = { 'Adição': 0, 'Subtração': 0, 'Multiplicação': 0, 'Divisão': 0 };
+
+            st.items.forEach(it => {
+                opTotals[it.operation]++;
+                if (it.status !== 'A') {
+                    opErrors[it.operation]++;
+                    domainCounts[it.errorDomain] = (domainCounts[it.errorDomain] || 0) + 1;
+                    subtypeCounts[it.errorSubtype] = (subtypeCounts[it.errorSubtype] || 0) + 1;
+                }
+            });
+
+            const domainRows = Object.keys(domainCounts).length === 0
+                ? `<p class="text-xs text-emerald-400 font-medium">Nenhum erro registrado! Desempenho pleno em todas as 10 questões.</p>`
+                : Object.entries(domainCounts).map(([dom, cnt]) => {
+                    const pct = ((cnt / nonFullItems.length) * 100).toFixed(1);
+                    return `
+                        <div class="mb-2.5">
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-200">${dom}</span>
+                                <span class="font-mono text-rose-300 font-bold">${cnt} (${pct}%)</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-mangue-deep overflow-hidden">
+                                <div style="width: ${pct}%" class="bg-rose-500 h-full"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            const subtypeRows = Object.keys(subtypeCounts).length === 0
+                ? `<p class="text-xs text-slate-400">Sem subtipos de erro associados.</p>`
+                : Object.entries(subtypeCounts).map(([sub, cnt]) => {
+                    const pct = ((cnt / nonFullItems.length) * 100).toFixed(1);
+                    return `
+                        <div class="flex items-center justify-between text-xs bg-mangue-card/70 border border-mangue-border rounded-lg px-3 py-2 mb-2">
+                            <span class="text-slate-200">${sub}</span>
+                            <span class="font-mono font-bold text-amber-300">${cnt} (${pct}%)</span>
+                        </div>
+                    `;
+                }).join('');
+
+            const opBars = Object.keys(opTotals).map(op => {
+                const errPct = ((opErrors[op] / opTotals[op]) * 100).toFixed(0);
+                return `
+                    <div class="bg-mangue-card/70 border border-mangue-border rounded-xl p-3 text-center">
+                        <span class="text-[11px] font-semibold text-slate-300 block">${op}</span>
+                        <span class="font-mono font-extrabold text-base ${errPct > 0 ? 'text-rose-400' : 'text-emerald-400'} block my-1">${errPct}%</span>
+                        <span class="text-[10px] font-mono text-slate-400">${opErrors[op]}/${opTotals[op]} falhas</span>
+                    </div>
+                `;
+            }).join('');
+
+            const itemRows = st.items.map(it => {
+                const badge = it.status === 'A'
+                    ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">Acertando</span>'
+                    : it.status === 'P'
+                        ? '<span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-200 font-semibold">Parcial</span>'
+                        : '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-semibold">Errando</span>';
+                return `
+                    <tr class="text-xs">
+                        <td class="py-2.5 px-3 font-mono font-bold text-mangue-cyan">${it.questionCode}</td>
+                        <td class="py-2.5 px-3 text-slate-200">${it.operation}</td>
+                        <td class="py-2.5 px-3">${badge}</td>
+                        <td class="py-2.5 px-3 text-slate-300">${it.errorDomain || '—'}</td>
+                        <td class="py-2.5 px-3 text-slate-400">${it.errorSubtype || '—'}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('sm-body').innerHTML = `
+                <!-- Resumo de Desempenho -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-mangue-deep border border-emerald-500/30 rounded-xl p-4">
+                        <span class="text-[11px] font-mono text-emerald-400 uppercase">Acertando</span>
+                        <div class="flex items-baseline justify-between mt-1">
+                            <span class="font-display font-extrabold text-2xl text-white">${st.pctA}.0%</span>
+                            <span class="font-mono text-xs text-slate-400">${st.countA} / 10 itens</span>
+                        </div>
+                    </div>
+                    <div class="bg-mangue-deep border border-amber-400/30 rounded-xl p-4">
+                        <span class="text-[11px] font-mono text-amber-300 uppercase">Acertando Parcialmente</span>
+                        <div class="flex items-baseline justify-between mt-1">
+                            <span class="font-display font-extrabold text-2xl text-white">${st.pctP}.0%</span>
+                            <span class="font-mono text-xs text-slate-400">${st.countP} / 10 itens</span>
+                        </div>
+                    </div>
+                    <div class="bg-mangue-deep border border-rose-500/30 rounded-xl p-4">
+                        <span class="text-[11px] font-mono text-rose-400 uppercase">Errando</span>
+                        <div class="flex items-baseline justify-between mt-1">
+                            <span class="font-display font-extrabold text-2xl text-white">${st.pctE}.0%</span>
+                            <span class="font-mono text-xs text-slate-400">${st.countE} / 10 itens</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tipos, Subtipos e Erros por Operação -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-mangue-deep border border-mangue-border rounded-xl p-4">
+                        <h4 class="font-display font-bold text-xs uppercase tracking-wider text-mangue-orange mb-3">Domínios de Erro do Estudante</h4>
+                        ${domainRows}
+                    </div>
+                    <div class="bg-mangue-deep border border-mangue-border rounded-xl p-4">
+                        <h4 class="font-display font-bold text-xs uppercase tracking-wider text-mangue-purple mb-3">Subtipos de Erro Identificados</h4>
+                        ${subtypeRows}
+                    </div>
+                </div>
+
+                <!-- Taxa de Erro por Operação -->
+                <div class="bg-mangue-deep border border-mangue-border rounded-xl p-4">
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-mangue-cyan mb-3">Incidência de Erros por Operação (%)</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${opBars}
+                    </div>
+                </div>
+
+                <!-- Tabela Detalhada das 10 Questões -->
+                <div class="bg-mangue-deep border border-mangue-border rounded-xl overflow-hidden">
+                    <div class="px-4 py-3 bg-mangue-card border-b border-mangue-border">
+                        <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white">Detalhamento de Performance por Item (Q1T1A a Q10T1A)</h4>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-mangue-navy border-b border-mangue-border text-[10px] font-mono uppercase text-slate-400">
+                                <tr>
+                                    <th class="py-2.5 px-3">Item</th>
+                                    <th class="py-2.5 px-3">Operação</th>
+                                    <th class="py-2.5 px-3">Classificação</th>
+                                    <th class="py-2.5 px-3">Domínio do Erro</th>
+                                    <th class="py-2.5 px-3">Subtipo do Erro</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-mangue-border/60">
+                                ${itemRows}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('student-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeStudentModal() {
+            const modal = document.getElementById('student-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =====================================================================
+        // EVENTOS E INICIALIZAÇÃO
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDisciplines();
+            renderQuestions();
+            renderHeatmap();
+            renderCohortAnalytics('ALL');
+            renderStudentsList();
+            renderClusters();
+
+            // Filtros de Operação no Caderno Digital
+            document.querySelectorAll('.op-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.op-filter-btn').forEach(b => {
+                        b.className = 'op-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer';
+                    });
+                    btn.className = 'op-filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-mangue-cyan text-mangue-deep transition cursor-pointer';
+                    currentOpFilter = btn.dataset.op;
+                    renderQuestions();
+                });
+            });
+
+            // Seletor de Turma / Consolidado na Taxonomia
+            document.querySelectorAll('.cohort-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.cohort-btn').forEach(b => {
+                        b.className = 'cohort-btn px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer';
+                    });
+                    btn.className = 'cohort-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-mangue-orange text-mangue-deep transition cursor-pointer';
+                    renderCohortAnalytics(btn.dataset.cohort);
+                });
+            });
+
+            // Filtros da Lista de Estudantes
+            document.getElementById('student-search').addEventListener('input', renderStudentsList);
+            document.getElementById('student-class-filter').addEventListener('change', renderStudentsList);
+            document.getElementById('student-tier-filter').addEventListener('change', renderStudentsList);
+
+            // Fechar modais ao clicar no backdrop
+            document.getElementById('question-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'question-modal') closeQuestionModal();
+            });
+            document.getElementById('student-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'student-modal') closeStudentModal();
+            });
+            document.getElementById('decision-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'decision-modal') closeDecisionModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && document.getElementById('decision-modal').classList.contains('flex')) {
+                    closeDecisionModal();
+                }
+            });
+
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

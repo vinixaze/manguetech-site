@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MangueTech | Data Analytics & IA Aplicada à Educação Básica</title>
+  <meta name="description" content="Transformando dados educacionais em diagnósticos pedagógicos profundos. Muito além de quem acertou ou errou: entendemos o que, como e por que cada estudante aprende." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            mangue: {
+              navy: '#0D162C',
+              deep: '#080E1D',
+              card: '#131F3D',
+              border: '#1E2F59',
+              orange: '#F58220',
+              lime: '#A6E22E',
+              cyan: '#38BDF8',
+              indigo: '#6366F1',
+              purple: '#A855F7'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Borda gradiente inspirada no anel da logo MangueTech */
+    .mangue-ring-gradient {
+      background: linear-gradient(135deg, #EC4899 0%, #F58220 32%, #A6E22E 66%, #38BDF8 100%);
+    }
+    .mangue-text-gradient {
+      background: linear-gradient(90deg, #F58220 0%, #A6E22E 55%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-dark {
+      background: rgba(19, 31, 61, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .grid-bg-dark {
+      background-image: 
+        radial-gradient(circle at 20% 20%, rgba(245, 130, 32, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(166, 226, 46, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.10) 0%, transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080E1D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E2F59;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F58220;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-mangue-orange selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- NAVBAR STICKY                                                         -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="sticky top-0 z-50 bg-mangue-navy/95 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+    <div class="max-w-[90rem] mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="flex items-center justify-between h-24 gap-8 lg:gap-16">
+        <!-- Brand Logo + Wordmark (usando diretamente a imagem anexada manguetech.png) -->
+        <a href="#topo" class="flex items-center gap-4 shrink-0 group focus:outline-none">
+          <div class="relative w-14 h-14 rounded-full overflow-hidden shadow-lg shadow-mangue-orange/20 group-hover:scale-105 transition-transform bg-mangue-navy flex items-center justify-center">
+            <img src="manguetech.png" alt="Logo MangueTech - Data Driven & IA" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <!-- Fallback limpo caso manguetech.png não esteja no mesmo diretório -->
+            <div style="display:none;" class="w-full h-full rounded-full mangue-ring-gradient p-[2px]">
+              <div class="w-full h-full rounded-full bg-mangue-navy flex items-center justify-center font-display font-extrabold text-xs text-mangue-lime">
+                MT
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-xl tracking-tight text-white leading-none">
+              MANGUE<span class="text-mangue-orange">TECH</span>
+            </span>
+            <span class="font-mono text-[10px] tracking-[0.22em] text-mangue-lime uppercase mt-1.5">
+              Data Driven &amp; IA
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation com espaçamento amplo entre itens e afastamento da logo -->
+        <nav class="hidden xl:flex items-center justify-center flex-1 gap-10 2xl:gap-12 text-sm font-medium text-slate-300 pl-6">
+          <a href="#problema" class="hover:text-white transition-colors whitespace-nowrap">O Gap na Educação</a>
+          <a href="#tese" class="hover:text-white transition-colors whitespace-nowrap">Além do Acertou/Errou</a>
+          <a href="#granularidade" class="hover:text-white transition-colors whitespace-nowrap">5 Prismas de Análise</a>
+          <a href="#como-funciona" class="hover:text-white transition-colors whitespace-nowrap">Arquitetura</a>
+          <a href="#ecossistema" class="hover:text-white transition-colors whitespace-nowrap">Parceiros &amp; Investidores</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="hidden sm:flex items-center gap-4 shrink-0">
+          <button onclick="openContactModal('investidor')" class="px-4 py-2.5 rounded-xl text-xs font-mono font-semibold text-mangue-lime border border-mangue-lime/35 hover:bg-mangue-lime/10 transition-colors whitespace-nowrap">
+            Investor Deck
+          </button>
+          <button onclick="openContactModal('cliente')" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-mangue-orange text-white hover:bg-orange-500 shadow-lg shadow-mangue-orange/25 transition-all active:scale-95 whitespace-nowrap">
+            Agendar Diagnóstico
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Abrir Menu" class="xl:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-mangue-deep border-b border-white/10 px-6 pt-3 pb-6 space-y-2">
+      <a href="#problema" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 font-medium">O Gap na Educação</a>
+      <a href="#tese" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Além do Acertou/Errou</a>
+      <a href="#granularidade" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 font-medium">5 Prismas de Análise</a>
+      <a href="#como-funciona" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Arquitetura &amp; Métricas</a>
+      <a href="#ecossistema" class="mobile-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Parceiros &amp; Investidores</a>
+      <div class="pt-3 grid grid-cols-2 gap-3">
+        <button onclick="openContactModal('investidor')" class="w-full py-2.5 rounded-xl text-xs font-mono font-semibold text-mangue-lime border border-mangue-lime/40">
+          Para Investidores
+        </button>
+        <button onclick="openContactModal('cliente')" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-mangue-orange text-white">
+          Agendar Demo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION                                                          -->
+  <!-- ===================================================================== -->
+  <section id="topo" class="relative bg-mangue-navy grid-bg-dark text-white pt-14 pb-24 lg:pt-20 lg:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+        
+        <!-- Left Column: Strategic Copy -->
+        <div class="lg:col-span-6 space-y-7 pt-2">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-mangue-lime animate-pulse"></span>
+            <span class="font-mono text-xs text-slate-200 tracking-wide">
+              EdTech • Data Analytics &amp; IA na Educação Básica
+            </span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.2rem] leading-[1.12] tracking-tight">
+            Todos os setores já são <span class="text-mangue-cyan">data-driven</span>. Chegou a vez da <span class="mangue-text-gradient">educação básica</span> enxergar em alta definição.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Enquanto finanças, saúde e indústria decidem em tempo real com inteligência analítica, escolas e redes ainda olham apenas para médias e notas finais. A <strong class="text-white font-semibold">MangueTech</strong> une dados já existentes a métricas pedagógicas cientificamente comprovadas para revelar <span class="text-mangue-lime font-medium">o que, como e por que</span> cada estudante acerta ou erra — e como isso se conecta entre habilidades e disciplinas.
+          </p>
+
+          <!-- Value Pillars Strip -->
+          <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/10 max-w-xl">
+            <div>
+              <div class="font-mono font-bold text-xl sm:text-2xl text-mangue-lime">5 Prismas</div>
+              <div class="text-xs text-slate-400 mt-0.5">Da Rede ao Estudante</div>
+            </div>
+            <div>
+              <div class="font-mono font-bold text-xl sm:text-2xl text-mangue-orange">6 Dimensões</div>
+              <div class="text-xs text-slate-400 mt-0.5">Análise de Acerto e Erro</div>
+            </div>
+            <div>
+              <div class="font-mono font-bold text-xl sm:text-2xl text-mangue-cyan">Correlações</div>
+              <div class="text-xs text-slate-400 mt-0.5">Intra e Interdisciplinares</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Hero Diagnostic Card ("Visão Tradicional" vs "Raio-X MangueTech") -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl p-[1.5px] mangue-ring-gradient shadow-2xl shadow-black/50">
+            <div class="bg-mangue-deep rounded-[22px] p-5 sm:p-7 space-y-5">
+              <!-- Card Top Header -->
+              <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <div class="flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-rose-500"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-mangue-lime"></div>
+                  <span class="font-mono text-xs text-slate-400 ml-1.5">diagnostico_cognitivo.engine</span>
+                </div>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-mangue-lime/15 text-mangue-lime border border-mangue-lime/30">
+                  IA Pedagógica Ativa
+                </span>
+              </div>
+
+              <!-- Toggle Between Traditional View vs MangueTech View -->
+              <div class="bg-mangue-navy p-1.5 rounded-xl grid grid-cols-2 gap-1.5 border border-white/10">
+                <button id="hero-btn-trad" onclick="switchHeroView('tradicional')" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-mangue-orange text-white shadow">
+                  Visão Tradicional (Mesma Média)
+                </button>
+                <button id="hero-btn-mangue" onclick="switchHeroView('manguetech')" class="py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+                  Raio-X MangueTech
+                </button>
+              </div>
+
+              <!-- PANEL 1: VISÃO TRADICIONAL (Apenas a frase + moldura com imagem indicativa para vídeo futuro) -->
+              <div id="hero-panel-tradicional" class="space-y-4 py-1">
+                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/25">
+                  <p class="font-display font-bold text-sm sm:text-base text-amber-200 leading-snug">
+                    "Dois estudantes com a mesma média desenvolveram as mesmas habilidades? Possuem as mesmas dificuldades?"
+                  </p>
+                </div>
+
+                <!-- Moldura reservada com imagem indicativa para inserção futura de vídeo -->
+                <div class="relative aspect-video w-full rounded-2xl bg-mangue-navy border-2 border-dashed border-white/20 overflow-hidden group">
+                  <img 
+                    src="https://placehold.co/800x450/0D162C/38BDF8?text=Video+Explicativo+%E2%80%A2+Visao+Tradicional+vs+Diagnostico+Cognitivo" 
+                    alt="Moldura indicativa para vídeo explicativo" 
+                    class="w-full h-full object-cover opacity-55 group-hover:opacity-70 transition-opacity"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-mangue-deep/90 via-mangue-deep/30 to-transparent flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-14 h-14 rounded-full bg-mangue-orange/90 border border-white/25 flex items-center justify-center text-white mb-2.5 shadow-xl">
+                      <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                    <span class="font-mono text-xs text-white font-semibold uppercase tracking-wider">
+                      Moldura reservada para vídeo
+                    </span>
+                    <span class="text-[11px] text-slate-300 mt-1">
+                      Inserção de vídeo explicativo em breve
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 2: RAIO-X MANGUETECH (Caracterização geral de Erro, Acerto e Correlações) -->
+              <div id="hero-panel-manguetech" class="hidden space-y-3.5">
+                
+                <!-- Bloco 1: Caracterização Geral do Erro -->
+                <div class="p-4 rounded-2xl bg-mangue-card/90 border border-mangue-orange/35 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[11px] font-bold uppercase text-mangue-orange flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-mangue-orange"></span>
+                      Anatomia do Erro • Caracterização Geral
+                    </span>
+                    <span class="font-mono text-[10px] text-slate-400">3 Dimensões</span>
+                  </div>
+                  <div class="grid sm:grid-cols-3 gap-2">
+                    <div class="p-2.5 rounded-xl bg-mangue-navy border border-white/5">
+                      <div class="text-[10px] font-mono text-mangue-orange uppercase font-semibold">O que errou</div>
+                      <div class="text-xs text-white mt-1 leading-snug">Identifica com precisão quais objetivos de aprendizagem e competências não foram alcançados.</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-mangue-navy border border-white/5">
+                      <div class="text-[10px] font-mono text-mangue-orange uppercase font-semibold">Como errou</div>
+                      <div class="text-xs text-white mt-1 leading-snug">Mapeia o caminho lógico e os padrões de raciocínio que levaram ao desvio na resolução.</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-mangue-navy border border-white/5">
+                      <div class="text-[10px] font-mono text-mangue-orange uppercase font-semibold">Por que errou</div>
+                      <div class="text-xs text-white mt-1 leading-snug">Revela a causa raiz cognitiva ou a ausência de pré-requisitos por trás da dificuldade.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bloco 2: Caracterização Geral do Acerto -->
+                <div class="p-4 rounded-2xl bg-mangue-card/90 border border-mangue-lime/35 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[11px] font-bold uppercase text-mangue-lime flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-mangue-lime"></span>
+                      Anatomia do Acerto • Caracterização Geral
+                    </span>
+                    <span class="font-mono text-[10px] text-slate-400">3 Dimensões</span>
+                  </div>
+                  <div class="grid sm:grid-cols-3 gap-2">
+                    <div class="p-2.5 rounded-xl bg-mangue-navy border border-white/5">
+                      <div class="text-[10px] font-mono text-mangue-lime uppercase font-semibold">O que acertou</div>
+                      <div class="text-xs text-white mt-1 leading-snug">Delimita claramente os conceitos, habilidades e níveis cognitivos efetivamente dominados.</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-mangue-navy border border-white/5">
+                      <div class="text-[10px] font-mono text-mangue-lime uppercase font-semibold">Como acertou</div>
+                      <div class="text-xs text-white mt-1 leading-snug">Evidencia as estratégias e os processos mentais mobilizados para chegar à resposta correta.</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-mangue-navy border border-white/5">
+                      <div class="text-[10px] font-mono text-mangue-lime uppercase font-semibold">Por que acertou</div>
+                      <div class="text-xs text-white mt-1 leading-snug">Distingue o domínio estrutural consolidado de acertos casuais ou por eliminação.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bloco 3: Correlações Gerais (Tudo está conectado) -->
+                <div class="p-4 rounded-2xl bg-mangue-cyan/10 border border-mangue-cyan/30 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-[11px] font-bold uppercase text-mangue-cyan">
+                      Correlações no Processo de Ensino e Aprendizagem
+                    </span>
+                    <span class="font-mono text-[10px] text-mangue-cyan/80">Visão Sistêmica</span>
+                  </div>
+                  <p class="text-xs text-slate-200 leading-relaxed">
+                    <strong>Tudo está conectado na aprendizagem:</strong> cada acerto ou erro em um assunto reflete e impacta diretamente os demais conteúdos da mesma disciplina, assim como se relaciona com as competências das outras disciplinas ao longo da jornada do estudante.
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 1: O GAP DATA-DRIVEN NA EDUCAÇÃO BÁSICA (MANTIDO OK)            -->
+  <!-- ===================================================================== -->
+  <section id="problema" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-mangue-orange">
+          01 • O Contexto &amp; A Oportunidade
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-mangue-navy mt-3 tracking-tight">
+          A revolução dos dados transformou a sociedade — mas parou na porta da escola.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          Hoje, hospitais preveem riscos clínicos, bancos detectam padrões em milissegundos e indústrias otimizam cada etapa produtiva com dados. Na educação básica, porém, instituições acumulam planilhas e notas sem transformar esse patrimônio em inteligência pedagógica.
+        </p>
+      </div>
+
+      <!-- Contrast Grid: Outros Setores vs Educação Tradicional -->
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/90 hover:border-mangue-orange/40 hover:shadow-xl hover:shadow-slate-200/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+          </div>
+          <div class="font-mono text-xs text-rose-600 font-semibold uppercase">Diagnóstico Binário</div>
+          <h3 class="font-display font-bold text-xl text-mangue-navy mt-1.5">
+            A ilusão do "Atingiu vs. Não Atingiu"
+          </h3>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Métricas convencionais apenas dividem estudantes entre aprovados e reprovados. Uma nota 7,0 esconde lacunas graves; uma nota 5,0 não diz onde começar a recomposição.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/90 hover:border-mangue-orange/40 hover:shadow-xl hover:shadow-slate-200/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="font-mono text-xs text-amber-600 font-semibold uppercase">Retrovisor Institucional</div>
+          <h3 class="font-display font-bold text-xl text-mangue-navy mt-1.5">
+            Dados que chegam tarde demais
+          </h3>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Avaliações externas e fechamentos bimestrais funcionam como autópsia: mostram o desempenho quando o ciclo já acabou e o professor já avançou o currículo.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/90 hover:border-mangue-orange/40 hover:shadow-xl hover:shadow-slate-200/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+            </svg>
+          </div>
+          <div class="font-mono text-xs text-indigo-600 font-semibold uppercase">Silos Desconectados</div>
+          <h3 class="font-display font-bold text-xl text-mangue-navy mt-1.5">
+            Dados existentes subutilizados
+          </h3>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            As escolas já possuem históricos, frequências e avaliações internas, mas faltam métricas pedagógicas estruturadas para cruzar esses dados e gerar decisões práticas.
+          </p>
+        </div>
+      </div>
+
+      <!-- Moldura reservada para vídeo da Seção 01 -->
+      <div class="mt-12 max-w-4xl mx-auto">
+        <div class="relative aspect-video w-full rounded-3xl bg-mangue-navy border-2 border-dashed border-slate-300 overflow-hidden group shadow-lg">
+          <img 
+            src="https://placehold.co/1280x720/0D162C/F58220?text=Video+Explicativo+%E2%80%A2+O+Contexto+e+a+Oportunidade" 
+            alt="Moldura indicativa para vídeo da seção O Contexto e a Oportunidade" 
+            class="w-full h-full object-cover opacity-65 group-hover:opacity-75 transition-opacity"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-mangue-deep/90 via-mangue-deep/30 to-transparent flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-16 h-16 rounded-full bg-mangue-orange/90 border border-white/25 flex items-center justify-center text-white mb-3 shadow-xl">
+              <svg class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <span class="font-mono text-xs sm:text-sm text-white font-semibold uppercase tracking-wider">
+              Moldura reservada para vídeo • Seção 01
+            </span>
+            <span class="text-xs text-slate-300 mt-1">
+              Inserção de vídeo explicativo em breve
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 2: ALÉM DO "ACERTOU VS. ERROU" (MATRIZ 6 DIMENSÕES)             -->
+  <!-- ===================================================================== -->
+  <section id="tese" class="py-20 lg:py-28 bg-mangue-navy text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 reveal-on-scroll">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-mangue-lime">
+          02 • Nossa Tese Pedagógica
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl mt-3 tracking-tight">
+          Não basta saber <span class="text-mangue-orange">quem</span> atingiu o objetivo. Investigamos a anatomia da aprendizagem.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+          Combinamos técnicas avançadas de <strong class="text-white font-semibold">Ciência de Dados e Inteligência Artificial</strong> com <strong class="text-mangue-lime font-semibold">métricas pedagógicas cientificamente comprovadas</strong> para decifrar o processo cognitivo por trás de cada resposta.
+        </p>
+      </div>
+
+      <!-- 2-Column Deep Diagnostic Matrix (Sem citar disciplinas ou habilidades específicas) -->
+      <div class="mt-14 grid lg:grid-cols-2 gap-8">
+        
+        <!-- Left Box: Anatomia do Acerto -->
+        <div class="glass-dark rounded-3xl p-7 sm:p-9 border-t-4 border-t-mangue-lime shadow-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-mangue-lime">Ciência de Dados + Psicometria Pedagógica</span>
+              <h3 class="font-display font-bold text-2xl text-white mt-1">Anatomia dos Acertos</h3>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-mangue-lime/15 text-mangue-lime flex items-center justify-center font-mono font-bold text-lg">
+              ✓ 3x
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-mangue-deep/80 border border-white/10 hover:border-mangue-lime/40 transition-colors">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-mangue-lime/20 text-mangue-lime font-mono text-xs font-bold">01</span>
+                <h4 class="font-display font-bold text-base text-white">O que acertaram?</h4>
+              </div>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                Por meio de modelagem analítica e escalas pedagógicas validadas cientificamente, isolamos com precisão os objetivos de aprendizagem e níveis de complexidade cognitiva efetivamente alcançados.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-mangue-deep/80 border border-white/10 hover:border-mangue-lime/40 transition-colors">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-mangue-lime/20 text-mangue-lime font-mono text-xs font-bold">02</span>
+                <h4 class="font-display font-bold text-base text-white">Como acertaram?</h4>
+              </div>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                Algoritmos de reconhecimento de padrões identificam as estratégias cognitivas mobilizadas na resolução, revelando o percurso lógico adotado pelo estudante diante de diferentes graus de abstração.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-mangue-deep/80 border border-white/10 hover:border-mangue-lime/40 transition-colors">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-mangue-lime/20 text-mangue-lime font-mono text-xs font-bold">03</span>
+                <h4 class="font-display font-bold text-base text-white">Por que acertaram?</h4>
+              </div>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                Modelos probabilísticos e métricas pedagógicas comprovadas diferenciam <strong>consolidação estrutural do conhecimento</strong> de <strong>acertos casuais</strong>, evitando falsos positivos de aprendizagem.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Box: Anatomia do Erro -->
+        <div class="glass-dark rounded-3xl p-7 sm:p-9 border-t-4 border-t-mangue-orange shadow-2xl">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-wider text-mangue-orange">IA Analítica + Métricas Validadas</span>
+              <h3 class="font-display font-bold text-2xl text-white mt-1">Anatomia dos Erros</h3>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-mangue-orange/15 text-mangue-orange flex items-center justify-center font-mono font-bold text-lg">
+              ✕ 3x
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-mangue-deep/80 border border-white/10 hover:border-mangue-orange/40 transition-colors">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-mangue-orange/20 text-mangue-orange font-mono text-xs font-bold">04</span>
+                <h4 class="font-display font-bold text-base text-white">O que erraram?</h4>
+              </div>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                A mineração de dados educacionais delimita exatamente quais objetos de conhecimento e processos cognitivos não foram consolidados, substituindo médias genéricas por alvos claros.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-mangue-deep/80 border border-white/10 hover:border-mangue-orange/40 transition-colors">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-mangue-orange/20 text-mangue-orange font-mono text-xs font-bold">05</span>
+                <h4 class="font-display font-bold text-base text-white">Como erraram?</h4>
+              </div>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                A análise computacional de padrões de resposta e distratores pedagógicos mapeia a rota de raciocínio equivocada percorrida, mostrando em qual etapa da resolução ocorreu o desvio.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-mangue-deep/80 border border-white/10 hover:border-mangue-orange/40 transition-colors">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-mangue-orange/20 text-mangue-orange font-mono text-xs font-bold">06</span>
+                <h4 class="font-display font-bold text-base text-white">Por que erraram?</h4>
+              </div>
+              <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                Cruzamentos longitudinais e modelos de IA identificam a causa raiz da dificuldade — como ausência de pré-requisitos acumulados, barreiras interpretativas ou lacunas metodológicas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Moldura reservada para vídeo da Seção 02 -->
+      <div class="mt-14 max-w-4xl mx-auto">
+        <div class="relative aspect-video w-full rounded-3xl bg-mangue-deep border-2 border-dashed border-white/25 overflow-hidden group shadow-2xl">
+          <img 
+            src="https://placehold.co/1280x720/080E1D/A6E22E?text=Video+Explicativo+%E2%80%A2+Nossa+Tese+Pedagogica" 
+            alt="Moldura indicativa para vídeo da seção Nossa Tese Pedagógica" 
+            class="w-full h-full object-cover opacity-60 group-hover:opacity-75 transition-opacity"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-mangue-deep/90 via-mangue-deep/30 to-transparent flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-16 h-16 rounded-full bg-mangue-orange/90 border border-white/25 flex items-center justify-center text-white mb-3 shadow-xl">
+              <svg class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <span class="font-mono text-xs sm:text-sm text-white font-semibold uppercase tracking-wider">
+              Moldura reservada para vídeo • Seção 02
+            </span>
+            <span class="text-xs text-slate-300 mt-1">
+              Inserção de vídeo explicativo em breve
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 3: GRANULARIDADE MULTIDIMENSIONAL (5 PRISMAS CONECTADOS)        -->
+  <!-- ===================================================================== -->
+  <section id="granularidade" class="py-20 lg:py-28 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-mangue-indigo">
+          03 • Granularidade Analítica Conectada
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-mangue-navy mt-3 tracking-tight">
+          Uma jornada contínua pelos dados: da visão macro da rede até cada estudante em particular.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          Na MangueTech, os 5 prismas analíticos não são relatórios isolados — eles formam uma <strong class="text-mangue-navy font-semibold">narrativa única e conectada</strong>. A partir dos dados já existentes, navegamos continuamente do panorama geral até o detalhe individual, revelando como cada nível explica e se conecta ao próximo.
+        </p>
+      </div>
+
+      <!-- Fio Condutor Visual dos 5 Prismas (Jornada Conectada) -->
+      <div class="mt-12 relative">
+        <!-- Linha conectora no desktop -->
+        <div class="hidden lg:block absolute top-9 left-10 right-10 h-0.5 bg-gradient-to-r from-mangue-cyan via-mangue-indigo to-mangue-orange z-0"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 relative z-10" role="tablist" aria-label="Níveis de granularidade conectados">
+          <!-- Passo 1 -->
+          <button onclick="selectPrisma('rede')" id="tab-rede" class="prisma-tab active text-left p-5 rounded-3xl transition-all bg-mangue-navy text-white shadow-xl border-2 border-mangue-navy flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-full bg-mangue-cyan text-mangue-navy font-mono font-bold text-xs flex items-center justify-center">01</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider opacity-75">Panorama</span>
+              </div>
+              <h3 class="font-display font-bold text-base mt-3">Rede como um Todo</h3>
+              <p class="text-xs opacity-85 mt-1.5 leading-relaxed">
+                O ponto de partida: enxergar padrões globais além das médias gerais.
+              </p>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-white/15 font-mono text-[10px] text-mangue-cyan flex items-center justify-between">
+              <span>Conecta-se às escolas</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <!-- Passo 2 -->
+          <button onclick="selectPrisma('escola')" id="tab-escola" class="prisma-tab text-left p-5 rounded-3xl transition-all bg-white text-slate-700 border-2 border-slate-200 hover:border-mangue-navy/40 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-full bg-slate-100 text-mangue-navy font-mono font-bold text-xs flex items-center justify-center">02</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Contexto</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-mangue-navy mt-3">Unidade Escolar</h3>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Desdobrando a rede para entender como cada escola evolui no tempo.
+              </p>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-slate-100 font-mono text-[10px] text-mangue-indigo flex items-center justify-between">
+              <span>Conecta-se às turmas</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <!-- Passo 3 -->
+          <button onclick="selectPrisma('turma')" id="tab-turma" class="prisma-tab text-left p-5 rounded-3xl transition-all bg-white text-slate-700 border-2 border-slate-200 hover:border-mangue-navy/40 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-full bg-slate-100 text-mangue-navy font-mono font-bold text-xs flex items-center justify-center">03</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Coletivo</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-mangue-navy mt-3">Turma</h3>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Abrindo a sala de aula para revelar perfis distintos de aprendizagem.
+              </p>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-slate-100 font-mono text-[10px] text-mangue-indigo flex items-center justify-between">
+              <span>Conecta-se às áreas</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <!-- Passo 4 -->
+          <button onclick="selectPrisma('disciplina')" id="tab-disciplina" class="prisma-tab text-left p-5 rounded-3xl transition-all bg-white text-slate-700 border-2 border-slate-200 hover:border-mangue-navy/40 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-full bg-slate-100 text-mangue-navy font-mono font-bold text-xs flex items-center justify-center">04</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Conexões</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-mangue-navy mt-3">Disciplina &amp; Correlações</h3>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                Cruzando assuntos da mesma área e das demais áreas do currículo.
+              </p>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-slate-100 font-mono text-[10px] text-mangue-indigo flex items-center justify-between">
+              <span>Conecta-se ao estudante</span>
+              <span>→</span>
+            </div>
+          </button>
+
+          <!-- Passo 5 -->
+          <button onclick="selectPrisma('estudante')" id="tab-estudante" class="prisma-tab text-left p-5 rounded-3xl transition-all bg-white text-slate-700 border-2 border-slate-200 hover:border-mangue-navy/40 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="w-8 h-8 rounded-full bg-slate-100 text-mangue-navy font-mono font-bold text-xs flex items-center justify-center">05</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Indivíduo</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-mangue-navy mt-3">Estudante</h3>
+              <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                A precisão máxima: o que, como e por que cada estudante aprende.
+              </p>
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-slate-100 font-mono text-[10px] text-mangue-orange flex items-center justify-between">
+              <span>Retorna à visão da rede</span>
+              <span>↺</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel Narrativo Interativo do Prisma Selecionado -->
+      <div class="mt-8 bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/60 overflow-hidden">
+        <div class="grid lg:grid-cols-12">
+          
+          <!-- Coluna Esquerda: O Capítulo da História -->
+          <div class="lg:col-span-6 p-7 sm:p-9 bg-slate-900 text-white flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span id="prisma-badge" class="font-mono text-[11px] px-3 py-1 rounded-full bg-mangue-cyan/15 text-mangue-cyan border border-mangue-cyan/30">
+                  CAPÍTULO 01 DE 05 • VISÃO DA REDE
+                </span>
+                <span class="font-mono text-xs text-slate-400 shrink-0">Zoom Analítico: <strong id="prisma-zoom" class="text-white">1/5</strong></span>
+              </div>
+
+              <h3 id="prisma-title" class="font-display font-extrabold text-2xl sm:text-3xl mt-5 leading-tight">
+                Tudo começa olhando a rede como um todo
+              </h3>
+              <p id="prisma-desc" class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+                No nível mais amplo, observamos o comportamento global dos dados educacionais. Enquanto relatórios tradicionais resumem tudo a uma única média geral, a análise por Ciência de Dados revela a distribuição real da aprendizagem e aponta onde existem fragilidades ocultas que precisam ser investigadas.
+              </p>
+
+              <!-- Bloco de Conexão Narrativa (De onde vem -> Para onde vai) -->
+              <div class="mt-7 p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-mangue-lime">
+                  Fio Condutor • Como este nível se conecta aos demais
+                </div>
+                <p id="prisma-bridge" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  Ao identificar padrões macro na rede, o sistema permite dar um zoom imediato para enxergar como cada unidade escolar participa e explica esse cenário global.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-400">Continuar a jornada nos dados:</span>
+              <button id="prisma-next-btn" onclick="selectPrisma('escola')" class="px-4 py-2.5 rounded-xl bg-mangue-orange hover:bg-orange-500 text-white text-xs font-semibold transition-colors">
+                Próximo Prisma: 2. Unidade Escolar →
+              </button>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: O que os Dados Revelam neste Prisma -->
+          <div class="lg:col-span-6 p-7 sm:p-9 bg-white flex flex-col justify-between">
+            <div>
+              <div class="pb-4 border-b border-slate-100">
+                <span class="font-mono text-[11px] font-bold uppercase text-mangue-indigo">O que observamos a partir dos dados</span>
+                <h4 id="prisma-lens-title" class="font-display font-bold text-xl text-mangue-navy mt-1">
+                  Leitura Sistêmica &amp; Consistência da Aprendizagem
+                </h4>
+              </div>
+
+              <div id="prisma-pillars" class="mt-6 space-y-4">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Nota de Integração Contínua -->
+            <div class="mt-8 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+              <div class="font-mono text-[11px] font-bold uppercase text-mangue-orange">Visão Bidirecional</div>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                A navegação funciona nos dois sentidos: do macro (Rede) para o micro (Estudante) para diagnosticar causas, e do micro para o macro para medir o impacto real das ações pedagógicas.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Moldura reservada para vídeo da Seção 03 -->
+      <div class="mt-12 max-w-4xl mx-auto">
+        <div class="relative aspect-video w-full rounded-3xl bg-mangue-navy border-2 border-dashed border-slate-300 overflow-hidden group shadow-lg">
+          <img 
+            src="https://placehold.co/1280x720/0D162C/38BDF8?text=Video+Explicativo+%E2%80%A2+Granularidade+Analitica+Conectada" 
+            alt="Moldura indicativa para vídeo da seção Granularidade Analítica Conectada" 
+            class="w-full h-full object-cover opacity-65 group-hover:opacity-75 transition-opacity"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-mangue-deep/90 via-mangue-deep/30 to-transparent flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-16 h-16 rounded-full bg-mangue-orange/90 border border-white/25 flex items-center justify-center text-white mb-3 shadow-xl">
+              <svg class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <span class="font-mono text-xs sm:text-sm text-white font-semibold uppercase tracking-wider">
+              Moldura reservada para vídeo • Seção 03
+            </span>
+            <span class="text-xs text-slate-300 mt-1">
+              Inserção de vídeo explicativo em breve
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 4: COMO FUNCIONA (DADOS EXISTENTES + MÉTRICAS COMPROVADAS)      -->
+  <!-- ===================================================================== -->
+  <section id="como-funciona" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-mangue-orange">
+          04 • Arquitetura de Inteligência
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-mangue-navy mt-3 tracking-tight">
+          Valorizamos o histórico que você já tem e aplicamos métricas pedagógicas cientificamente comprovadas.
+        </h2>
+        <p class="mt-4 text-base text-slate-600 leading-relaxed">
+          Não exigimos que a instituição recomece do zero. Nossa plataforma ingere bases existentes e aplica modelos de Ciência de Dados e IA ancorados em referenciais pedagógicos validados.
+        </p>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-8 relative">
+        <!-- Step 1 -->
+        <div class="relative p-8 rounded-3xl bg-slate-50 border border-slate-200">
+          <div class="font-mono text-xs font-bold text-mangue-cyan bg-mangue-navy inline-block px-3 py-1 rounded-lg">
+            ETAPA 01
+          </div>
+          <h3 class="font-display font-bold text-xl text-mangue-navy mt-4">
+            Ingestão de Dados Existentes
+          </h3>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Conectamos avaliações internas, avaliações externas, simulados, diários de classe e históricos escolares já presentes nos sistemas da rede ou escola.
+          </p>
+          <ul class="mt-5 space-y-2 text-xs font-mono text-slate-600">
+            <li>• Integração via API, planilhas ou sistemas legados</li>
+            <li>• Higienização e estruturação longitudinal</li>
+          </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative p-8 rounded-3xl bg-mangue-navy text-white shadow-xl shadow-mangue-navy/15">
+          <div class="font-mono text-xs font-bold text-mangue-navy bg-mangue-lime inline-block px-3 py-1 rounded-lg">
+            ETAPA 02 • MOTOR ANALÍTICO
+          </div>
+          <h3 class="font-display font-bold text-xl text-white mt-4">
+            Métricas Pedagógicas Cientificamente Comprovadas
+          </h3>
+          <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+            Combinamos Ciência de Dados, IA e métricas pedagógicas cientificamente comprovadas (como Teoria de Resposta ao Item, análise de distratores e matrizes cognitivas) para explicar acertos e erros.
+          </p>
+          <ul class="mt-5 space-y-2 text-xs font-mono text-mangue-lime">
+            <li>• Consolidação real vs. acerto casual</li>
+            <li>• Correlações intra e interdisciplinares</li>
+          </ul>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative p-8 rounded-3xl bg-slate-50 border border-slate-200">
+          <div class="font-mono text-xs font-bold text-white bg-mangue-orange inline-block px-3 py-1 rounded-lg">
+            ETAPA 03
+          </div>
+          <h3 class="font-display font-bold text-xl text-mangue-navy mt-4">
+            Painéis Acionáveis por Perfil
+          </h3>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Gestores públicos e privados acompanham indicadores estratégicos; coordenadores e professores recebem mapas de habilidades e agrupamentos práticos para sala de aula.
+          </p>
+          <ul class="mt-5 space-y-2 text-xs font-mono text-slate-600">
+            <li>• Agrupamentos produtivos por perfil cognitivo</li>
+            <li>• Monitoramento contínuo da evolução</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Moldura reservada para vídeo da Seção 04 -->
+      <div class="mt-14 max-w-4xl mx-auto">
+        <div class="relative aspect-video w-full rounded-3xl bg-mangue-navy border-2 border-dashed border-slate-300 overflow-hidden group shadow-lg">
+          <img 
+            src="https://placehold.co/1280x720/0D162C/A6E22E?text=Video+Explicativo+%E2%80%A2+Arquitetura+de+Inteligencia" 
+            alt="Moldura indicativa para vídeo da seção Arquitetura de Inteligência" 
+            class="w-full h-full object-cover opacity-65 group-hover:opacity-75 transition-opacity"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-mangue-deep/90 via-mangue-deep/30 to-transparent flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-16 h-16 rounded-full bg-mangue-orange/90 border border-white/25 flex items-center justify-center text-white mb-3 shadow-xl">
+              <svg class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+            <span class="font-mono text-xs sm:text-sm text-white font-semibold uppercase tracking-wider">
+              Moldura reservada para vídeo • Seção 04
+            </span>
+            <span class="text-xs text-slate-300 mt-1">
+              Inserção de vídeo explicativo em breve
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SEÇÃO 5: ECOSSISTEMA (CLIENTES, PARCEIROS E INVESTIDORES)             -->
+  <!-- ===================================================================== -->
+  <section id="ecossistema" class="py-20 lg:py-28 bg-mangue-deep text-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal-on-scroll">
+      <div class="max-w-3xl">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-mangue-orange">
+          05 • Crescimento &amp; Tração
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-3 tracking-tight">
+          Construindo o futuro da educação orientada por evidências com quem transforma o setor.
+        </h2>
+        <p class="mt-4 text-base text-slate-300 leading-relaxed">
+          Estamos estruturando parcerias estratégicas, projetos institucionais e rodadas de relacionamento com investidores que acreditam no potencial de escala da inteligência de dados na educação básica.
+        </p>
+      </div>
+
+      <div class="mt-14 grid lg:grid-cols-3 gap-7">
+        
+        <!-- Track 1: Clientes (Ajustado conforme solicitado) -->
+        <div class="glass-dark rounded-3xl p-8 flex flex-col justify-between hover:border-mangue-orange/50 transition-all">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mangue-orange/15 text-mangue-orange font-mono text-xs font-semibold">
+              CLIENTES • B2G &amp; B2B
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white mt-4">
+              Secretarias, Redes e Escolas
+            </h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Eleve indicadores externos e avaliações externas, além das avaliações internas, sem sobrecarregar o professor com burocracia. Transforme dados avaliativos em roteiros claros de recomposição.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-mangue-orange font-bold">✓</span>
+                <span>Análise profunda de avaliações internas e externas</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-mangue-orange font-bold">✓</span>
+                <span>Visão unificada da rede ou grupo até o estudante</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-mangue-orange font-bold">✓</span>
+                <span>Implantação assistida com suporte pedagógico</span>
+              </li>
+            </ul>
+          </div>
+          <button onclick="openContactModal('cliente')" class="mt-8 w-full py-3.5 rounded-2xl bg-mangue-orange hover:bg-orange-500 text-white font-semibold text-sm transition-colors">
+            Solicitar Projeto Piloto
+          </button>
+        </div>
+
+        <!-- Track 2: Parceiros -->
+        <div class="glass-dark rounded-3xl p-8 flex flex-col justify-between hover:border-mangue-cyan/50 transition-all">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mangue-cyan/15 text-mangue-cyan font-mono text-xs font-semibold">
+              PARCEIROS ESTRATÉGICOS
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white mt-4">
+              Sistemas de Ensino, Institutos e EdTechs
+            </h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Potencialize suas plataformas pedagógicas, avaliações ou programas sociais com nossa camada de analytics profundo e métricas proprietárias via API ou co-operação.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-mangue-cyan font-bold">✓</span>
+                <span>Integração white-label ou co-branded</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-mangue-cyan font-bold">✓</span>
+                <span>Mensuração de impacto baseada em evidências</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-mangue-cyan font-bold">✓</span>
+                <span>Pesquisa aplicada em IA educacional</span>
+              </li>
+            </ul>
+          </div>
+          <button onclick="openContactModal('parceiro')" class="mt-8 w-full py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-colors">
+            Propor Parceria Institucional
+          </button>
+        </div>
+
+        <!-- Track 3: Investidores -->
+        <div class="glass-dark rounded-3xl p-8 flex flex-col justify-between border border-mangue-lime/30 hover:border-mangue-lime transition-all">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mangue-lime/15 text-mangue-lime font-mono text-xs font-semibold">
+              INVESTIDORES &amp; VCs
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white mt-4">
+              Tese de Mercado &amp; Escalabilidade
+            </h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              Mais de 47 milhões de estudantes na educação básica brasileira geram volumes massivos de dados subanalisados. A MangueTech constrói a camada de inteligência desse mercado.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-start gap-2.5">
+                <span class="text-mangue-lime font-bold">✓</span>
+                <span>Modelo SaaS recorrente de alta retenção</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-mangue-lime font-bold">✓</span>
+                <span>Fosso tecnológico em métricas pedagógicas</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-mangue-lime font-bold">✓</span>
+                <span>Nascida no ecossistema de inovação de Recife/PE</span>
+              </li>
+            </ul>
+          </div>
+          <button onclick="openContactModal('investidor')" class="mt-8 w-full py-3.5 rounded-2xl bg-mangue-lime hover:bg-lime-300 text-mangue-navy font-bold text-sm transition-colors">
+            Solicitar Investor Deck &amp; Reunião
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CALL TO ACTION FINAL                                                  -->
+  <!-- ===================================================================== -->
+  <section class="py-16 bg-mangue-navy border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl p-[1.5px] mangue-ring-gradient">
+        <div class="bg-mangue-deep rounded-[22px] p-8 sm:p-12 text-center">
+          <span class="font-mono text-xs uppercase tracking-widest text-mangue-lime">
+            Pronto para dar nitidez aos dados da sua educação?
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-3">
+            Vamos conversar sobre o futuro da aprendizagem orientada por dados.
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+            Agende uma demonstração executiva da plataforma MangueTech ou solicite nosso material institucional para parcerias e investimentos.
+          </p>
+          <div class="mt-7 flex flex-wrap justify-center gap-4">
+            <button onclick="openContactModal('cliente')" class="px-7 py-3.5 rounded-2xl bg-mangue-orange hover:bg-orange-500 text-white font-semibold text-sm shadow-lg shadow-mangue-orange/25 transition-all">
+              Agendar Demonstração
+            </button>
+            <button onclick="openContactModal('investidor')" class="px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-semibold text-sm transition-all">
+              Contato para Investidores &amp; Parceiros
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card de Acesso ao Protótipo (a ser construído posteriormente) -->
+      <div class="mt-8 rounded-3xl bg-mangue-card/90 border border-mangue-cyan/30 p-7 sm:p-10 shadow-xl space-y-8">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="space-y-1.5 text-center sm:text-left">
+            <div class="inline-flex items-center gap-2 font-mono text-xs text-mangue-cyan uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-mangue-cyan animate-pulse"></span>
+              Ambiente de Demonstração • Em Desenvolvimento
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-white">
+              Protótipo Interativo da Plataforma MangueTech
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
+              Acesse o ambiente navegável do protótipo para visualizar na prática os painéis analíticos, correlações e métricas pedagógicas em ação.
+            </p>
+          </div>
+          <a href="#prototipo-em-breve" id="prototype-link" class="shrink-0 inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-mangue-cyan/15 hover:bg-mangue-cyan/25 text-mangue-cyan border border-mangue-cyan/40 font-mono text-xs sm:text-sm font-semibold transition-all">
+            <span>Acessar Protótipo (Em breve)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Moldura reservada para vídeo do Ambiente de Demonstração / Protótipo -->
+        <div class="max-w-4xl mx-auto">
+          <div class="relative aspect-video w-full rounded-2xl bg-mangue-deep border-2 border-dashed border-mangue-cyan/35 overflow-hidden group shadow-lg">
+            <img 
+              src="https://placehold.co/1280x720/080E1D/38BDF8?text=Video+Demonstrativo+%E2%80%A2+Prototipo+da+Plataforma+MangueTech" 
+              alt="Moldura indicativa para vídeo do protótipo da plataforma MangueTech" 
+              class="w-full h-full object-cover opacity-60 group-hover:opacity-75 transition-opacity"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-mangue-deep/90 via-mangue-deep/30 to-transparent flex flex-col items-center justify-center p-6 text-center">
+              <div class="w-16 h-16 rounded-full bg-mangue-cyan/90 border border-white/25 flex items-center justify-center text-mangue-navy mb-3 shadow-xl">
+                <svg class="w-7 h-7 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs sm:text-sm text-white font-semibold uppercase tracking-wider">
+                Moldura reservada para vídeo • Demonstração do Protótipo
+              </span>
+              <span class="text-xs text-slate-300 mt-1">
+                Inserção de vídeo de apresentação do protótipo em breve
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-mangue-deep text-slate-400 border-t border-white/10 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand Info -->
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-full overflow-hidden bg-mangue-navy flex items-center justify-center shrink-0">
+              <img src="manguetech.png" alt="Logo MangueTech - Data Driven & IA" class="w-full h-full object-contain" onerror="this.style.display='none'" />
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-lg text-white">
+                MANGUE<span class="text-mangue-orange">TECH</span>
+              </div>
+              <div class="font-mono text-[10px] text-mangue-lime uppercase tracking-widest">
+                Data Driven &amp; IA
+              </div>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+            Startup de Data Analytics e Inteligência Artificial aplicada à Educação Básica. Transformando dados educacionais em diagnósticos pedagógicos profundos e acionáveis.
+          </p>
+          <div class="font-mono text-xs text-slate-500">
+            Recife, Pernambuco • Brasil | www.manguetech.com.br
+          </div>
+        </div>
+
+        <!-- Links 1 -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-4">Plataforma</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#problema" class="hover:text-white transition-colors">O Gap Data-Driven</a></li>
+            <li><a href="#tese" class="hover:text-white transition-colors">Anatomia do Acerto e Erro</a></li>
+            <li><a href="#granularidade" class="hover:text-white transition-colors">5 Prismas de Análise</a></li>
+            <li><a href="#como-funciona" class="hover:text-white transition-colors">Arquitetura &amp; Métricas</a></li>
+          </ul>
+        </div>
+
+        <!-- Links 2 -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-4">Relacionamento</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><button onclick="openContactModal('cliente')" class="hover:text-mangue-orange transition-colors">Redes &amp; Escolas</button></li>
+            <li><button onclick="openContactModal('parceiro')" class="hover:text-mangue-cyan transition-colors">Parceiros Estratégicos</button></li>
+            <li><button onclick="openContactModal('investidor')" class="hover:text-mangue-lime transition-colors">Relação com Investidores</button></li>
+            <li><a href="mailto:contato@manguetech.com.br" class="font-mono text-xs text-slate-300 hover:text-white">contato@manguetech.com.br</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 MangueTech Tecnologia Educacional Ltda. Todos os direitos reservados.</p>
+        <p class="font-mono">Cultura Data-Driven na Educação Básica.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INTERATIVO (CLIENTES, PARCEIROS E INVESTIDORES)                 -->
+  <!-- ===================================================================== -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-lg rounded-3xl bg-mangue-navy border border-white/15 text-white p-6 sm:p-8 shadow-2xl">
+      <button onclick="closeContactModal()" aria-label="Fechar modal" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="font-mono text-xs text-mangue-lime uppercase tracking-wider">Conexão Direta • MangueTech</div>
+      <h3 id="modal-title" class="font-display font-bold text-2xl mt-1">Agendar Conversa Estratégica</h3>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+        Selecione seu perfil para direcionarmos a apresentação adequada ao seu momento.
+      </p>
+
+      <!-- Profile Selector Pills -->
+      <div class="mt-5 grid grid-cols-3 gap-2 bg-mangue-deep p-1.5 rounded-xl border border-white/10">
+        <button type="button" onclick="setModalProfile('cliente')" id="m-prof-cliente" class="py-2 px-2 rounded-lg text-xs font-semibold transition-all bg-mangue-orange text-white">
+          Rede / Escola
+        </button>
+        <button type="button" onclick="setModalProfile('parceiro')" id="m-prof-parceiro" class="py-2 px-2 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+          Parceiro
+        </button>
+        <button type="button" onclick="setModalProfile('investidor')" id="m-prof-investidor" class="py-2 px-2 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+          Investidor
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form id="contact-form" onsubmit="handleFormSubmit(event)" class="mt-5 space-y-4">
+        <input type="hidden" id="selected-profile" value="cliente" />
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Nome completo</label>
+          <input type="text" required placeholder="Ex: Ana Paula Silva" class="w-full px-4 py-2.5 rounded-xl bg-mangue-deep border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-mangue-orange" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">E-mail institucional / corporativo</label>
+            <input type="email" required placeholder="voce@instituicao.com.br" class="w-full px-4 py-2.5 rounded-xl bg-mangue-deep border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-mangue-orange" />
+          </div>
+          <div>
+            <label id="org-label" class="block text-xs font-medium text-slate-300 mb-1">Secretaria / Instituição</label>
+            <input type="text" required placeholder="Nome da organização" class="w-full px-4 py-2.5 rounded-xl bg-mangue-deep border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-mangue-orange" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Objetivo principal</label>
+          <textarea id="modal-message" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-mangue-deep border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-mangue-orange">Gostaria de agendar uma demonstração do diagnóstico pedagógico da MangueTech.</textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-mangue-orange hover:bg-orange-500 text-white font-semibold text-sm shadow-lg shadow-mangue-orange/25 transition-all">
+          Enviar Solicitação
+        </button>
+      </form>
+
+      <!-- Feedback State (Replaces alert) -->
+      <div id="form-success" class="hidden mt-6 p-5 rounded-2xl bg-mangue-lime/10 border border-mangue-lime/30 text-center space-y-2">
+        <div class="w-10 h-10 rounded-full bg-mangue-lime/20 text-mangue-lime flex items-center justify-center mx-auto font-bold">✓</div>
+        <h4 class="font-display font-bold text-lg text-white">Solicitação registrada com sucesso!</h4>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Nossa equipe executiva recebeu seus dados e entrará em contato em breve com o material personalizado.
+        </p>
+        <button onclick="closeContactModal()" class="mt-2 px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">
+          Voltar ao site
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT INTERATIVO                                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 2. Hero Diagnostic View Switcher (Visão Tradicional vs Raio-X MangueTech)
+    function switchHeroView(view) {
+      const btnTrad = document.getElementById('hero-btn-trad');
+      const btnMangue = document.getElementById('hero-btn-mangue');
+      const panelTrad = document.getElementById('hero-panel-tradicional');
+      const panelMangue = document.getElementById('hero-panel-manguetech');
+
+      if (view === 'tradicional') {
+        btnTrad.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-mangue-orange text-white shadow';
+        btnMangue.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+        panelTrad.classList.remove('hidden');
+        panelMangue.classList.add('hidden');
+      } else {
+        btnMangue.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all bg-mangue-lime text-mangue-navy shadow';
+        btnTrad.className = 'py-2.5 px-3 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+        panelMangue.classList.remove('hidden');
+        panelTrad.classList.add('hidden');
+      }
+    }
+
+    // 3. Jornada Narrativa Conectada dos 5 Prismas (Sem casos específicos, focando na conexão entre níveis)
+    const prismasData = {
+      rede: {
+        badge: 'CAPÍTULO 01 DE 05 • VISÃO DA REDE',
+        zoom: '1/5',
+        title: 'Tudo começa olhando a rede como um todo',
+        desc: 'No nível mais amplo, observamos o comportamento global dos dados educacionais. Enquanto relatórios tradicionais resumem tudo a uma única média geral, a análise por Ciência de Dados revela a distribuição real da aprendizagem e aponta onde existem fragilidades ocultas que precisam ser investigadas.',
+        bridge: 'Ao identificar padrões macro na rede, o sistema permite dar um zoom imediato para enxergar como cada unidade escolar participa e explica esse cenário global.',
+        nextKey: 'escola',
+        nextLabel: 'Próximo Prisma: 2. Unidade Escolar →',
+        lensTitle: 'Leitura Sistêmica & Consistência da Aprendizagem',
+        pillars: [
+          {
+            step: 'A',
+            title: 'Além da média agregada',
+            text: 'Separa resultados sustentados por domínio cognitivo real de desempenhos frágeis que passam despercebidos em indicadores convencionais.'
+          },
+          {
+            step: 'B',
+            title: 'Mapeamento de padrões transversais',
+            text: 'Identifica tendências que se repetem em diferentes regiões, etapas ou turnos, orientando decisões estratégicas de gestão.'
+          },
+          {
+            step: 'C',
+            title: 'Conexão direta com o próximo nível',
+            text: 'Permite filtrar o panorama geral para investigar o comportamento específico de cada escola.'
+          }
+        ]
+      },
+      escola: {
+        badge: 'CAPÍTULO 02 DE 05 • VISÃO DA ESCOLA',
+        zoom: '2/5',
+        title: 'Descendo o olhar para cada unidade escolar',
+        desc: 'Conectando os indicadores da rede ao cotidiano institucional, observamos como cada escola evolui ao longo dos ciclos. Fica visível em quais etapas o aprendizado avança com solidez e onde surgem rupturas que comprometem a trajetória escolar.',
+        bridge: 'Com o diagnóstico institucional claro, aprofundamos a análise para dentro da escola, observando como cada turma se comporta diante dos objetivos pedagógicos.',
+        nextKey: 'turma',
+        nextLabel: 'Próximo Prisma: 3. Turma →',
+        lensTitle: 'Dinâmica Institucional & Trajetória entre Etapas',
+        pillars: [
+          {
+            step: 'A',
+            title: 'Acompanhamento longitudinal por etapa',
+            text: 'Compara séries e ciclos ao longo do tempo para detectar onde as lacunas de aprendizagem começam a se formar.'
+          },
+          {
+            step: 'B',
+            title: 'Equidade interna entre grupos',
+            text: 'Evidencia diferenças de desempenho entre turnos ou turmas da mesma etapa que ficariam ocultas na média da escola.'
+          },
+          {
+            step: 'C',
+            title: 'Conexão direta com o próximo nível',
+            text: 'Direciona o olhar da coordenação exatamente para as turmas que demandam apoio pedagógico focalizado.'
+          }
+        ]
+      },
+      turma: {
+        badge: 'CAPÍTULO 03 DE 05 • VISÃO DA TURMA',
+        zoom: '3/5',
+        title: 'Abrindo a sala de aula: a diversidade dentro da turma',
+        desc: 'Ao chegar à turma, deixamos de enxergar os estudantes como um grupo uniforme. Técnicas de Ciência de Dados e IA identificam subgrupos de aprendizagem com base nos padrões de raciocínio, mostrando que notas parecidas podem esconder necessidades pedagógicas totalmente distintas.',
+        bridge: 'Para compreender a origem das dificuldades observadas na turma, o próximo passo é cruzar o desempenho entre os assuntos da disciplina e as demais áreas do conhecimento.',
+        nextKey: 'disciplina',
+        nextLabel: 'Próximo Prisma: 4. Correlações →',
+        lensTitle: 'Agrupamentos Cognitivos & Perfis da Sala de Aula',
+        pillars: [
+          {
+            step: 'A',
+            title: 'Formação de perfis cognitivos',
+            text: 'Agrupa estudantes que compartilham os mesmos padrões de acerto e erro, facilitando o planejamento docente.'
+          },
+          {
+            step: 'B',
+            title: 'Clareza coletiva sobre o que, como e por que',
+            text: 'Mostra quais conceitos a turma já consolidou e onde reside o obstáculo lógico predominante na resolução.'
+          },
+          {
+            step: 'C',
+            title: 'Conexão direta com o próximo nível',
+            text: 'Conecta o desempenho coletivo da turma à rede de habilidades curriculares entre as disciplinas.'
+          }
+        ]
+      },
+      disciplina: {
+        badge: 'CAPÍTULO 04 DE 05 • DISCIPLINA & CORRELAÇÕES',
+        zoom: '4/5',
+        title: 'Enxergando as conexões entre assuntos e disciplinas',
+        desc: 'No processo de ensino e aprendizagem, nada está isolado. Neste prisma, modelos analíticos revelam como o domínio ou a dificuldade em um assunto se correlaciona com os demais conteúdos da mesma disciplina e impacta o desempenho nas outras áreas do currículo.',
+        bridge: 'Entendendo como as habilidades se interligam no currículo, chegamos ao nível mais granular: observar como toda essa história se manifesta em cada estudante.',
+        nextKey: 'estudante',
+        nextLabel: 'Próximo Prisma: 5. Estudante →',
+        lensTitle: 'Correlações Intra e Interdisciplinares',
+        pillars: [
+          {
+            step: 'A',
+            title: 'Conexões dentro da mesma disciplina',
+            text: 'Identifica quais pré-requisitos anteriores sustentam ou bloqueiam o avanço nos novos conteúdos do componente curricular.'
+          },
+          {
+            step: 'B',
+            title: 'Relações entre diferentes disciplinas',
+            text: 'Evidencia como competências transversais influenciam simultaneamente múltiplas áreas do conhecimento.'
+          },
+          {
+            step: 'C',
+            title: 'Conexão direta com o próximo nível',
+            text: 'Prepara a leitura individualizada para situar cada estudante dentro dessa teia de habilidades.'
+          }
+        ]
+      },
+      estudante: {
+        badge: 'CAPÍTULO 05 DE 05 • VISÃO DO ESTUDANTE',
+        zoom: '5/5',
+        title: 'Fechando o ciclo: o retrato singular de cada estudante',
+        desc: 'No ponto de maior nitidez, toda a inteligência construída nos níveis anteriores converge para o estudante em particular. Revelamos exatamente o que ele acertou e errou, como raciocinou e por que chegou a cada resultado — transformando dados em acompanhamento humano e preciso.',
+        bridge: 'Cada avanço conquistado no nível individual retroalimenta a turma, a escola e a rede como um todo, fechando um ciclo contínuo de evolução.',
+        nextKey: 'rede',
+        nextLabel: '↺ Voltar ao Início: 1. Rede como um Todo',
+        lensTitle: 'Diagnóstico Individual Profundo & Acionável',
+        pillars: [
+          {
+            step: 'A',
+            title: 'Mapa individual de consolidação',
+            text: 'Distingue com clareza as habilidades que o estudante domina com segurança daquelas em que houve acerto casual ou lacuna.'
+          },
+          {
+            step: 'B',
+            title: 'Compreensão do percurso mental',
+            text: 'Explica o caminho lógico adotado pelo estudante, permitindo intervenções pedagógicas personalizadas e assertivas.'
+          },
+          {
+            step: 'C',
+            title: 'Retorno contínuo ao todo',
+            text: 'Integra a evolução individual aos indicadores da turma, da escola e da rede em tempo real.'
+          }
+        ]
+      }
+    };
+
+    function selectPrisma(key) {
+      const data = prismasData[key];
+      if (!data) return;
+
+      // Update active card styling in the 5-step connected journey
+      document.querySelectorAll('.prisma-tab').forEach(btn => {
+        btn.className = 'prisma-tab text-left p-5 rounded-3xl transition-all bg-white text-slate-700 border-2 border-slate-200 hover:border-mangue-navy/40 flex flex-col justify-between';
+        const badgeNum = btn.querySelector('span');
+        if (badgeNum) {
+          badgeNum.className = 'w-8 h-8 rounded-full bg-slate-100 text-mangue-navy font-mono font-bold text-xs flex items-center justify-center';
+        }
+        const heading = btn.querySelector('h3');
+        if (heading) heading.className = 'font-display font-bold text-base text-mangue-navy mt-3';
+        const desc = btn.querySelector('p');
+        if (desc) desc.className = 'text-xs text-slate-500 mt-1.5 leading-relaxed';
+      });
+
+      const activeBtn = document.getElementById('tab-' + key);
+      if (activeBtn) {
+        activeBtn.className = 'prisma-tab active text-left p-5 rounded-3xl transition-all bg-mangue-navy text-white shadow-xl border-2 border-mangue-navy flex flex-col justify-between';
+        const activeBadge = activeBtn.querySelector('span');
+        if (activeBadge) {
+          activeBadge.className = 'w-8 h-8 rounded-full bg-mangue-cyan text-mangue-navy font-mono font-bold text-xs flex items-center justify-center';
+        }
+        const activeHeading = activeBtn.querySelector('h3');
+        if (activeHeading) activeHeading.className = 'font-display font-bold text-base text-white mt-3';
+        const activeDesc = activeBtn.querySelector('p');
+        if (activeDesc) activeDesc.className = 'text-xs text-slate-200 mt-1.5 leading-relaxed';
+      }
+
+      // Update narrative texts
+      document.getElementById('prisma-badge').textContent = data.badge;
+      document.getElementById('prisma-zoom').textContent = data.zoom;
+      document.getElementById('prisma-title').textContent = data.title;
+      document.getElementById('prisma-desc').textContent = data.desc;
+      document.getElementById('prisma-bridge').textContent = data.bridge;
+      document.getElementById('prisma-lens-title').textContent = data.lensTitle;
+
+      const nextBtn = document.getElementById('prisma-next-btn');
+      if (nextBtn && data.nextKey) {
+        nextBtn.textContent = data.nextLabel;
+        nextBtn.onclick = () => selectPrisma(data.nextKey);
+      }
+
+      // Render Conceptual Pillars (sem números de casos específicos)
+      const pillarsContainer = document.getElementById('prisma-pillars');
+      pillarsContainer.innerHTML = data.pillars.map(p => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-3.5">
+          <div class="w-8 h-8 rounded-xl bg-mangue-navy text-mangue-lime font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            ${p.step}
+          </div>
+          <div>
+            <h5 class="font-display font-bold text-sm text-mangue-navy">${p.title}</h5>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${p.text}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Initialize default prisma
+    selectPrisma('rede');
+
+    // 4. Modal Controller
+    const modal = document.getElementById('contact-modal');
+    const form = document.getElementById('contact-form');
+    const successBox = document.getElementById('form-success');
+
+    function openContactModal(profile = 'cliente') {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      form.classList.remove('hidden');
+      successBox.classList.add('hidden');
+      setModalProfile(profile);
+    }
+
+    function closeContactModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setModalProfile(profile) {
+      document.getElementById('selected-profile').value = profile;
+      const profiles = ['cliente', 'parceiro', 'investidor'];
+      profiles.forEach(p => {
+        const el = document.getElementById('m-prof-' + p);
+        if (p === profile) {
+          el.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition-all bg-mangue-orange text-white shadow';
+        } else {
+          el.className = 'py-2 px-2 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white';
+        }
+      });
+
+      const titleEl = document.getElementById('modal-title');
+      const orgLabel = document.getElementById('org-label');
+      const msgEl = document.getElementById('modal-message');
+
+      if (profile === 'investidor') {
+        titleEl.textContent = 'Relação com Investidores & Pitch';
+        orgLabel.textContent = 'Fundo / Venture Capital / Investidor';
+        msgEl.value = 'Olá, equipe MangueTech! Gostaria de receber o Investor Deck e agendar uma conversa sobre a tese e estágio atual da startup.';
+      } else if (profile === 'parceiro') {
+        titleEl.textContent = 'Parcerias Institucionais & Ecossistema';
+        orgLabel.textContent = 'Empresa / Instituto / Organização';
+        msgEl.value = 'Olá! Temos interesse em explorar sinergias e parcerias estratégicas com a MangueTech na área de dados educacionais.';
+      } else {
+        titleEl.textContent = 'Agendar Demonstração Diagnóstica';
+        orgLabel.textContent = 'Secretaria de Educação / Rede / Escola';
+        msgEl.value = 'Gostaria de agendar uma demonstração prática de como a MangueTech analisa nossos dados educacionais.';
+      }
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      form.classList.add('hidden');
+      successBox.classList.remove('hidden');
+    }
+
+    // Close modal on backdrop click or Escape key
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeContactModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeContactModal();
+    });
+
+    // 5. Scroll Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

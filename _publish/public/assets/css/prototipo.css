@@ -1,0 +1,153 @@
+/* ==========================================================================
+   MangueTech — Avaliação em Micro Escala
+   Camada de compatibilidade que alinha o protótipo à linguagem visual da
+   home (largura, ritmo das seções, títulos, cartões, bordas e botões).
+   Carregada depois de mangue.css; o Tailwind segue responsável apenas pelos
+   componentes de dados.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Estrutura e ritmo
+   -------------------------------------------------------------------------- */
+body[data-page="prototipos"] .max-w-7xl.mx-auto {
+  max-width: var(--container);
+  padding-inline: 24px;
+}
+
+body[data-page="prototipos"] #view-disciplines > section,
+body[data-page="prototipos"] #view-math > section {
+  padding-block: clamp(56px, 7vw, 88px);
+}
+
+body[data-page="prototipos"] #view-disciplines .grid-bg-dark,
+body[data-page="prototipos"] #view-math .grid-bg-dark {
+  background-image: none;
+}
+
+/* Brilho suave no lugar da malha de pontos — mesma atmosfera da home */
+body[data-page="prototipos"] #guia-audiovisual,
+body[data-page="prototipos"] #lista-estudantes {
+  background-image:
+    radial-gradient(620px 320px at 85% 0%, rgba(56, 189, 248, 0.12), transparent 70%),
+    radial-gradient(520px 300px at 5% 100%, rgba(245, 130, 32, 0.1), transparent 70%);
+}
+
+/* --------------------------------------------------------------------------
+   2. Tipografia
+   -------------------------------------------------------------------------- */
+.proto-hero-title {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.3vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.034em;
+  color: #fff;
+  text-wrap: balance;
+}
+
+body[data-page="prototipos"] #view-disciplines h1,
+body[data-page="prototipos"] #view-math h1 {
+  color: #fff;
+}
+
+/* O preflight do Tailwind zera o peso dos títulos; restaura o da home */
+body[data-page="prototipos"] #view-disciplines .mt-title,
+body[data-page="prototipos"] #view-math .mt-title {
+  color: #fff;
+  font-weight: 800;
+}
+
+body[data-page="prototipos"] #view-disciplines .mt-lead,
+body[data-page="prototipos"] #view-math .mt-lead {
+  color: var(--slate-300);
+}
+
+body[data-page="prototipos"] #view-disciplines .mt-lead {
+  margin-inline: auto;
+  max-width: 660px;
+}
+
+body[data-page="prototipos"] #view-math .mt-eyebrow {
+  margin-bottom: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Cartões, bordas e raios
+   -------------------------------------------------------------------------- */
+body[data-page="prototipos"] #view-disciplines .rounded-2xl,
+body[data-page="prototipos"] #view-math .rounded-2xl {
+  border-radius: var(--radius);
+}
+
+body[data-page="prototipos"] #view-disciplines .rounded-xl,
+body[data-page="prototipos"] #view-math .rounded-xl {
+  border-radius: 14px;
+}
+
+body[data-page="prototipos"] #view-disciplines [class*="border-mangue-border"],
+body[data-page="prototipos"] #view-math [class*="border-mangue-border"] {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Superfícies de cartão com o mesmo gradiente escuro dos cards da home */
+body[data-page="prototipos"] #view-math [class*="bg-mangue-deep"][class*="rounded-2xl"],
+body[data-page="prototipos"] #view-math [class*="bg-mangue-navy"][class*="rounded-2xl"] {
+  background-image: linear-gradient(165deg, rgba(19, 31, 61, 0.85), rgba(8, 14, 29, 0.92));
+}
+
+/* Molduras com anel gradiente (guia audiovisual e mapa de calor) */
+body[data-page="prototipos"] #view-math .mangue-ring-gradient {
+  border-radius: 26px;
+}
+body[data-page="prototipos"] #view-math .mangue-ring-gradient > div {
+  border-radius: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Cabeçalho contextual e controles
+   -------------------------------------------------------------------------- */
+body[data-page="prototipos"] #proto-subnav {
+  background: rgba(8, 14, 29, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+body[data-page="prototipos"] #proto-subnav .max-w-7xl {
+  max-width: var(--container);
+  padding-inline: 24px;
+}
+
+body[data-page="prototipos"] #proto-subnav nav {
+  border-radius: 12px;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body[data-page="prototipos"] #proto-subnav nav a {
+  border-radius: 9px;
+}
+
+/* A navegação de seções pertence apenas ao painel de Matemática e só cabe em
+   telas largas. O JS antes removia a classe `hidden`, o que forçava
+   display:block também no celular e empilhava os nomes das seções. */
+body[data-page="prototipos"] #proto-subnav #math-nav {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  body[data-page="prototipos"] #proto-subnav.is-math #math-nav {
+    display: flex;
+  }
+}
+
+/* Botões do Tailwind recuperam o cursor de ponteiro removido pelo preflight */
+body[data-page="prototipos"] .mt-btn,
+body[data-page="prototipos"] .mt-burger,
+body[data-page="prototipos"] .mt-nav__trigger,
+body[data-page="prototipos"] .mt-tab,
+body[data-page="prototipos"] .mt-profile-tab,
+body[data-page="prototipos"] .mt-modal__close {
+  cursor: pointer;
+}

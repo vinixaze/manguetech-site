@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Educadores experientes ao redor de uma mesa, com dados que viram caminho para a sala de aula</title>
+  <desc id="descricao">Ilustração de uma sala de professores com cinco educadores sentados à mesa. Cadernos e avaliações emitem trilhas luminosas que se encontram e seguem em direção a uma porta aberta para a sala de aula.</desc>
+
+  <defs>
+    <radialGradient id="bg" cx="42%" cy="42%" r="80%">
+      <stop offset="0" stop-color="#13263f"/>
+      <stop offset="0.55" stop-color="#0a1326"/>
+      <stop offset="1" stop-color="#050a15"/>
+    </radialGradient>
+    <radialGradient id="warm" cx="45%" cy="72%" r="48%">
+      <stop offset="0" stop-color="#f58220" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f58220" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="doorLight" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#f9a24d" stop-opacity="0.72"/>
+      <stop offset="0.6" stop-color="#f58220" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#f58220" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f58220"/>
+      <stop offset="0.38" stop-color="#facc15"/>
+      <stop offset="0.65" stop-color="#a6e22e"/>
+      <stop offset="0.86" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2c4c"/>
+      <stop offset="1" stop-color="#0a1224"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dbeafe"/>
+      <stop offset="1" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="streamA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a6e22e" stop-opacity="0"/>
+      <stop offset="0.4" stop-color="#a6e22e"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="streamB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a6e22e"/>
+    </linearGradient>
+    <linearGradient id="streamC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f58220" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f9a24d"/>
+      <stop offset="1" stop-color="#e14fa0"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="20" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#94a3b8" opacity="0.24"/>
+    </pattern>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
+      <stop offset="0.45" stop-color="#050a15" stop-opacity="0"/>
+      <stop offset="1" stop-color="#050a15" stop-opacity="0.92"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#dots)" opacity="0.32"/>
+  <rect width="1200" height="900" fill="url(#warm)"/>
+
+  <!-- janela e parede -->
+  <g opacity="0.6">
+    <rect x="70" y="120" width="260" height="300" rx="8" fill="#07101d" stroke="#28415c" stroke-width="2"/>
+    <path d="M200 120 L200 420 M70 270 L330 270" stroke="#28415c" stroke-width="1.4"/>
+    <path d="M88 150 L180 150 L130 240 L88 240 Z" fill="#38bdf8" opacity="0.08"/>
+    <path d="M226 300 L312 300 L312 396 L196 396 Z" fill="#a6e22e" opacity="0.05"/>
+  </g>
+
+  <!-- porta iluminada -->
+  <g>
+    <ellipse cx="1060" cy="470" rx="180" ry="260" fill="url(#doorLight)" filter="url(#softGlow)"/>
+    <rect x="990" y="270" width="150" height="430" rx="10" fill="#07101d" stroke="#3d567a" stroke-width="2"/>
+    <rect x="1002" y="282" width="126" height="406" rx="6" fill="#0c1830"/>
+    <rect x="1012" y="294" width="106" height="382" rx="4" fill="url(#doorLight)" opacity="0.65"/>
+    <circle cx="1108" cy="486" r="5" fill="#facc15" filter="url(#glow)"/>
+  </g>
+
+  <!-- mesa -->
+  <ellipse cx="472" cy="700" rx="330" ry="112" fill="#050a15" opacity="0.7" filter="url(#softGlow)"/>
+  <ellipse cx="472" cy="680" rx="322" ry="104" fill="url(#table)" stroke="#39547c" stroke-width="2"/>
+  <ellipse cx="472" cy="672" rx="296" ry="88" fill="#101d38" opacity="0.55"/>
+
+  <!-- educadores -->
+  <g>
+    <!-- fundo esquerdo -->
+    <circle cx="286" cy="500" r="31" fill="#080f1e" stroke="#2f4a70" stroke-width="1.6"/>
+    <path d="M236 656 C240 582 258 540 286 530 C314 540 332 582 336 656 Z" fill="#080f1e" stroke="url(#rim)" stroke-width="1.6"/>
+    <!-- fundo centro -->
+    <circle cx="470" cy="470" r="34" fill="#080f1e" stroke="#2f4a70" stroke-width="1.6"/>
+    <path d="M414 646 C418 564 438 518 470 506 C502 518 522 564 526 646 Z" fill="#080f1e" stroke="url(#rim)" stroke-width="1.6"/>
+    <!-- fundo direito -->
+    <circle cx="660" cy="498" r="30" fill="#080f1e" stroke="#2f4a70" stroke-width="1.6"/>
+    <path d="M612 652 C616 582 634 542 660 532 C686 542 704 582 708 652 Z" fill="#080f1e" stroke="url(#rim)" stroke-width="1.6"/>
+    <!-- lateral esquerda -->
+    <circle cx="214" cy="690" r="29" fill="#080f1e" stroke="#2f4a70" stroke-width="1.6"/>
+    <path d="M168 800 C172 736 188 700 214 690 C240 700 256 736 260 800 Z" fill="#080f1e" stroke="url(#rim)" stroke-width="1.6"/>
+    <!-- lateral direita -->
+    <circle cx="738" cy="690" r="29" fill="#080f1e" stroke="#2f4a70" stroke-width="1.6"/>
+    <path d="M692 800 C696 736 712 700 738 690 C764 700 780 736 784 800 Z" fill="#080f1e" stroke="url(#rim)" stroke-width="1.6"/>
+  </g>
+
+  <!-- anel de 20 pontos: os anos de sala de aula -->
+  <g fill="#a6e22e" opacity="0.55">
+    <circle cx="472" cy="530" r="2.2"/><circle cx="520" cy="534" r="2.2"/><circle cx="564" cy="546" r="2.2"/><circle cx="602" cy="566" r="2.2"/>
+    <circle cx="632" cy="592" r="2.2"/><circle cx="652" cy="624" r="2.2"/><circle cx="660" cy="660" r="2.2"/><circle cx="656" cy="696" r="2.2"/>
+    <circle cx="640" cy="728" r="2.2"/><circle cx="614" cy="754" r="2.2"/><circle cx="580" cy="770" r="2.2"/><circle cx="542" cy="776" r="2.2"/>
+    <circle cx="502" cy="772" r="2.2"/><circle cx="464" cy="758" r="2.2"/><circle cx="430" cy="738" r="2.2"/><circle cx="404" cy="712" r="2.2"/>
+    <circle cx="388" cy="680" r="2.2"/><circle cx="384" cy="644" r="2.2"/><circle cx="392" cy="608" r="2.2"/><circle cx="412" cy="574" r="2.2"/>
+  </g>
+
+  <!-- papéis e cadernos -->
+  <g>
+    <g transform="rotate(-10 386 648)">
+      <rect x="334" y="620" width="104" height="66" rx="4" fill="url(#paper)" opacity="0.9"/>
+      <path d="M348 638 L424 638 M348 652 L410 652 M348 666 L396 666" stroke="#64748b" stroke-width="2" opacity="0.6"/>
+    </g>
+    <g transform="rotate(7 530 660)">
+      <rect x="486" y="628" width="94" height="62" rx="4" fill="url(#paper)" opacity="0.82"/>
+      <path d="M500 646 L566 646 M500 660 L552 660" stroke="#64748b" stroke-width="2" opacity="0.55"/>
+    </g>
+    <g transform="rotate(-4 600 640)">
+      <rect x="562" y="612" width="86" height="56" rx="4" fill="#0f1c33" stroke="#38bdf8" stroke-width="1.2"/>
+      <path d="M576 630 L632 630 M576 642 L620 642" stroke="#38bdf8" stroke-width="1.6" opacity="0.7"/>
+      <circle cx="584" cy="654" r="2.4" fill="#a6e22e" filter="url(#glow)"/>
+    </g>
+  </g>
+
+  <!-- fluxos de dados -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M386 626 C390 560 430 500 470 456" stroke="#a6e22e" stroke-width="24" opacity="0.09" filter="url(#softGlow)"/>
+    <path d="M386 626 C390 560 430 500 470 456" stroke="url(#streamA)" stroke-width="3.2" stroke-dasharray="7 17">
+      <animate attributeName="stroke-dashoffset" from="0" to="-450" dur="8s" repeatCount="indefinite"/>
+    </path>
+
+    <path d="M530 630 C530 568 508 510 482 462" stroke="#38bdf8" stroke-width="24" opacity="0.09" filter="url(#softGlow)"/>
+    <path d="M530 630 C530 568 508 510 482 462" stroke="url(#streamB)" stroke-width="3.2" stroke-dasharray="7 17">
+      <animate attributeName="stroke-dashoffset" from="0" to="-450" dur="9s" repeatCount="indefinite"/>
+    </path>
+
+    <path d="M604 622 C610 556 584 500 520 462" stroke="#f58220" stroke-width="22" opacity="0.09" filter="url(#softGlow)"/>
+    <path d="M604 622 C610 556 584 500 520 462" stroke="url(#streamC)" stroke-width="3" stroke-dasharray="6 18">
+      <animate attributeName="stroke-dashoffset" from="0" to="-420" dur="10s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- fio único até a porta -->
+    <path d="M480 454 C620 356 780 332 952 404 C984 418 1008 438 1024 456" stroke="#a6e22e" stroke-width="34" opacity="0.08" filter="url(#softGlow)"/>
+    <path d="M480 454 C620 356 780 332 952 404 C984 418 1008 438 1024 456" stroke="url(#streamA)" stroke-width="4.2" stroke-dasharray="10 20">
+      <animate attributeName="stroke-dashoffset" from="0" to="-600" dur="11s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- nó de convergência -->
+  <g filter="url(#glow)">
+    <circle cx="480" cy="454" r="13" fill="none" stroke="#a6e22e" stroke-width="2" opacity="0.8">
+      <animate attributeName="r" values="11;17;11" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0.25;0.8" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="480" cy="454" r="6" fill="#facc15"/>
+    <circle cx="680" cy="356" r="4.5" fill="#38bdf8"/>
+    <circle cx="836" cy="352" r="5" fill="#a6e22e"/>
+    <circle cx="952" cy="404" r="4.5" fill="#f58220"/>
+  </g>
+
+  <!-- partículas -->
+  <g filter="url(#glow)">
+    <circle r="3.2" fill="#a6e22e">
+      <animateMotion dur="7s" repeatCount="indefinite" path="M386 626 C390 560 430 500 470 456"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3" fill="#38bdf8">
+      <animateMotion dur="8s" begin="1.2s" repeatCount="indefinite" path="M530 630 C530 568 508 510 482 462"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="8s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#f58220">
+      <animateMotion dur="9s" begin="2.2s" repeatCount="indefinite" path="M604 622 C610 556 584 500 520 462"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="9s" begin="2.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="4" fill="#facc15">
+      <animateMotion dur="10s" begin="0.8s" repeatCount="indefinite" path="M480 454 C620 356 780 332 952 404 C984 418 1008 438 1024 456"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.86;1" dur="10s" begin="0.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- poeira luminosa -->
+  <g fill="#94a3b8">
+    <circle cx="170" cy="250" r="1.6" opacity="0.5"><animate attributeName="opacity" values="0.15;0.65;0.15" dur="4.4s" repeatCount="indefinite"/></circle>
+    <circle cx="880" cy="220" r="1.4" opacity="0.4"><animate attributeName="opacity" values="0.6;0.1;0.6" dur="5.2s" repeatCount="indefinite"/></circle>
+    <circle cx="1060" cy="170" r="1.8" opacity="0.45"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="3.8s" repeatCount="indefinite"/></circle>
+    <circle cx="900" cy="690" r="1.5" opacity="0.4"><animate attributeName="opacity" values="0.5;0.12;0.5" dur="4.6s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <rect width="1200" height="900" fill="url(#vignette)"/>
+</svg>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case 02 • Avaliações em micro escala | MangueTech</title>
+  <meta name="description" content="O caso do Teste 01-A de Matemática: 142 estudantes, 5 turmas e 10 itens revelando o que a média esconde sobre acertos, erros e pré-requisitos." />
+  <meta name="theme-color" content="#080e1d" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/mangue.css" />
+
+  <script defer src="assets/js/icons.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body data-page="cases">
+  <a class="mt-skip" href="#conteudo">Ir para o conteúdo</a>
+  <div data-site-header></div>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="mt-page-hero">
+      <div class="mt-container">
+        <nav class="mt-crumbs" aria-label="Você está aqui">
+          <a href="index.html">Home</a><span>/</span>
+          <a href="casos.html">Cases</a><span>/</span>
+          <span aria-current="page">Micro escala</span>
+        </nav>
+        <span class="mt-eyebrow mt-eyebrow--lime" style="margin-top:18px">Case 02 • Teste 01-A de Matemática</span>
+        <h1>142 estudantes, 5 turmas, 10 itens. <span class="mt-grad">O que a média de 53,2% esconde.</span></h1>
+        <p class="mt-lead">
+          Quando a média consolidada é 53,2%, a leitura apressada sugere um cenário homogêneo. A análise em micro escala mostra algo diferente: existem padrões de erro distintos por turma, pré-requisitos específicos ausentes e acertos que parecem consolidados, mas são casuais.
+        </p>
+        <div class="mt-page-hero__stats">
+          <span class="mt-pill"><span class="mt-dot mt-dot--lime"></span> 142 estudantes anonimizados</span>
+          <span class="mt-pill"><span class="mt-dot mt-dot--cyan"></span> 5 turmas • 6º ao 9º ano</span>
+          <span class="mt-pill"><span class="mt-dot mt-dot--orange"></span> 10 itens • 2 campos conceituais</span>
+        </div>
+        <div class="mt-page-hero__actions">
+          <a class="mt-btn mt-btn--primary" href="prototipo-micro-escala-matematica.html">
+            Explorar o protótipo completo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="mt-btn mt-btn--ghost" href="caso-tomada-de-decisao.html">Próximo case</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="mt-section mt-section--white" style="padding-bottom:0">
+      <div class="mt-container">
+        <div class="mt-kpis" data-reveal>
+          <div class="mt-kpi mt-kpi--lime"><b>53,2%</b><span>Acerto médio consolidado</span></div>
+          <div class="mt-kpi mt-kpi--cyan"><b>73,1%</b><span>Melhor turma (8º Ano A)</span></div>
+          <div class="mt-kpi mt-kpi--orange"><b>42,4%</b><span>Turma com maior lacuna (6º Ano A)</span></div>
+          <div class="mt-kpi mt-kpi--magenta"><b>47,0%</b><span>Dos erros são de interpretação</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTEXTO -->
+    <section class="mt-section mt-section--white">
+      <div class="mt-container">
+        <div class="mt-article mt-prose">
+          <span class="mt-eyebrow">O instrumento</span>
+          <h2 style="margin-top:14px">Um teste curto, desenhado para revelar processo — não só resultado.</h2>
+          <p>
+            O Teste 01-A foi aplicado a cinco turmas dos Anos Finais com um caderno de <strong>10 itens</strong> cobrindo os campos conceituais <strong>aditivo</strong> e <strong>multiplicativo</strong>. Cada item foi construído para mobilizar um significado específico — composição, comparação, transformação, partição, medida, configuração retangular — e não apenas uma operação.
+          </p>
+          <p>
+            Essa escolha é decisiva. Um estudante pode acertar uma adição por composição e errar uma adição por transformação sucessiva. Se o teste medisse apenas “adição”, os dois desempenhos seriam indistinguíveis. Ao separar significados, o instrumento permite localizar exatamente onde o raciocínio se rompe.
+          </p>
+          <p>
+            Todos os registros são <strong>anonimizados por chave determinística</strong> de turma e ordem. O diagnóstico é pedagógico: o objetivo não é identificar estudantes, mas garantir que cada trajetória receba a intervenção correta.
+          </p>
+        </div>
+
+        <div class="mt-callout mt-callout--lime" style="margin-top:26px" data-reveal>
+          <span class="mt-callout__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+          <div>
+            <h4>Privacidade como princípio de projeto</h4>
+            <p>Nenhum nome civil é exibido. Os códigos seguem o padrão <span style="font-family:var(--font-mono);font-size:.8em">estudante_1_6ano_A</span> a <span style="font-family:var(--font-mono);font-size:.8em">estudante_28_9ano_B</span>, permitindo acompanhamento longitudinal sem exposição individual.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESEMPENHO POR TURMA -->
+    <section class="mt-section mt-section--light">
+      <div class="mt-container">
+        <div class="mt-section__head" data-reveal>
+          <span class="mt-eyebrow mt-eyebrow--cyan">Desempenho por turma</span>
+          <h2 class="mt-title">A média da rede esconde cinco realidades muito diferentes.</h2>
+          <p class="mt-lead">A distribuição entre acerto pleno, acerto parcial e erro mostra que o problema não é homogêneo. Cada turma exige uma hipótese pedagógica própria.</p>
+        </div>
+
+        <div class="mt-table-wrap" data-reveal>
+          <table class="mt-table">
+            <thead>
+              <tr>
+                <th>Turma</th>
+                <th>Estudantes</th>
+                <th>Acerto pleno</th>
+                <th>Acerto parcial</th>
+                <th>Erro</th>
+                <th>Leitura pedagógica</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>6º Ano A</b></td>
+                <td>29</td>
+                <td>42,4%</td>
+                <td>17,6%</td>
+                <td class="is-strong">40,0%</td>
+                <td>Transição dos Anos Iniciais; leitura de problemas de duas etapas é o gargalo.</td>
+              </tr>
+              <tr>
+                <td><b>7º Ano A</b></td>
+                <td>29</td>
+                <td>47,6%</td>
+                <td>16,6%</td>
+                <td>35,8%</td>
+                <td>Bom desempenho em adição direta; dificuldade em variações sucessivas.</td>
+              </tr>
+              <tr>
+                <td><b>8º Ano A</b></td>
+                <td>29</td>
+                <td class="is-strong">73,1%</td>
+                <td>12,8%</td>
+                <td>14,1%</td>
+                <td>Turma mais consolidada; erros residuais são numéricos e relacionais.</td>
+              </tr>
+              <tr>
+                <td><b>9º Ano A</b></td>
+                <td>27</td>
+                <td>57,8%</td>
+                <td>16,3%</td>
+                <td>25,9%</td>
+                <td>Topo forte, grupo intermediário confunde multiplicação e divisão.</td>
+              </tr>
+              <tr>
+                <td><b>9º Ano B</b></td>
+                <td>28</td>
+                <td>45,0%</td>
+                <td>17,5%</td>
+                <td>37,5%</td>
+                <td>Distribuição bimodal; inversão de operações no estrato crítico.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA DE CALOR POR ITEM -->
+    <section class="mt-section mt-section--white">
+      <div class="mt-container">
+        <div class="mt-section__head" data-reveal>
+          <span class="mt-eyebrow mt-eyebrow--lime">Mapa de calor item × turma</span>
+          <h2 class="mt-title">Onde cada turma acerta e onde o raciocínio se rompe.</h2>
+          <p class="mt-lead">Percentual de acerto pleno por item e turma. As colunas revelam padrões que a média consolidada não mostra: há itens em que o 6º ano supera o 9º ano.</p>
+        </div>
+
+        <div class="mt-table-wrap" style="padding:18px" data-reveal>
+          <table class="mt-heatmap">
+            <thead>
+              <tr>
+                <th>Item • significado</th>
+                <th>6º A</th>
+                <th>7º A</th>
+                <th>8º A</th>
+                <th>9º A</th>
+                <th>9º B</th>
+                <th>Média</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Q1 • Adição / composição</td><td class="mt-heat--warn">55,2</td><td class="mt-heat--high">82,4</td><td class="mt-heat--high">89,7</td><td class="mt-heat--warn">51,9</td><td class="mt-heat--warn">48,1</td><td class="mt-heat--mid"><b>65,5</b></td></tr>
+              <tr><td>Q2 • Subtração / comparação</td><td class="mt-heat--low">41,4</td><td class="mt-heat--warn">48,3</td><td class="mt-heat--mid">69,0</td><td class="mt-heat--warn">55,6</td><td class="mt-heat--warn">55,6</td><td class="mt-heat--warn"><b>54,0</b></td></tr>
+              <tr><td>Q3 • Multiplicação / proporção</td><td class="mt-heat--low">37,9</td><td class="mt-heat--low">41,4</td><td class="mt-heat--warn">58,6</td><td class="mt-heat--warn">59,3</td><td class="mt-heat--low">44,4</td><td class="mt-heat--warn"><b>48,3</b></td></tr>
+              <tr><td>Q4 • Divisão / partição</td><td class="mt-heat--low">34,5</td><td class="mt-heat--low">37,9</td><td class="mt-heat--mid">62,1</td><td class="mt-heat--warn">48,1</td><td class="mt-heat--low">37,0</td><td class="mt-heat--low"><b>43,9</b></td></tr>
+              <tr><td>Q5 • Adição / transformação</td><td class="mt-heat--warn">48,3</td><td class="mt-heat--warn">51,7</td><td class="mt-heat--high">86,2</td><td class="mt-heat--mid">66,7</td><td class="mt-heat--warn">51,9</td><td class="mt-heat--mid"><b>61,0</b></td></tr>
+              <tr><td>Q6 • Subtração / retirada</td><td class="mt-heat--low">44,8</td><td class="mt-heat--low">44,8</td><td class="mt-heat--mid">72,4</td><td class="mt-heat--warn">51,9</td><td class="mt-heat--low">44,4</td><td class="mt-heat--warn"><b>51,7</b></td></tr>
+              <tr><td>Q7 • Adição / transformações sucessivas</td><td class="mt-heat--low">37,9</td><td class="mt-heat--low">41,4</td><td class="mt-heat--mid">72,4</td><td class="mt-heat--warn">59,3</td><td class="mt-heat--low">44,4</td><td class="mt-heat--warn"><b>51,1</b></td></tr>
+              <tr><td>Q8 • Multiplicação / configuração retangular</td><td class="mt-heat--low">41,4</td><td class="mt-heat--low">44,8</td><td class="mt-heat--high">79,3</td><td class="mt-heat--mid">70,4</td><td class="mt-heat--warn">51,9</td><td class="mt-heat--warn"><b>57,6</b></td></tr>
+              <tr><td>Q9 • Divisão / medida (quotas)</td><td class="mt-heat--low">24,1</td><td class="mt-heat--low">27,6</td><td class="mt-heat--warn">51,7</td><td class="mt-heat--warn">48,1</td><td class="mt-heat--low">25,9</td><td class="mt-heat--low"><b>35,5</b></td></tr>
+              <tr><td>Q10 • Adição / acréscimo iterativo</td><td class="mt-heat--warn">51,7</td><td class="mt-heat--warn">55,2</td><td class="mt-heat--high">89,7</td><td class="mt-heat--mid">66,7</td><td class="mt-heat--warn">51,9</td><td class="mt-heat--mid"><b>63,0</b></td></tr>
+            </tbody>
+          </table>
+          <div class="mt-legend">
+            <span><i class="mt-heat--high"></i> ≥ 75%</span>
+            <span><i class="mt-heat--mid"></i> 60–74%</span>
+            <span><i class="mt-heat--warn"></i> 45–59%</span>
+            <span><i class="mt-heat--low"></i> &lt; 45%</span>
+          </div>
+        </div>
+
+        <div class="mt-callout mt-callout--orange" style="margin-top:24px" data-reveal>
+          <span class="mt-callout__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M20.5 17a9 9 0 1 0-17 0"/><circle cx="12" cy="14" r="1"/></svg>
+          </span>
+          <div>
+            <h4>O item mais crítico: Q9T1A (divisão por medida)</h4>
+            <p>Apenas <strong>35,5%</strong> de acerto pleno e <strong>57,5%</strong> de erro. O estudante precisa compreender “quantas vezes cabe”, não apenas executar a conta. É um problema de significado, não de algoritmo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAXONOMIA DE ERROS -->
+    <section class="mt-section mt-section--dark mt-section--glow">
+      <div class="mt-container">
+        <div class="mt-section__head" data-reveal>
+          <span class="mt-eyebrow mt-eyebrow--lime">Taxonomia cognitiva</span>
+          <h2 class="mt-title">Não existe “erro genérico”. Existem quatro naturezas distintas.</h2>
+          <p class="mt-lead">Cada resposta incorreta é classificada pelo tipo de ruptura cognitiva. A distribuição orienta a intervenção: interpretação pede leitura guiada; cálculo pede fluência; relacional pede modelagem.</p>
+        </div>
+
+        <div class="mt-kpis" data-reveal>
+          <div class="mt-kpi mt-kpi--magenta" style="background:rgba(225,79,160,.08);border-color:rgba(225,79,160,.3)"><b>47,0%</b><span>Erro de interpretação • 87 ocorrências</span></div>
+          <div class="mt-kpi mt-kpi--orange" style="background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.3)"><b>26,5%</b><span>Erro numérico • 49 ocorrências</span></div>
+          <div class="mt-kpi mt-kpi--cyan" style="background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.3)"><b>22,7%</b><span>Erro relacional • 42 ocorrências</span></div>
+          <div class="mt-kpi mt-kpi--lime" style="background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.3)"><b>3,8%</b><span>Erro de cálculo • 7 ocorrências</span></div>
+        </div>
+
+        <div class="mt-grid mt-grid--2" style="margin-top:26px">
+          <article class="mt-card mt-card--dark" data-reveal>
+            <h3 style="margin-top:0">O que cada domínio significa</h3>
+            <ul class="mt-card__list">
+              <li><span><strong style="color:#fff">Interpretação:</strong> o estudante não compreendeu o enunciado ou identificou dados errados.</span></li>
+              <li><span><strong style="color:#fff">Numérico:</strong> falha em fatos básicos, tabuada ou procedimento padrão.</span></li>
+              <li><span><strong style="color:#fff">Relacional:</strong> escolheu a operação errada ou inverteu relações entre grandezas.</span></li>
+              <li><span><strong style="color:#fff">Cálculo:</strong> compreendeu e modelou corretamente, mas errou a execução.</span></li>
+            </ul>
+          </article>
+
+          <article class="mt-card mt-card--dark" data-reveal>
+            <h3 style="margin-top:0">Subtipos mais frequentes</h3>
+            <div class="mt-table-wrap" style="background:transparent;border-color:rgba(255,255,255,.12)">
+              <table class="mt-table" style="min-width:0;background:transparent">
+                <tbody>
+                  <tr><td style="color:#fff">Compreensão incompleta do enunciado</td><td style="text-align:right;color:var(--magenta);font-family:var(--font-mono);font-weight:700">39,5%</td></tr>
+                  <tr><td style="color:#fff">Escolha de operação inadequada</td><td style="text-align:right;color:var(--orange);font-family:var(--font-mono);font-weight:700">20,5%</td></tr>
+                  <tr><td style="color:#fff">Erros na tabuada / fatos básicos</td><td style="text-align:right;color:var(--yellow);font-family:var(--font-mono);font-weight:700">15,7%</td></tr>
+                  <tr><td style="color:#fff">Deslizes no procedimento padrão</td><td style="text-align:right;color:var(--cyan);font-family:var(--font-mono);font-weight:700">6,0%</td></tr>
+                  <tr><td style="color:#fff">Identificação incorreta dos dados</td><td style="text-align:right;color:var(--magenta);font-family:var(--font-mono);font-weight:700">5,4%</td></tr>
+                  <tr><td style="color:#fff">Inversão de operações</td><td style="text-align:right;color:var(--orange);font-family:var(--font-mono);font-weight:700">4,3%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLUXO DO DIAGNÓSTICO INDIVIDUAL -->
+    <section class="mt-section mt-section--white">
+      <div class="mt-container">
+        <div class="mt-section__head" data-reveal>
+          <span class="mt-eyebrow">Do item ao estudante</span>
+          <h2 class="mt-title">Como o raio-X individual é construído.</h2>
+          <p class="mt-lead">O mesmo dado que gera o mapa da turma permite reconstruir a trajetória de cada estudante anonimizado, item a item.</p>
+        </div>
+
+        <div class="mt-flow" data-reveal>
+          <div class="mt-flow__rail" aria-hidden="true"><span class="mt-flow__dot"></span></div>
+          <div class="mt-flow__grid mt-flow__grid--5">
+            <article class="mt-step">
+              <span class="mt-step__num">01</span>
+              <h3>Resposta registrada</h3>
+              <p>Acerto pleno, parcial ou erro em cada um dos 10 itens.</p>
+              <span class="mt-step__meta">10 itens • 3 estados</span>
+            </article>
+            <article class="mt-step">
+              <span class="mt-step__num">02</span>
+              <h3>Classificação do erro</h3>
+              <p>Cada erro recebe um domínio e um subtipo taxonômico.</p>
+              <span class="mt-step__meta">4 domínios • 6 subtipos</span>
+            </article>
+            <article class="mt-step">
+              <span class="mt-step__num">03</span>
+              <h3>Perfil cognitivo</h3>
+              <p>Cruzamento entre campos conceituais e níveis de complexidade.</p>
+              <span class="mt-step__meta">Aditivo • multiplicativo</span>
+            </article>
+            <article class="mt-step">
+              <span class="mt-step__num">04</span>
+              <h3>Hipótese de causa</h3>
+              <p>Pré-requisito ausente, barreira de leitura ou lacuna procedural.</p>
+              <span class="mt-step__meta">Causa raiz</span>
+            </article>
+            <article class="mt-step mt-step--highlight">
+              <span class="mt-step__num">05</span>
+              <h3>Trilha de recomposição</h3>
+              <p>Prioridades, agrupamento e próxima avaliação de monitoramento.</p>
+              <span class="mt-step__meta">Ação pedagógica</span>
+            </article>
+          </div>
+          <div class="mt-flow__note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            Cada estudante recebe uma leitura, não um rótulo
+          </div>
+        </div>
+
+        <div class="mt-cta" style="margin-top:36px" data-reveal>
+          <span class="mt-eyebrow mt-eyebrow--lime" style="justify-content:center">Navegue pelos dados reais</span>
+          <h2>O case está aberto. Explore os 142 estudantes.</h2>
+          <p>No protótipo, você pode filtrar por turma e perfil, abrir o mapa de calor e consultar o raio-X individual de qualquer código anonimizado.</p>
+          <div class="mt-cta__actions">
+            <a class="mt-btn mt-btn--primary" href="prototipo-micro-escala-matematica.html">Abrir o protótipo</a>
+            <a class="mt-btn mt-btn--ghost" href="caso-tomada-de-decisao.html">Como os dados viram decisão</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>

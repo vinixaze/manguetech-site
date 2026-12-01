@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disciplinas | MangueTech</title>
+  <meta name="description" content="Visão organizada das disciplinas por etapa de ensino: Anos Iniciais, Anos Finais e Ensino Médio. Matemática já com diagnóstico em micro escala ativo." />
+  <meta name="theme-color" content="#080e1d" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/mangue.css" />
+
+  <script defer src="assets/js/icons.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body data-page="disciplinas">
+  <a class="mt-skip" href="#conteudo">Ir para o conteúdo</a>
+  <div data-site-header></div>
+
+  <main id="conteudo">
+    <section class="mt-page-hero">
+      <div class="mt-container">
+        <nav class="mt-crumbs" aria-label="Você está aqui">
+          <a href="index.html">Home</a><span>/</span><span aria-current="page">Disciplinas</span>
+        </nav>
+        <span class="mt-eyebrow mt-eyebrow--cyan" style="margin-top:18px">Mapa curricular</span>
+        <h1>Todas as disciplinas, uma mesma <span class="mt-grad">gramática de dados</span>.</h1>
+        <p class="mt-lead">
+          A inteligência pedagógica da MangueTech não depende de uma disciplina específica. Ela parte dos mesmos princípios — o que, como e por que o estudante aprende — e se adapta à matriz curricular de cada etapa.
+        </p>
+        <div class="mt-page-hero__stats">
+          <span class="mt-pill"><span class="mt-dot"></span> 12 componentes no mapa</span>
+          <span class="mt-pill"><span class="mt-dot mt-dot--cyan"></span> 3 etapas de ensino</span>
+          <span class="mt-pill"><span class="mt-dot mt-dot--orange"></span> Matemática com diagnóstico ativo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Progressão entre etapas (fluxo animado) -->
+    <section class="mt-section mt-section--white" style="padding-bottom:0">
+      <div class="mt-container">
+        <div class="mt-section__head" data-reveal>
+          <span class="mt-eyebrow">Progressão da cobertura</span>
+          <h2 class="mt-title">A mesma metodologia acompanha a jornada do estudante.</h2>
+          <p class="mt-lead">
+            Cada etapa tem objetivos próprios, mas a lógica analítica é contínua: diagnosticar, compreender a origem do erro e orientar a recomposição.
+          </p>
+        </div>
+
+        <div class="mt-flow" data-reveal>
+          <div class="mt-flow__rail" aria-hidden="true"><span class="mt-flow__dot"></span></div>
+          <div class="mt-flow__grid mt-flow__grid--3">
+            <article class="mt-step">
+              <span class="mt-step__num">01</span>
+              <h3>Anos Iniciais</h3>
+              <p>Fundamentos do letramento e do raciocínio matemático. O foco é detectar lacunas fundantes antes que se acumulem.</p>
+              <span class="mt-step__meta">1º ao 5º ano • 7 componentes</span>
+            </article>
+            <article class="mt-step mt-step--highlight">
+              <span class="mt-step__num">02</span>
+              <h3>Anos Finais</h3>
+              <p>Consolidação conceitual e transição entre ciclos. É a etapa do diagnóstico ativo em Matemática (Teste 01-A).</p>
+              <span class="mt-step__meta">6º ao 9º ano • 7 componentes</span>
+            </article>
+            <article class="mt-step">
+              <span class="mt-step__num">03</span>
+              <h3>Ensino Médio</h3>
+              <p>Aprofundamento, argumentação e projeto de vida. A teia de correlações entre áreas ganha ainda mais valor.</p>
+              <span class="mt-step__meta">1ª à 3ª série • 12 componentes</span>
+            </article>
+          </div>
+          <div class="mt-flow__note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            Do fundamento ao aprofundamento • sem perder a continuidade
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vitrine por etapa -->
+    <section class="mt-section mt-section--light" id="componentes">
+      <div class="mt-container">
+        <div class="mt-section__head" data-reveal>
+          <span class="mt-eyebrow mt-eyebrow--lime">Componentes curriculares</span>
+          <h2 class="mt-title">Escolha a etapa e explore a cobertura.</h2>
+          <p class="mt-lead">
+            Os componentes abaixo seguem a organização da BNCC. O selo “diagnóstico ativo” indica que aquele componente já possui um instrumento e um painel analítico navegáveis.
+          </p>
+        </div>
+
+        <div class="mt-stages" role="tablist" aria-label="Etapas de ensino" data-stage-tabs></div>
+        <div class="mt-stage-intro" data-stage-intro style="margin-top:18px"></div>
+        <div class="mt-grid mt-grid--3" data-disciplines-grid></div>
+
+        <div class="mt-coverage" data-coverage></div>
+
+        <div class="mt-callout mt-callout--lime" style="margin-top:28px" data-reveal>
+          <span class="mt-callout__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+          </span>
+          <div>
+            <h4>Como a cobertura cresce</h4>
+            <p>
+              A expansão é intencional: cada novo componente entra com um instrumento validado, uma taxonomia de erros própria e um painel de leitura. Matemática é o primeiro diagnóstico ativo; Língua Portuguesa, Ciências e as demais áreas entram no roadmap por ciclos.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-row" style="margin-top:26px">
+          <a class="mt-btn mt-btn--primary" href="prototipo-micro-escala-matematica.html">
+            Abrir o protótipo de Matemática
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="mt-btn mt-btn--outline" href="prototipos.html">Ver todos os protótipos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona a leitura por disciplina -->
+    <section class="mt-section mt-section--white">
+      <div class="mt-container">
+        <div class="mt-grid mt-grid--2" style="align-items:center;gap:40px">
+          <div data-reveal>
+            <span class="mt-eyebrow mt-eyebrow--cyan">Uma gramática comum</span>
+            <h2 class="mt-title" style="font-size:clamp(1.6rem,2.8vw,2.2rem)">O que muda de disciplina para disciplina?</h2>
+            <p class="mt-lead">
+              Muda o objeto de conhecimento, a matriz de habilidades e a taxonomia de erros. Não muda a pergunta central: o que o estudante demonstrou, como raciocinou e por que chegou àquele resultado.
+            </p>
+            <ul class="mt-prose" style="margin-top:18px;display:grid;gap:10px">
+              <li style="list-style:none;display:flex;gap:10px;font-size:.9rem;color:var(--slate-600)"><span class="mt-dot" style="margin-top:8px"></span> <span><strong>Matriz de habilidades</strong> alinhada à BNCC e ao currículo da rede.</span></li>
+              <li style="list-style:none;display:flex;gap:10px;font-size:.9rem;color:var(--slate-600)"><span class="mt-dot mt-dot--orange" style="margin-top:8px"></span> <span><strong>Taxonomia de erros</strong> específica do campo conceitual de cada área.</span></li>
+              <li style="list-style:none;display:flex;gap:10px;font-size:.9rem;color:var(--slate-600)"><span class="mt-dot mt-dot--cyan" style="margin-top:8px"></span> <span><strong>Correlações</strong> entre assuntos da mesma disciplina e competências transversais.</span></li>
+            </ul>
+          </div>
+
+          <div class="mt-diagram" data-reveal aria-label="Diagrama de correlações entre disciplinas">
+            <svg viewBox="0 0 520 320" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="mtEdge" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f58220"/>
+                  <stop offset="50%" stop-color="#a6e22e"/>
+                  <stop offset="100%" stop-color="#38bdf8"/>
+                </linearGradient>
+              </defs>
+              <g stroke="url(#mtEdge)" stroke-width="1.6" opacity=".55" fill="none">
+                <path id="edge1" d="M260 62 C 180 110, 150 150, 108 196" class="mt-dash"/>
+                <path id="edge2" d="M260 62 C 340 110, 370 150, 412 196" class="mt-dash"/>
+                <path id="edge3" d="M108 196 C 160 250, 360 250, 412 196" class="mt-dash"/>
+                <path id="edge4" d="M260 62 L 260 246" class="mt-dash"/>
+              </g>
+              <g font-family="JetBrains Mono, monospace" font-size="10" fill="#475569" text-anchor="middle">
+                <g>
+                  <circle cx="260" cy="52" r="26" fill="#0d162c"/>
+                  <text x="260" y="56" fill="#a6e22e">MAT</text>
+                </g>
+                <g>
+                  <circle cx="96" cy="206" r="26" fill="#0d162c"/>
+                  <text x="96" y="210" fill="#38bdf8">LP</text>
+                </g>
+                <g>
+                  <circle cx="424" cy="206" r="26" fill="#0d162c"/>
+                  <text x="424" y="210" fill="#f58220">CIE</text>
+                </g>
+                <g>
+                  <circle cx="260" cy="262" r="26" fill="#0d162c"/>
+                  <text x="260" y="266" fill="#e14fa0">HIS</text>
+                </g>
+              </g>
+              <circle class="mt-particle" r="4" fill="#f58220">
+                <animateMotion dur="6s" repeatCount="indefinite"><mpath href="#edge1"/></animateMotion>
+              </circle>
+              <circle class="mt-particle" r="4" fill="#a6e22e">
+                <animateMotion dur="7s" repeatCount="indefinite"><mpath href="#edge2"/></animateMotion>
+              </circle>
+              <circle class="mt-particle" r="4" fill="#38bdf8">
+                <animateMotion dur="8s" repeatCount="indefinite"><mpath href="#edge3"/></animateMotion>
+              </circle>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <noscript>
+    <div style="padding:20px;background:#fef3c7;color:#92400e;text-align:center">
+      Ative o JavaScript para visualizar a grade interativa de disciplinas. O conteúdo também está disponível nos cases e no protótipo.
+    </div>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Sala de aula com fluxos de dados convergindo para a decisão pedagógica</title>
+  <desc id="descricao">Ilustração de uma sala de aula escura com um professor diante do quadro. Cadernos e avaliações dos estudantes emitem trilhas luminosas que formam uma rede de diagnóstico ao redor do professor.</desc>
+
+  <defs>
+    <radialGradient id="bg" cx="58%" cy="38%" r="78%">
+      <stop offset="0" stop-color="#142847"/>
+      <stop offset="0.52" stop-color="#0b152b"/>
+      <stop offset="1" stop-color="#050a15"/>
+    </radialGradient>
+    <radialGradient id="boardLight" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#1a3a46" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#0a1a2a" stop-opacity="0.1"/>
+    </radialGradient>
+    <radialGradient id="warmFloor" cx="58%" cy="85%" r="52%">
+      <stop offset="0" stop-color="#f58220" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#f58220" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f58220"/>
+      <stop offset="0.35" stop-color="#facc15"/>
+      <stop offset="0.62" stop-color="#a6e22e"/>
+      <stop offset="0.82" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="streamLime" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#a6e22e" stop-opacity="0"/>
+      <stop offset="0.46" stop-color="#a6e22e"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="streamCyan" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a6e22e"/>
+    </linearGradient>
+    <linearGradient id="streamOrange" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f58220" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f9a24d"/>
+      <stop offset="1" stop-color="#e14fa0"/>
+    </linearGradient>
+    <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c2c4d"/>
+      <stop offset="1" stop-color="#0a1224"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#94a3b8" opacity="0.26"/>
+    </pattern>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
+      <stop offset="0.48" stop-color="#050a15" stop-opacity="0"/>
+      <stop offset="1" stop-color="#050a15" stop-opacity="0.9"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#dots)" opacity="0.35"/>
+  <rect width="1200" height="900" fill="url(#warmFloor)"/>
+
+  <!-- profundidade da sala -->
+  <path d="M0 640 L1200 640 L1200 900 L0 900 Z" fill="#070d1a"/>
+  <path d="M0 640 L1200 640" stroke="#1e2f59" stroke-width="1.2" opacity="0.7"/>
+
+  <!-- quadro -->
+  <g>
+    <rect x="598" y="104" width="510" height="322" rx="12" fill="#07131d" stroke="#28415c" stroke-width="2"/>
+    <rect x="610" y="116" width="486" height="298" rx="8" fill="url(#boardLight)"/>
+    <path d="M650 352 L650 200" stroke="#cbd5e1" stroke-width="2" opacity="0.22"/>
+    <path d="M650 352 L910 352" stroke="#cbd5e1" stroke-width="2" opacity="0.22"/>
+    <path d="M682 320 L742 272 L804 292 L866 226 L918 246" fill="none" stroke="#a6e22e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+    <circle cx="742" cy="272" r="4" fill="#a6e22e" opacity="0.8"/>
+    <circle cx="866" cy="226" r="4" fill="#a6e22e" opacity="0.8"/>
+    <path d="M690 165 C760 145 830 190 900 158" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 8" opacity="0.35"/>
+    <path d="M694 184 C752 210 818 166 894 196" fill="none" stroke="#f58220" stroke-width="2" opacity="0.24"/>
+  </g>
+
+  <!-- professor -->
+  <g>
+    <ellipse cx="792" cy="690" rx="150" ry="26" fill="#f58220" opacity="0.12" filter="url(#softGlow)"/>
+    <circle cx="792" cy="366" r="38" fill="#0b1324" stroke="url(#rim)" stroke-width="2.2"/>
+    <path d="M728 678 C728 548 742 438 792 414 C842 438 856 548 856 678 Z" fill="#0b1324" stroke="url(#rim)" stroke-width="2.2"/>
+    <path d="M752 468 C730 500 718 544 716 586" fill="none" stroke="#a6e22e" stroke-width="2" opacity="0.5"/>
+    <path d="M832 468 C854 500 866 544 868 586" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.45"/>
+  </g>
+
+  <!-- carteiras e estudantes -->
+  <g>
+    <g>
+      <rect x="100" y="650" width="210" height="30" rx="8" fill="url(#deskTop)" stroke="#2d466e" stroke-width="1.2"/>
+      <rect x="112" y="678" width="10" height="120" rx="4" fill="#0a1224"/>
+      <rect x="288" y="678" width="10" height="120" rx="4" fill="#0a1224"/>
+      <circle cx="132" cy="600" r="24" fill="#080f1e" stroke="#263d60" stroke-width="1.4"/>
+      <path d="M96 660 C100 624 116 610 132 610 C148 610 164 624 168 660 Z" fill="#080f1e" stroke="#263d60" stroke-width="1.4"/>
+      <rect x="152" y="630" width="76" height="15" rx="3" fill="#07101f" stroke="#38bdf8" stroke-width="1" opacity="0.8"/>
+      <path d="M160 637 L220 637" stroke="#38bdf8" stroke-width="1.4" opacity="0.65"/>
+      <circle cx="168" cy="637" r="2.6" fill="#38bdf8" filter="url(#glow)"/>
+    </g>
+
+    <g>
+      <rect x="350" y="676" width="210" height="30" rx="8" fill="url(#deskTop)" stroke="#2d466e" stroke-width="1.2"/>
+      <rect x="362" y="704" width="10" height="110" rx="4" fill="#0a1224"/>
+      <rect x="538" y="704" width="10" height="110" rx="4" fill="#0a1224"/>
+      <circle cx="382" cy="626" r="24" fill="#080f1e" stroke="#263d60" stroke-width="1.4"/>
+      <path d="M346 686 C350 650 366 636 382 636 C398 636 414 650 418 686 Z" fill="#080f1e" stroke="#263d60" stroke-width="1.4"/>
+      <rect x="402" y="656" width="76" height="15" rx="3" fill="#07101f" stroke="#a6e22e" stroke-width="1" opacity="0.8"/>
+      <path d="M410 663 L470 663" stroke="#a6e22e" stroke-width="1.4" opacity="0.65"/>
+      <circle cx="418" cy="663" r="2.6" fill="#a6e22e" filter="url(#glow)"/>
+    </g>
+
+    <g opacity="0.85">
+      <rect x="742" y="724" width="230" height="30" rx="8" fill="url(#deskTop)" stroke="#2d466e" stroke-width="1.2"/>
+      <rect x="754" y="752" width="10" height="100" rx="4" fill="#0a1224"/>
+      <rect x="950" y="752" width="10" height="100" rx="4" fill="#0a1224"/>
+      <circle cx="790" cy="674" r="22" fill="#080f1e" stroke="#263d60" stroke-width="1.4"/>
+      <path d="M758 730 C762 698 776 684 790 684 C804 684 818 698 822 730 Z" fill="#080f1e" stroke="#263d60" stroke-width="1.4"/>
+      <rect x="808" y="706" width="66" height="14" rx="3" fill="#07101f" stroke="#f58220" stroke-width="1" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- trilhas de dados -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M210 632 C300 580 380 470 560 430 C640 412 700 392 752 372" stroke="#38bdf8" stroke-width="26" opacity="0.08" filter="url(#softGlow)"/>
+    <path d="M210 632 C300 580 380 470 560 430 C640 412 700 392 752 372" stroke="url(#streamCyan)" stroke-width="3.4" stroke-dasharray="8 18">
+      <animate attributeName="stroke-dashoffset" from="0" to="-520" dur="9s" repeatCount="indefinite"/>
+    </path>
+
+    <path d="M462 664 C540 610 610 500 710 430 C750 402 780 392 806 386" stroke="#a6e22e" stroke-width="26" opacity="0.09" filter="url(#softGlow)"/>
+    <path d="M462 664 C540 610 610 500 710 430 C750 402 780 392 806 386" stroke="url(#streamLime)" stroke-width="3.4" stroke-dasharray="8 18">
+      <animate attributeName="stroke-dashoffset" from="0" to="-520" dur="8s" repeatCount="indefinite"/>
+    </path>
+
+    <path d="M834 712 C880 650 930 560 988 496 C1024 458 1050 438 1072 424" stroke="#f58220" stroke-width="24" opacity="0.09" filter="url(#softGlow)"/>
+    <path d="M834 712 C880 650 930 560 988 496 C1024 458 1050 438 1072 424" stroke="url(#streamOrange)" stroke-width="3.2" stroke-dasharray="7 19">
+      <animate attributeName="stroke-dashoffset" from="0" to="-480" dur="10s" repeatCount="indefinite"/>
+    </path>
+
+    <path d="M300 646 C430 548 560 520 690 458" stroke="#facc15" stroke-width="2" stroke-dasharray="4 20" opacity="0.45">
+      <animate attributeName="stroke-dashoffset" from="0" to="-420" dur="11s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- rede de diagnóstico -->
+  <g>
+    <g stroke="#38bdf8" stroke-width="1.4" opacity="0.42">
+      <path d="M752 372 L866 300 L998 352 L1072 424 L988 496 L856 470 L752 372"/>
+      <path d="M806 386 L866 300"/>
+      <path d="M806 386 L856 470"/>
+      <path d="M866 300 L856 470"/>
+      <path d="M998 352 L856 470"/>
+    </g>
+
+    <g filter="url(#glow)">
+      <circle cx="752" cy="372" r="7" fill="#facc15">
+        <animate attributeName="r" values="6;9;6" dur="3.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="806" cy="386" r="5" fill="#a6e22e"/>
+      <circle cx="866" cy="300" r="7" fill="#38bdf8">
+        <animate attributeName="r" values="7;10;7" dur="4.2s" begin="0.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="998" cy="352" r="6" fill="#a6e22e"/>
+      <circle cx="1072" cy="424" r="8" fill="#f58220">
+        <animate attributeName="r" values="7;11;7" dur="3.8s" begin="1.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="988" cy="496" r="5" fill="#38bdf8"/>
+      <circle cx="856" cy="470" r="6" fill="#a6e22e"/>
+    </g>
+  </g>
+
+  <!-- partículas -->
+  <g filter="url(#glow)">
+    <circle r="3.4" fill="#38bdf8">
+      <animateMotion dur="7s" repeatCount="indefinite" path="M210 632 C300 580 380 470 560 430 C640 412 700 392 752 372"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3" fill="#a6e22e">
+      <animateMotion dur="8.4s" begin="1.2s" repeatCount="indefinite" path="M462 664 C540 610 610 500 710 430 C750 402 780 392 806 386"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="8.4s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.4" fill="#f58220">
+      <animateMotion dur="9s" begin="2.4s" repeatCount="indefinite" path="M834 712 C880 650 930 560 988 496 C1024 458 1050 438 1072 424"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="9s" begin="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="2.4" fill="#facc15">
+      <animateMotion dur="10s" begin="3.8s" repeatCount="indefinite" path="M300 646 C430 548 560 520 690 458"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="10s" begin="3.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- partículas soltas -->
+  <g fill="#94a3b8">
+    <circle cx="150" cy="250" r="1.6" opacity="0.5"><animate attributeName="opacity" values="0.15;0.65;0.15" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="300" cy="180" r="1.2" opacity="0.4"><animate attributeName="opacity" values="0.65;0.1;0.65" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="1050" cy="180" r="1.4" opacity="0.5"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="3.6s" repeatCount="indefinite"/></circle>
+    <circle cx="1120" cy="620" r="1.8" opacity="0.4"><animate attributeName="opacity" values="0.6;0.15;0.6" dur="4.8s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <rect width="1200" height="900" fill="url(#vignette)"/>
+</svg>

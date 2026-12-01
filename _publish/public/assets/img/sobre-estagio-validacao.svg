@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Validação do produto em uma escola</title>
+  <desc id="descricao">Ilustração de uma tela de produto com hipóteses, testes e evidências. Fluxos de dados saem dos cadernos de estudantes, atravessam a tela e chegam a um selo de validação sob uma lupa.</desc>
+
+  <defs>
+    <radialGradient id="bg" cx="46%" cy="38%" r="82%">
+      <stop offset="0" stop-color="#122640"/>
+      <stop offset="0.52" stop-color="#0a1326"/>
+      <stop offset="1" stop-color="#050a15"/>
+    </radialGradient>
+    <radialGradient id="screenGlow" cx="50%" cy="44%" r="62%">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#162b4b"/>
+      <stop offset="1" stop-color="#08101f"/>
+    </linearGradient>
+    <linearGradient id="streamA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a6e22e"/>
+    </linearGradient>
+    <linearGradient id="streamB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f58220" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#f9a24d"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="checkRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a6e22e"/>
+      <stop offset="0.55" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <filter id="glow" x="-90%" y="-90%" width="280%" height="280%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="22" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#94a3b8" opacity="0.24"/>
+    </pattern>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
+      <stop offset="0.45" stop-color="#050a15" stop-opacity="0"/>
+      <stop offset="1" stop-color="#050a15" stop-opacity="0.94"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)" opacity="0.3"/>
+  <rect x="240" y="80" width="720" height="500" fill="url(#screenGlow)"/>
+
+  <!-- mesa e cadernos dos estudantes -->
+  <path d="M0 570 L1200 570 L1200 675 L0 675 Z" fill="#070d1a" opacity="0.9"/>
+  <path d="M0 570 L1200 570" stroke="#2b476d" stroke-width="1.4" opacity="0.7"/>
+
+  <g opacity="0.92">
+    <g transform="rotate(-10 150 540)">
+      <rect x="58" y="500" width="178" height="108" rx="6" fill="#cbd5e1" opacity="0.74"/>
+      <path d="M78 526 L214 526 M78 548 L204 548 M78 570 L182 570" stroke="#64748b" stroke-width="2.4" opacity="0.55"/>
+      <rect x="176" y="510" width="40" height="20" rx="4" fill="#f58220" opacity="0.38"/>
+    </g>
+    <g transform="rotate(8 296 552)">
+      <rect x="246" y="516" width="150" height="96" rx="6" fill="#cbd5e1" opacity="0.66"/>
+      <path d="M264 540 L376 540 M264 560 L366 560 M264 580 L340 580" stroke="#64748b" stroke-width="2.2" opacity="0.5"/>
+      <circle cx="366" cy="592" r="6" fill="#38bdf8" opacity="0.7"/>
+    </g>
+    <g transform="rotate(-4 120 620)">
+      <rect x="76" y="600" width="112" height="52" rx="5" fill="#94a3b8" opacity="0.38"/>
+      <path d="M92 618 L172 618 M92 632 L158 632" stroke="#64748b" stroke-width="2" opacity="0.45"/>
+    </g>
+  </g>
+
+  <!-- tela principal do produto -->
+  <g transform="rotate(-3 590 310)">
+    <rect x="340" y="108" width="500" height="350" rx="24" fill="#0b1428" stroke="url(#checkRing)" stroke-width="2"/>
+    <rect x="356" y="126" width="468" height="314" rx="17" fill="url(#screen)"/>
+    <path d="M388 166 L740 166" stroke="#2b476d" stroke-width="2" opacity="0.9"/>
+    <circle cx="386" cy="148" r="5" fill="#f58220"/>
+    <circle cx="404" cy="148" r="5" fill="#facc15"/>
+    <circle cx="422" cy="148" r="5" fill="#a6e22e"/>
+
+    <!-- cards de hipótese, teste e evidência -->
+    <g>
+      <rect x="388" y="192" width="130" height="82" rx="12" fill="#131f3d" stroke="#38bdf8" stroke-width="1.4"/>
+      <circle cx="414" cy="218" r="12" fill="#38bdf8" opacity="0.18"/>
+      <path d="M410 214 L418 214 M412 218 L416 218 M412 218 L414 226 L416 226" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M438 214 L496 214 M438 230 L484 230" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+      <rect x="438" y="246" width="54" height="12" rx="6" fill="#38bdf8" opacity="0.3"/>
+    </g>
+    <g>
+      <rect x="534" y="192" width="130" height="82" rx="12" fill="#131f3d" stroke="#f58220" stroke-width="1.4"/>
+      <circle cx="560" cy="218" r="12" fill="#f58220" opacity="0.2"/>
+      <path d="M555 212 L567 220 L555 228 Z" fill="#f58220"/>
+      <path d="M584 214 L642 214 M584 230 L630 230" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+      <rect x="584" y="246" width="44" height="12" rx="6" fill="#f58220" opacity="0.32"/>
+    </g>
+    <g>
+      <rect x="680" y="192" width="118" height="82" rx="12" fill="#131f3d" stroke="#a6e22e" stroke-width="1.4"/>
+      <circle cx="706" cy="218" r="12" fill="#a6e22e" opacity="0.18"/>
+      <path d="M700 218 L704 222 L712 212" fill="none" stroke="#a6e22e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M728 214 L776 214 M728 230 L764 230" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+      <rect x="728" y="246" width="60" height="12" rx="6" fill="#a6e22e" opacity="0.3"/>
+    </g>
+
+    <!-- gráfico de evidência -->
+    <g>
+      <path d="M388 320 L760 320 M388 364 L760 364" stroke="#2b476d" stroke-width="1" opacity="0.6"/>
+      <path d="M392 352 C434 342 444 300 486 310 C528 320 536 286 578 294 C620 302 634 270 672 280 C710 290 724 260 758 272" fill="none" stroke="url(#streamA)" stroke-width="3.2" stroke-linecap="round"/>
+      <circle cx="486" cy="310" r="4" fill="#38bdf8"/>
+      <circle cx="578" cy="294" r="4" fill="#a6e22e"/>
+      <circle cx="672" cy="280" r="4" fill="#facc15"/>
+      <circle cx="758" cy="272" r="6" fill="#a6e22e" filter="url(#glow)"/>
+    </g>
+  </g>
+
+  <!-- lupa -->
+  <g filter="url(#glow)">
+    <circle cx="790" cy="318" r="88" fill="#38bdf8" opacity="0.06" stroke="#38bdf8" stroke-width="5"/>
+    <circle cx="790" cy="318" r="72" fill="#38bdf8" opacity="0.04" stroke="#a6e22e" stroke-width="1.4" stroke-dasharray="4 10">
+      <animate attributeName="stroke-dashoffset" from="0" to="-140" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M852 380 L930 458" stroke="#38bdf8" stroke-width="18" stroke-linecap="round" opacity="0.92"/>
+    <path d="M852 380 L930 458" stroke="#a6e22e" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="790" cy="318" r="54" fill="#a6e22e" opacity="0.08"/>
+  </g>
+
+  <!-- selo de validação -->
+  <g>
+    <circle cx="948" cy="178" r="54" fill="#0b1428" stroke="url(#checkRing)" stroke-width="2.4"/>
+    <circle cx="948" cy="178" r="42" fill="#a6e22e" opacity="0.18"/>
+    <path d="M928 178 L942 192 L970 162" fill="none" stroke="#a6e22e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="948" cy="178" r="54" fill="none" stroke="#a6e22e" stroke-width="1.4" opacity="0.7">
+      <animate attributeName="r" values="53;66;53" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.7;0.08;0.7" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- conexões dos cadernos até a tela -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M214 508 C268 438 300 372 360 318" stroke="#38bdf8" stroke-width="18" opacity="0.08" filter="url(#softGlow)"/>
+    <path d="M214 508 C268 438 300 372 360 318" stroke="url(#streamA)" stroke-width="2.8" stroke-dasharray="6 16">
+      <animate attributeName="stroke-dashoffset" from="0" to="-360" dur="8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M318 512 C360 428 410 342 470 300" stroke="#f58220" stroke-width="18" opacity="0.08" filter="url(#softGlow)"/>
+    <path d="M318 512 C360 428 410 342 470 300" stroke="url(#streamB)" stroke-width="2.8" stroke-dasharray="6 16">
+      <animate attributeName="stroke-dashoffset" from="0" to="-360" dur="9s" repeatCount="indefinite"/>
+    </path>
+    <path d="M840 300 C884 280 908 252 928 220" stroke="#a6e22e" stroke-width="18" opacity="0.08" filter="url(#softGlow)"/>
+    <path d="M840 300 C884 280 908 252 928 220" stroke="url(#streamA)" stroke-width="2.8" stroke-dasharray="6 16">
+      <animate attributeName="stroke-dashoffset" from="0" to="-260" dur="7s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- trilha de validação -->
+  <g>
+    <path d="M424 508 C500 546 610 548 686 518" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 10" opacity="0.45"/>
+    <circle cx="424" cy="508" r="10" fill="#0b1428" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="556" cy="532" r="10" fill="#0b1428" stroke="#f58220" stroke-width="2"/>
+    <circle cx="686" cy="518" r="10" fill="#0b1428" stroke="#a6e22e" stroke-width="2"/>
+  </g>
+
+  <!-- partículas -->
+  <g filter="url(#glow)">
+    <circle r="3.4" fill="#38bdf8">
+      <animateMotion dur="7s" repeatCount="indefinite" path="M214 508 C268 438 300 372 360 318"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#f58220">
+      <animateMotion dur="8s" begin="1.2s" repeatCount="indefinite" path="M318 512 C360 428 410 342 470 300"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="8s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.4" fill="#a6e22e">
+      <animateMotion dur="6s" begin="0.6s" repeatCount="indefinite" path="M840 300 C884 280 908 252 928 220"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.84;1" dur="6s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <g fill="#94a3b8">
+    <circle cx="1010" cy="300" r="1.6" opacity="0.45"><animate attributeName="opacity" values="0.15;0.65;0.15" dur="4.2s" repeatCount="indefinite"/></circle>
+    <circle cx="1080" cy="390" r="1.4" opacity="0.4"><animate attributeName="opacity" values="0.55;0.1;0.55" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="300" cy="200" r="1.2" opacity="0.5"><animate attributeName="opacity" values="0.2;0.7;0.2" dur="3.8s" repeatCount="indefinite"/></circle>
+    <circle cx="180" cy="340" r="1.5" opacity="0.35"><animate attributeName="opacity" values="0.1;0.6;0.1" dur="5.4s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <rect width="1200" height="675" fill="url(#vignette)"/>
+</svg>

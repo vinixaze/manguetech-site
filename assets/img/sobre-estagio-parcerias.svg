@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Parcerias e investimento</title>
+  <desc id="descricao">Ilustração de duas pessoas se cumprimentando em uma rede de conexões. De um lado, a escola; do outro, o investidor. Um fluxo luminoso sobe em direção a uma curva de crescimento.</desc>
+
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="82%">
+      <stop offset="0" stop-color="#122640"/>
+      <stop offset="0.54" stop-color="#0a1326"/>
+      <stop offset="1" stop-color="#050a15"/>
+    </radialGradient>
+    <radialGradient id="centerLight" cx="50%" cy="52%" r="46%">
+      <stop offset="0" stop-color="#f58220" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f58220" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="personA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e4f74"/>
+      <stop offset="1" stop-color="#0a1729"/>
+    </linearGradient>
+    <linearGradient id="personB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7a3b14"/>
+      <stop offset="1" stop-color="#170f0a"/>
+    </linearGradient>
+    <linearGradient id="armA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a6e22e"/>
+    </linearGradient>
+    <linearGradient id="armB" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#f58220"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </linearGradient>
+    <linearGradient id="growth" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="0.55" stop-color="#a6e22e"/>
+      <stop offset="1" stop-color="#facc15"/>
+    </linearGradient>
+    <filter id="glow" x="-90%" y="-90%" width="280%" height="280%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="24" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#94a3b8" opacity="0.24"/>
+    </pattern>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
+      <stop offset="0.45" stop-color="#050a15" stop-opacity="0"/>
+      <stop offset="1" stop-color="#050a15" stop-opacity="0.94"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)" opacity="0.28"/>
+  <ellipse cx="600" cy="390" rx="360" ry="240" fill="url(#centerLight)"/>
+
+  <!-- rede de fundo -->
+  <g stroke="#94a3b8" stroke-width="1.2" opacity="0.28">
+    <path d="M84 150 L238 96 L392 168 L540 120"/>
+    <path d="M660 110 L816 82 L972 148 L1116 104"/>
+    <path d="M92 470 L232 404 L358 470 L470 420"/>
+    <path d="M730 474 L864 412 L1002 466 L1120 410"/>
+    <path d="M238 96 L232 404 M816 82 L864 412 M392 168 L358 470 M972 148 L1002 466"/>
+  </g>
+  <g fill="#0b1428" stroke="#38bdf8" stroke-width="1.6">
+    <circle cx="238" cy="96" r="8"/>
+    <circle cx="392" cy="168" r="6"/>
+    <circle cx="232" cy="404" r="6"/>
+    <circle cx="358" cy="470" r="8"/>
+    <circle cx="816" cy="82" r="8"/>
+    <circle cx="972" cy="148" r="6"/>
+    <circle cx="864" cy="412" r="6"/>
+    <circle cx="1002" cy="466" r="8"/>
+  </g>
+  <g fill="#f58220">
+    <circle cx="238" cy="96" r="2.4"/>
+    <circle cx="358" cy="470" r="2.4"/>
+    <circle cx="816" cy="82" r="2.4"/>
+    <circle cx="1002" cy="466" r="2.4"/>
+  </g>
+
+  <!-- pessoa da escola -->
+  <g>
+    <circle cx="286" cy="262" r="48" fill="url(#personA)" stroke="#38bdf8" stroke-width="2.4"/>
+    <path d="M198 430 C198 354 234 314 286 314 C338 314 374 354 374 430 Z" fill="url(#personA)" stroke="#38bdf8" stroke-width="2.4"/>
+    <path d="M258 238 C258 220 314 220 314 238" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.65"/>
+    <circle cx="286" cy="258" r="10" fill="#38bdf8" opacity="0.25"/>
+  </g>
+
+  <!-- pessoa investidora -->
+  <g>
+    <circle cx="914" cy="262" r="48" fill="url(#personB)" stroke="#f58220" stroke-width="2.4"/>
+    <path d="M826 430 C826 354 862 314 914 314 C966 314 1002 354 1002 430 Z" fill="url(#personB)" stroke="#f58220" stroke-width="2.4"/>
+    <path d="M886 238 C886 220 942 220 942 238" fill="none" stroke="#f58220" stroke-width="2" opacity="0.65"/>
+    <circle cx="914" cy="258" r="10" fill="#f58220" opacity="0.25"/>
+  </g>
+
+  <!-- braços e aperto de mão -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M366 356 C444 356 504 372 566 388" stroke="#38bdf8" stroke-width="28" opacity="0.12" filter="url(#softGlow)"/>
+    <path d="M366 356 C444 356 504 372 566 388" stroke="url(#armA)" stroke-width="16"/>
+    <path d="M834 356 C756 356 696 372 634 388" stroke="#f58220" stroke-width="28" opacity="0.12" filter="url(#softGlow)"/>
+    <path d="M834 356 C756 356 696 372 634 388" stroke="url(#armB)" stroke-width="16"/>
+    <ellipse cx="586" cy="390" rx="38" ry="27" transform="rotate(9 586 390)" fill="#0b1428" stroke="#a6e22e" stroke-width="2.4"/>
+    <ellipse cx="614" cy="386" rx="38" ry="27" transform="rotate(-9 614 386)" fill="#0b1428" stroke="#facc15" stroke-width="2.4"/>
+    <path d="M572 380 C588 372 604 372 620 380" fill="none" stroke="#a6e22e" stroke-width="2.2" opacity="0.7"/>
+  </g>
+
+  <!-- anel do acordo -->
+  <g>
+    <circle cx="600" cy="388" r="76" fill="none" stroke="#a6e22e" stroke-width="1.6" stroke-dasharray="5 12" opacity="0.7">
+      <animate attributeName="stroke-dashoffset" from="0" to="-170" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="600" cy="388" r="60" fill="none" stroke="#f58220" stroke-width="1.4" opacity="0.55">
+      <animate attributeName="r" values="58;72;58" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.55;0.08;0.55" dur="4.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="600" cy="388" r="7" fill="#a6e22e" filter="url(#glow)"/>
+  </g>
+
+  <!-- curva de crescimento -->
+  <g>
+    <path d="M430 540 C500 528 536 494 586 470 C636 446 688 424 756 390" fill="none" stroke="#a6e22e" stroke-width="20" opacity="0.08" filter="url(#softGlow)"/>
+    <path d="M430 540 C500 528 536 494 586 470 C636 446 688 424 756 390" fill="none" stroke="url(#growth)" stroke-width="3.6" stroke-dasharray="9 16" stroke-linecap="round">
+      <animate attributeName="stroke-dashoffset" from="0" to="-320" dur="9s" repeatCount="indefinite"/>
+    </path>
+    <path d="M742 380 L772 384 L758 410" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="430" cy="540" r="7" fill="#38bdf8"/>
+    <circle cx="586" cy="470" r="5" fill="#a6e22e"/>
+    <circle cx="756" cy="390" r="8" fill="#facc15" filter="url(#glow)"/>
+  </g>
+
+  <!-- pequenas barras de investimento -->
+  <g opacity="0.85">
+    <rect x="792" y="518" width="24" height="52" rx="6" fill="#38bdf8" opacity="0.5"/>
+    <rect x="828" y="494" width="24" height="76" rx="6" fill="#a6e22e" opacity="0.55"/>
+    <rect x="864" y="464" width="24" height="106" rx="6" fill="#f58220" opacity="0.6"/>
+    <rect x="900" y="430" width="24" height="140" rx="6" fill="#facc15" opacity="0.65"/>
+  </g>
+
+  <!-- ícones de contexto -->
+  <g>
+    <circle cx="154" cy="206" r="38" fill="#0b1428" stroke="#38bdf8" stroke-width="1.8"/>
+    <path d="M138 218 L138 192 L154 184 L170 192 L170 218 Z" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M146 218 L146 204 L152 204 L152 218 M156 218 L156 204 L162 204 L162 218" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+    <circle cx="1046" cy="206" r="38" fill="#0b1428" stroke="#f58220" stroke-width="1.8"/>
+    <path d="M1030 220 L1038 208 L1046 214 L1058 196" fill="none" stroke="#f58220" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1050 196 L1062 196 L1062 208" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- partículas da rede -->
+  <g filter="url(#glow)">
+    <circle r="3.4" fill="#38bdf8">
+      <animateMotion dur="7s" repeatCount="indefinite" path="M238 96 L392 168 L540 120"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.2" fill="#f58220">
+      <animateMotion dur="8s" begin="1.4s" repeatCount="indefinite" path="M816 82 L972 148 L1116 104"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.82;1" dur="8s" begin="1.4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.6" fill="#a6e22e">
+      <animateMotion dur="8s" begin="0.7s" repeatCount="indefinite" path="M430 540 C500 528 536 494 586 470 C636 446 688 424 756 390"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.12;0.84;1" dur="8s" begin="0.7s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <rect width="1200" height="675" fill="url(#vignette)"/>
+</svg>

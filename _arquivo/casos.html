@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cases | MangueTech</title>
+  <meta name="description" content="Cases MangueTech: avaliações em larga escala, avaliações em micro escala e tomada de decisão baseada em dados." />
+  <meta name="theme-color" content="#080e1d" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/mangue.css" />
+
+  <script defer src="assets/js/icons.js"></script>
+  <script defer src="assets/js/data.js"></script>
+  <script defer src="assets/js/site.js"></script>
+</head>
+<body data-page="cases">
+  <a class="mt-skip" href="#conteudo">Ir para o conteúdo</a>
+  <div data-site-header></div>
+
+  <main id="conteudo">
+    <section class="mt-page-hero">
+      <div class="mt-container">
+        <nav class="mt-crumbs" aria-label="Você está aqui">
+          <a href="index.html">Home</a><span>/</span><span aria-current="page">Cases</span>
+        </nav>
+        <span class="mt-eyebrow mt-eyebrow--orange" style="margin-top:18px">Da evidência à decisão</span>
+        <h1>Três ângulos, uma mesma <span class="mt-grad">inteligência pedagógica</span>.</h1>
+        <p class="mt-lead">
+          A larga escala mostra a trajetória da rede. A micro escala revela o processo de aprendizagem dentro da sala. A tomada de decisão transforma os dois em prioridades, intervenções e acompanhamento.
+        </p>
+        <div class="mt-page-hero__stats">
+          <span class="mt-pill"><span class="mt-dot mt-dot--cyan"></span> Larga escala</span>
+          <span class="mt-pill"><span class="mt-dot"></span> Micro escala</span>
+          <span class="mt-pill"><span class="mt-dot mt-dot--orange"></span> Decisão</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards dos cases -->
+    <section class="mt-section mt-section--white">
+      <div class="mt-container">
+        <div class="mt-section__head" data-reveal>
+          <span class="mt-eyebrow">Cases</span>
+          <h2 class="mt-title">Escolha o recorte que faz sentido para o seu momento.</h2>
+          <p class="mt-lead">
+            Cada case aprofunda uma pergunta diferente — e todos se conectam. A leitura completa nasce do cruzamento entre eles.
+          </p>
+        </div>
+
+        <div class="mt-grid mt-grid--3" data-cases></div>
+      </div>
+    </section>
+
+    <!-- Fluxo integrado -->
+    <section class="mt-section mt-section--dark mt-section--glow">
+      <div class="mt-container">
+        <div class="mt-section__head mt-section__head--center" data-reveal>
+          <span class="mt-eyebrow mt-eyebrow--lime">Como os cases se conectam</span>
+          <h2 class="mt-title">O dado percorre um ciclo — não uma linha reta.</h2>
+          <p class="mt-lead">
+            A avaliação externa aponta onde olhar. A avaliação interna explica por quê. A decisão pedagógica fecha o ciclo e gera um novo dado para a próxima rodada.
+          </p>
+        </div>
+
+        <div class="mt-flow" data-reveal>
+          <div class="mt-flow__rail" aria-hidden="true"><span class="mt-flow__dot"></span></div>
+          <div class="mt-flow__grid mt-flow__grid--3">
+            <article class="mt-step mt-step--dark">
+              <span class="mt-step__num">01</span>
+              <h3>Larga escala</h3>
+              <p>Resultados externos e indicadores de rede revelam padrões, desigualdades e tendências ao longo do tempo.</p>
+              <span class="mt-step__meta">Onde olhar</span>
+            </article>
+            <article class="mt-step mt-step--dark">
+              <span class="mt-step__num">02</span>
+              <h3>Micro escala</h3>
+              <p>O teste interno detalha o que, como e por que cada estudante acerta ou erra, item a item.</p>
+              <span class="mt-step__meta">Por que acontece</span>
+            </article>
+            <article class="mt-step mt-step--dark">
+              <span class="mt-step__num">03</span>
+              <h3>Tomada de decisão</h3>
+              <p>Gestores, coordenadores e professores priorizam ações, formam agrupamentos e monitoram o impacto.</p>
+              <span class="mt-step__meta">O que fazer agora</span>
+            </article>
+          </div>
+          <div class="mt-flow__note" style="color:var(--slate-400)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+            Ciclo contínuo • cada decisão gera um novo dado
+          </div>
+        </div>
+
+        <div class="mt-cta" style="margin-top:36px" data-reveal>
+          <span class="mt-eyebrow mt-eyebrow--lime" style="justify-content:center">Quer ver na prática?</span>
+          <h2>O case de micro escala está aberto para navegação.</h2>
+          <p>Explore o protótipo de Matemática e percorra o mesmo caminho que gestores e professores percorrem na plataforma.</p>
+          <div class="mt-cta__actions">
+            <a class="mt-btn mt-btn--primary" href="prototipo-micro-escala-matematica.html">Abrir protótipo</a>
+            <button type="button" class="mt-btn mt-btn--ghost" data-contact="cliente">Agendar demonstração</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>
